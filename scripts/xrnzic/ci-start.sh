@@ -68,8 +68,9 @@ shot library-hidden
 tap Playlists
 shot playlists-page
 
-# How long a song takes to load, from the app's own SongTiming lines: on a new install, in a new
-# process, in one already playing, and in one that has been open for a while. One public song each.
+# How long a song takes to load, from the app's own SongTiming lines: in an app that has been open
+# for a while, then in a new process. YouTube refuses GitHub's machines after a song or two, so the
+# first one counts and the second shows how long getting ready took.
 play() {
   adb shell log -t SongTiming "== $1"
   adb shell am start -p com.xern.xrnzic -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=$2"
@@ -77,16 +78,12 @@ play() {
 }
 adb shell am force-stop com.xern.xrnzic
 adb shell pm clear com.xern.xrnzic
-play 'new install' dQw4w9WgXcQ
+adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
+sleep 25
+play 'open for a while' dQw4w9WgXcQ
 shot song
 adb shell am force-stop com.xern.xrnzic
 play 'new process' kJQP7kiw5Fk
-play 'same process' JGwWNGJdvx8
-adb shell am force-stop com.xern.xrnzic
-adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
-sleep 25
-play 'open for a while' 9bZkp7q19f0
-shot song-last
 adb logcat -d -s SongTiming YouTubeScraper FaradayJsDecoder PoToken > start/timing.txt
 
 adb logcat -d -b crash > start/crash.txt

@@ -80,12 +80,11 @@ fun ForYouSettingsScreen(
         val lists = library ?: return@Page
         SettingGroup(title = stringResource(Res.string.learns_from)) {
             val all = lists.none { it.id in picked }
-            SettingItem(title = stringResource(Res.string.all_playlists), switch = all to { on -> if (on) viewModel.pickAll() })
+            SwitchRow(stringResource(Res.string.all_playlists), all) { on -> if (on) viewModel.pickAll() }
             lists.forEach { list ->
-                SettingItem(
-                    title = if (list.id == LIKED_MUSIC) stringResource(Res.string.liked_music) else list.title,
-                    switch = (list.id in picked) to { on -> viewModel.pick(list.id, on) },
-                )
+                SwitchRow(if (list.id == LIKED_MUSIC) stringResource(Res.string.liked_music) else list.title, list.id in picked) { on ->
+                    viewModel.pick(list.id, on)
+                }
             }
         }
     }
@@ -105,9 +104,9 @@ fun HidingSettingsScreen(
     }
     Page(stringResource(Res.string.hide_playlists), innerPadding, navController) {
         SettingGroup(title = null) {
-            SettingItem(title = stringResource(Res.string.automatic_playlists), switch = hiding.automatic to { on -> edit { it.copy(automatic = on) } })
-            SettingItem(title = stringResource(Res.string.liked_music), switch = hiding.liked to { on -> edit { it.copy(liked = on) } })
-            SettingItem(title = stringResource(Res.string.playlist_list), switch = hiding.lists to { on -> edit { it.copy(lists = on) } })
+            SwitchRow(stringResource(Res.string.automatic_playlists), hiding.automatic) { on -> edit { it.copy(automatic = on) } }
+            SwitchRow(stringResource(Res.string.liked_music), hiding.liked) { on -> edit { it.copy(liked = on) } }
+            SwitchRow(stringResource(Res.string.playlist_list), hiding.lists) { on -> edit { it.copy(lists = on) } }
         }
         SettingGroup(title = null) {
             SettingItem(
@@ -145,6 +144,14 @@ fun HiddenPlaylistsScreen(
         }
     }
 }
+
+/** The whole row switches, not only the switch at its end. */
+@Composable
+private fun SwitchRow(
+    title: String,
+    on: Boolean,
+    change: (Boolean) -> Unit,
+) = SettingItem(title = title, switch = on to change, onClick = { change(!on) })
 
 @Composable
 private fun Page(
