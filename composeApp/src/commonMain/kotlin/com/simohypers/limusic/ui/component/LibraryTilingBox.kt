@@ -1,5 +1,6 @@
 package com.simohypers.limusic.ui.component
 
+import com.simohypers.limusic.ui.screen.foryou.hiding
 import com.simohypers.limusic.ui.screen.home.toShortcut
 import com.simohypers.limusic.ui.theme.rounded
 import androidx.compose.foundation.background
@@ -83,13 +84,14 @@ fun LibraryTilingBox(
     val open = { type: LibraryDynamicPlaylistType ->
         navController.navigate(LibraryDynamicPlaylistDestination(type = type.toStringParams()))
     }
+    val hiding = hiding()
     val songs = @Composable { count: Int? -> count?.let { pluralStringResource(Res.plurals.liked_songs_count, it, it) } }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            QuickTile(
+            if (!hiding.liked) QuickTile(
                 icon = LimusicIcons.Favorite,
                 title = stringResource(Res.string.liked_songs),
                 // Signed in this is YouTube's Liked Music, which the phone's count doesn't know.
@@ -108,7 +110,7 @@ fun LibraryTilingBox(
             ) { open(LibraryDynamicPlaylistType.Downloaded) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            QuickTile(
+            if (!hiding.automatic) QuickTile(
                 icon = LimusicIcons.TrendingUp,
                 title = stringResource(Res.string.most_played),
                 countText = songs(overview?.mostPlayed?.count),

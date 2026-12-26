@@ -1,5 +1,7 @@
 package com.simohypers.limusic.ui.component
 
+import com.simohypers.limusic.domain.foryou.localPlaylistKey
+import com.simohypers.limusic.domain.foryou.HiddenPlaylist
 import com.simohypers.limusic.domain.utils.Ai
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -125,6 +127,7 @@ fun PlaylistMenu(
             onDeletePlaylist = if (own) ({ deleting = true }) else null,
             onRemoveShortcut = onRemoveShortcut,
             onAddShortcut = onAddShortcut,
+            hide = HiddenPlaylist(data.id, data.title),
             onPlay = { viewModel.afterLoad { viewModel.onUIEvent(PlaylistUIEvent.PlayAll) } },
             onShufflePlay = { viewModel.afterLoad { viewModel.onUIEvent(PlaylistUIEvent.Shuffle) } },
             onSelectTracks = onSelectTracks,
@@ -275,6 +278,7 @@ fun LocalPlaylistMenu(
             onDelete = { deleting = true },
             onRemoveShortcut = onRemoveShortcut,
             onAddShortcut = onAddShortcut,
+            hide = HiddenPlaylist(localPlaylistKey(uiState.id), uiState.title),
             onPlay = { viewModel.onUIEvent(LocalPlaylistUIEvent.PlayClick) },
             onShufflePlay = { viewModel.onUIEvent(LocalPlaylistUIEvent.ShuffleClick) },
             onSelectTracks = onSelectTracks,

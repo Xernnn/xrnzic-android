@@ -839,6 +839,21 @@ class Ytmusic {
         )
     }
 
+    /** [videoId]'s radio as anyone would get it: no cookie, and no visitor id that could lead to the account. */
+    suspend fun songRadio(videoId: String) =
+        httpClient.post("next") {
+            ytClient(WEB_REMIX, setLogin = false)
+            headers.remove("X-Goog-Visitor-Id")
+            setBody(
+                buildJsonObject {
+                    put("context", normalJson.encodeToJsonElement(Context.serializer(), WEB_REMIX.toContext(locale, null)))
+                    put("videoId", videoId)
+                    put("playlistId", "RDAMVM$videoId")
+                    put("isAudioOnly", true)
+                },
+            )
+        }
+
     /** A comment's vote or delete: its own token, as the account. */
     suspend fun commentAction(token: String) =
         httpClient.post("comment/perform_comment_action") {

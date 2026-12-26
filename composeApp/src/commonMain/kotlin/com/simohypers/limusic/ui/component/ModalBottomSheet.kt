@@ -1,5 +1,7 @@
 package com.simohypers.limusic.ui.component
 
+import com.simohypers.limusic.domain.foryou.HiddenPlaylist
+import com.simohypers.limusic.ui.screen.foryou.HideRow
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.datetime.TimeZone
@@ -1912,6 +1914,7 @@ fun PlaylistBottomSheet(
     onDeletePlaylist: (() -> Unit)? = null,
     onRemoveShortcut: (() -> Unit)? = null,
     onAddShortcut: (() -> Unit)? = null,
+    hide: HiddenPlaylist? = null,
     onPlay: () -> Unit,
     onShufflePlay: () -> Unit,
     // Only from the page itself: a Home shortcut's menu has no rows to pick.
@@ -1971,6 +1974,7 @@ fun PlaylistBottomSheet(
                         }
                     }
                     ShortcutRow(onAddShortcut, onRemoveShortcut, run)
+                    HideRow(hide, run)
                     if (onEditPlaylist != null) {
                         ActionButton(icon = LimusicIcons.Edit, text = Res.string.edit_playlist) { run(onEditPlaylist) }
                     }
@@ -2020,6 +2024,7 @@ fun LocalPlaylistBottomSheet(
     onDelete: () -> Unit,
     onRemoveShortcut: (() -> Unit)? = null,
     onAddShortcut: (() -> Unit)? = null,
+    hide: HiddenPlaylist? = null,
     onPlay: () -> Unit,
     onShufflePlay: () -> Unit,
     onSelectTracks: (() -> Unit)? = null,
@@ -2033,6 +2038,7 @@ fun LocalPlaylistBottomSheet(
             ActionButton(icon = LimusicIcons.SelectAll, text = Res.string.select_tracks) { run(onSelectTracks) }
         }
         ShortcutRow(onAddShortcut, onRemoveShortcut, run)
+        HideRow(hide, run)
         ActionButton(icon = LimusicIcons.Edit, text = Res.string.edit_playlist) { run(onEditPlaylist) }
         if (onMoveToYouTube != null) {
             ActionButton(icon = LimusicIcons.Cloud, text = Res.string.move_to_youtube_music) { run(onMoveToYouTube) }

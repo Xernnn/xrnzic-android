@@ -287,6 +287,8 @@ val HomeKinds =
 data class HomeLayout(
     val order: List<String> = emptyList(),
     val hidden: Set<String> = emptySet(),
+    /** Shown although [UNKNOWN_SECTIONS] hides the rest of its kind. */
+    val shown: Set<String> = emptySet(),
     /** The mood chip row. */
     val chips: Boolean = true,
     /** The playing cover behind the greeting; off, the header keeps the accent wash. */

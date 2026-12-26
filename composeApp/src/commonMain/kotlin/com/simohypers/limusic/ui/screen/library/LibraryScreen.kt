@@ -1,5 +1,9 @@
 package com.simohypers.limusic.ui.screen.library
 
+import com.simohypers.limusic.ui.screen.foryou.without
+import com.simohypers.limusic.ui.screen.foryou.hidingId
+import com.simohypers.limusic.ui.screen.foryou.hiding
+import com.simohypers.limusic.ui.navigation.destination.list.LocalPlaylistDestination
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
@@ -193,10 +197,12 @@ fun LibraryScreen(
         }
     }
 
+    val hiding = hiding()
     val createdPlaylists by sharedViewModel.createdPlaylists.collectAsStateWithLifecycle()
     val allPlaylists: List<PlaylistType> =
-        remember(yourLocalPlaylist, youTubePlaylist, createdPlaylists, savedPlaylists, loggedIn) {
+        remember(yourLocalPlaylist, youTubePlaylist, createdPlaylists, savedPlaylists, loggedIn, hiding) {
             libraryPlaylists(loggedIn, yourLocalPlaylist.data.orEmpty(), youTubePlaylist.data.orEmpty(), createdPlaylists, savedPlaylists)
+                .filterNot { hiding.hidesEverywhere(it.hidingId()) }
         }
     val playlistsLoading = yourLocalPlaylist is LocalResource.Loading || (loggedIn && youTubePlaylist is LocalResource.Loading)
     val loadPlaylists = { force: Boolean ->
@@ -289,18 +295,18 @@ fun LibraryScreen(
                                 onOpenArtists = { viewModel.setCurrentScreen(LibraryChipType.ARTISTS) },
                             )
                         }
-                        item {
+                        if (!hiding.lists) item {
                             LibrarySectionHeader(
                                 icon = LimusicIcons.QueueMusic,
                                 title = stringResource(Res.string.playlists),
                                 modifier = Modifier.padding(top = 20.dp),
                                 onMore = { viewModel.setCurrentScreen(LibraryChipType.LOCAL_PLAYLIST) },
                             )
-                            PlaylistShelf(navController, allPlaylists, loading = playlistsLoading, onNewPlaylist = { showAddSheet = true })
+                            PlaylistShelf(navController, allPlaylists.filterNot { hiding.hides(it.hidingId()) }, loading = playlistsLoading, onNewPlaylist = { showAddSheet = true })
                         }
                         item {
                             RecentlyAddedList(
-                                data = recentlyAdded.data ?: emptyList(),
+                                data = recentlyAdded.data.orEmpty().filterNot { hiding.hides(it.hidingId()) },
                                 playingVideoId = nowPlaying,
                                 isLoading = recentlyAdded is LocalResource.Loading,
                                 navController = navController,
@@ -375,7 +381,7 @@ fun LibraryScreen(
                 GridLibraryPlaylist(
                     navController,
                     innerPadding.copy(top = topAppBarHeight),
-                    downloadedPlaylist,
+                    downloadedPlaylist.without(hiding),
                     emptyText = Res.string.no_playlists_downloaded,
                     onScrolling = onScrolling,
                     // Read in here, so a queue tick redraws these rows and not the whole screen.
@@ -434,6 +440,10 @@ fun LibraryScreen(
             onImportSpotify = {
                 showAddSheet = false
                 navController.navigate(SpotifyImportDestination())
+            },
+            onCopied = {
+                showAddSheet = false
+                navController.navigate(LocalPlaylistDestination(it))
             },
             onCreate = { title, toYouTube, onResult ->
                 sharedViewModel.createPlaylist(title, toYouTube) { created ->

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- xrnzic's own text, apart from Limusic's strings.xml so that a merge never touches it. -->
+<resources>
+    <string name="for_you">For you</string>
+    <string name="discover">Discover</string>
+    <string name="refresh">Refresh</string>
+    <string name="mix_kicker">Mix</string>
+    <string name="keep_playlist">Save as playlist</string>
+    <string name="learns_from">Learns from</string>
+    <string name="all_playlists">All playlists</string>
+    <string name="hide_playlists">Hide playlists</string>
+    <string name="automatic_playlists">Automatic playlists</string>
+    <string name="liked_music">Liked Music</string>
+    <string name="playlist_list">List of playlists</string>
+    <string name="hidden_playlists">Hidden playlists</string>
+    <string name="hide">Hide</string>
+    <string name="playlist_link">Playlist link</string>
+    <string name="playlist_link_failed">Playlist not found</string>
+</resources>

@@ -65,6 +65,9 @@ class QueueState {
     /** Bumped only when a different queue replaces this one, never by a skip within it. */
     var epoch = 0L
 
+    /** What this queue has played or been moved past, so shuffle knows what is still to come. */
+    val heard = HeardRows()
+
     val shuffled get() = shuffleOrig != null
 
     val shuffleMode
@@ -77,6 +80,7 @@ class QueueState {
 
     /** Move the play pointer within this queue. Past the head, Previous has a track of its own. */
     fun seekTo(index: Int) {
+        heard.add(epoch, items.getOrNull(current)?.videoId)
         current = index
         if (index > 0) prev = null
     }
@@ -473,6 +477,7 @@ fun QueueState.setShuffle(
     when {
         cur == ShuffleMode.Off -> {
             shuffleOrig = items.toMutableList()
+            bringBackUnheard()
             shuffleUpcoming(items, current, whole)
         }
         next == ShuffleMode.Off -> {

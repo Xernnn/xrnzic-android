@@ -1,5 +1,6 @@
 package com.simohypers.limusic.ui.component
 
+import com.simohypers.limusic.ui.screen.foryou.PlaylistLinkField
 import androidx.compose.material3.LocalContentColor
 import com.simohypers.limusic.ui.theme.rounded
 import androidx.compose.foundation.background
@@ -67,6 +68,7 @@ fun NewPlaylistSheet(
     canPickYouTube: Boolean = signedIn,
     onDismiss: () -> Unit,
     onImportSpotify: (() -> Unit)? = null,
+    onCopied: ((Long) -> Unit)? = null,
     onCreate: (title: String, onYouTube: Boolean, onResult: (Boolean) -> Unit) -> Unit,
 ) {
     var title by remember { mutableStateOf("") }
@@ -121,6 +123,7 @@ fun NewPlaylistSheet(
         ) {
             if (creating) LimusicLoader(Modifier.size(20.dp), color = LocalContentColor.current) else Text(stringResource(Res.string.create))
         }
+        if (onCopied != null) PlaylistLinkField(onCopied)
         if (onImportSpotify != null) {
             HorizontalDivider(color = colors.disabled.copy(alpha = 0.3f), thickness = 0.5.dp)
             Row(

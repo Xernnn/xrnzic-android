@@ -4,6 +4,7 @@ import android.content.Context
 import com.simohypers.limusic.kotlinytmusicscraper.cipher.FaradayCipherEngine
 import com.simohypers.limusic.kotlinytmusicscraper.cipher.InnerTubeLogLevel
 import com.simohypers.limusic.kotlinytmusicscraper.cipher.InnerTubeLogger
+import com.simohypers.limusic.kotlinytmusicscraper.cipher.SavedPlayer
 import com.simohypers.limusic.ktorext.getEngine
 import com.simohypers.limusic.logger.Logger
 import dev.maxrave.pipepipe.extractor.exceptions.ParsingException
@@ -13,6 +14,7 @@ import io.ktor.client.HttpClient
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import org.koin.mp.KoinPlatform.getKoin
+import okio.Path.Companion.toOkioPath
 import java.io.File
 import java.util.concurrent.Executors
 
@@ -50,6 +52,7 @@ internal class FaradayJsDecoder : YoutubeJavaScriptDecoder {
             bridgedLogger,
             savedPlayerId = { runCatching { saved.readText().trim() }.getOrNull() },
             savePlayerId = { runCatching { saved.writeText(it) } },
+            saved = SavedPlayer(saved.parentFile!!.toOkioPath()),
         )
     }
 

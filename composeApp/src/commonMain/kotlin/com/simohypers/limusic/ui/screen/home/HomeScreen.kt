@@ -1,5 +1,12 @@
 package com.simohypers.limusic.ui.screen.home
 
+import com.simohypers.limusic.viewModel.without
+import com.simohypers.limusic.viewModel.hides
+import com.simohypers.limusic.viewModel.arrangeWithForYou
+import com.simohypers.limusic.viewModel.ForYouViewModel
+import com.simohypers.limusic.viewModel.FOR_YOU_SECTION
+import com.simohypers.limusic.ui.screen.foryou.hiding
+import com.simohypers.limusic.ui.screen.foryou.ForYouSection
 import com.simohypers.limusic.ui.theme.rounded
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -224,7 +231,10 @@ fun HomeScreen(
     val accountInfo by viewModel.accountInfo.collectAsStateWithLifecycle()
     val homeItems by viewModel.homeItemList.collectAsStateWithLifecycle()
     // Quick picks leads Home wherever YouTube put it (stable sort: the rest keep their order).
-    val homeData = remember(homeItems) { homeItems.sortedByDescending { it.isQuickPicks() } }
+    val hiding = hiding()
+    val homeData = remember(homeItems, hiding) { homeItems.without(hiding).sortedByDescending { it.isQuickPicks() } }
+    val forYou: ForYouViewModel = koinViewModel()
+    val mixes by forYou.mixes.collectAsStateWithLifecycle()
     val params by viewModel.params.collectAsStateWithLifecycle()
     val layout by viewModel.homeLayout.collectAsStateWithLifecycle()
     // Every shelf the feed sends, in the order Edit Home set, ours ahead of YouTube's as on desktop.
@@ -236,11 +246,12 @@ fun HomeScreen(
             homeData.map { item -> HomeBlock.Shelf(item, homeShelfKind(item.title, item.moreEndpoint?.browseId)) }
         }
     val blocks =
-        remember(shelves, params, layout) {
+        remember(shelves, params, layout, mixes.isEmpty()) {
             if (params != null) {
                 shelves
             } else {
-                layout.arrange(listOf<HomeBlock>(HomeBlock.Shortcuts) + shelves) { it.section }.filterNot { it.section in layout.hidden }
+                val ours = listOfNotNull(HomeBlock.ForYou.takeIf { mixes.isNotEmpty() }, HomeBlock.Shortcuts)
+                layout.arrangeWithForYou(ours + shelves) { it.section }.filterNot { layout.hides(it.section) }
             }
         }
     // What Edit Home lists: ours and every kind Home knows, in Home's order, whether or not the feed
@@ -248,7 +259,7 @@ fun HomeScreen(
     val sections =
         remember(shelves, layout) {
             val present = shelves.map { it.section }.distinct()
-            layout.arrange(listOf(SHORTCUTS_SECTION) + present + HomeKinds.filterNot { it in present }) { it }
+            layout.arrangeWithForYou(listOf(FOR_YOU_SECTION, SHORTCUTS_SECTION) + present + HomeKinds.filterNot { it in present }) { it }
         }
     var showEditHome by rememberSaveable { mutableStateOf(false) }
     if (showEditHome) {
@@ -322,8 +333,13 @@ fun HomeScreen(
             }
         }
     }
+    // Made for the first time under a Home that is up already: it would land above the top row.
+    LaunchedEffect(mixes.isEmpty()) {
+        if (mixes.isNotEmpty() && scrollState.firstVisibleItemIndex <= 1 && !scrollState.isScrollInProgress) scrollState.scrollToItem(0)
+    }
     LaunchedEffect(key1 = loading) {
         if (!loading) {
+            forYou.update()
             isRefreshing = false
             sharedViewModel.reloadDestinationDone()
             coroutineScope.launch {
@@ -392,7 +408,7 @@ fun HomeScreen(
         ) {
             Crossfade(targetState = loading, label = "Home Shimmer") { loading ->
                 if (!loading) {
-                    if (homeData.isEmpty()) {
+                    if (homeItems.isEmpty() && mixes.isEmpty()) {
                         OfflineErrorState(
                             onRetry = onRefresh,
                             onOpenDownloaded = {
@@ -448,7 +464,9 @@ fun HomeScreen(
                                     val item = (block as? HomeBlock.Shelf)?.item
                                     // Quick picks takes the hero carousel and the song-card shelves ("Your
                                     // daily discover") take the 4-row list, swapped from upstream.
-                                    if (item == null) {
+                                    if (block == HomeBlock.ForYou) {
+                                        ForYouSection(mixes, forYou, navController)
+                                    } else if (item == null) {
                                         ShortcutsSection(viewModel, navController)
                                     } else if ((block as HomeBlock.Shelf).kind == "quick_picks") {
                                         HomeDiscoverSection(
@@ -647,6 +665,11 @@ private sealed interface HomeBlock {
     data object Shortcuts : HomeBlock {
         override val key = SHORTCUTS_SECTION
         override val section = SHORTCUTS_SECTION
+    }
+
+    data object ForYou : HomeBlock {
+        override val key = FOR_YOU_SECTION
+        override val section = FOR_YOU_SECTION
     }
 
     data class Shelf(
