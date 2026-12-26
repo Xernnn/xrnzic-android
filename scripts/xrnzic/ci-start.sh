@@ -68,6 +68,24 @@ shot library-hidden
 tap Playlists
 shot playlists-page
 
+# The recognition page opens from the search field, and the switch for non-music parts is there. The
+# emulator hears nothing, so what a microphone gives is not tried.
+tap Search
+tap 'Recognise a song'
+tap Listen --look
+shot recognise
+adb shell input keyevent BACK
+sleep 2
+tap Home
+tap corner
+tap Playback
+for _ in 1 2 3 4 5 6; do
+  adb shell uiautomator dump /sdcard/ui.xml && adb exec-out cat /sdcard/ui.xml | grep -q 'Skip non-music parts' && break
+  adb shell input swipe 160 500 160 200 400
+done
+tap 'Skip non-music parts' --look
+shot skipping
+
 # How long a song takes to load, from the app's own SongTiming lines: in an app that has been open
 # for a while, then in a new process. YouTube refuses GitHub's machines after a song or two, so the
 # first one counts and the second shows how long getting ready took.
