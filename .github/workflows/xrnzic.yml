@@ -50,3 +50,31 @@ jobs:
           path: androidApp/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+
+  # The app starts and shows its first page, on an emulator without a Google account.
+  starts:
+    needs: apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: xrnzic-apk
+      - name: Let the emulator use the processor's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: ./scripts/xrnzic/ci-start.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xrnzic-start
+          path: start/
+          retention-days: 14
