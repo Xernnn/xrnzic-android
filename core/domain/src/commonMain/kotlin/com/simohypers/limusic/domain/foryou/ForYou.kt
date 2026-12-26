@@ -82,6 +82,12 @@ private class Quota(
     }
 }
 
+/** Track.isAvailable is not asked: playlists and the player's queue fill it with false for songs that play. */
+fun Track.mayBeSeed(
+    blocks: BlockList,
+    skipped: Set<String>,
+) = !blocks.blocks(this) && videoId !in skipped
+
 /**
  * Today's songs to ask about: two thirds from [taste], one third from [recent], each filling in for
  * the other when it is short. Empty when there are too few songs to learn from.

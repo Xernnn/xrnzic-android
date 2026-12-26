@@ -24,6 +24,7 @@ import com.simohypers.limusic.domain.foryou.drawSeeds
 import com.simohypers.limusic.domain.foryou.hiding
 import com.simohypers.limusic.domain.foryou.isAutomaticPlaylist
 import com.simohypers.limusic.domain.foryou.localPlaylistKey
+import com.simohypers.limusic.domain.foryou.mayBeSeed
 import com.simohypers.limusic.domain.foryou.mixes
 import com.simohypers.limusic.domain.foryou.playlistKey
 import com.simohypers.limusic.domain.foryou.setTastePick
@@ -144,8 +145,9 @@ internal class ForYouRepositoryImpl(
         val taste = taste()
         val recent = recent()
 
-        fun usable(track: Track) = track.isAvailable && !blocks.blocks(track) && track.videoId !in skipped
+        fun usable(track: Track) = track.mayBeSeed(blocks, skipped)
         val seeds = drawSeeds(taste.filter(::usable), recent.filter(::usable), Random(day * 1000 + draw))
+        Logger.i(TAG, "${taste.size} songs of the listener's, ${recent.size} played lately, ${seeds.size} to ask about")
         if (seeds.isEmpty()) return
         forgetOldRadios()
         // Nothing came (offline, refused): what was there stays, and Home tries again later.
@@ -154,6 +156,7 @@ internal class ForYouRepositoryImpl(
         kept = new
         write(this.made, new)
         mixes.value = made
+        Logger.i(TAG, "${made.size} mixes made")
     }
 
     private suspend fun signedIn() = store.loggedIn.first() == DataStoreManager.TRUE

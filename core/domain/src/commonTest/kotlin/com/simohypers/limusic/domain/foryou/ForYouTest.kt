@@ -177,4 +177,13 @@ class ForYouTest {
         assertTrue(countsAsPlayed(120, 3600))
         assertFalse(countsAsPlayed(60, null))
     }
+
+    /** What playlists and the player's queue say of songs that play. */
+    @Test
+    fun aSongMarkedUnavailableIsStillAskedAbout() {
+        val own = List(12) { song("s$it", "artist $it").copy(isAvailable = false) }
+        assertTrue(own.all { it.mayBeSeed(nobody, emptySet()) })
+        assertFalse(own[0].mayBeSeed(nobody, setOf("s0")))
+        assertEquals(12, drawSeeds(own.filter { it.mayBeSeed(nobody, emptySet()) }, emptyList(), Random(1)).size)
+    }
 }

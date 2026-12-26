@@ -45,6 +45,10 @@ adb shell input keyevent BACK
 sleep 2
 adb shell input keyevent BACK
 sleep 2
+# Back to Home, wherever the last steps ended.
+adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
+sleep 3
+tap Home
 tap corner
 shot settings
 tap 'For you'
