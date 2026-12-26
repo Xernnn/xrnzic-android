@@ -284,7 +284,7 @@ private suspend fun settingsSummary(): String? =
 /** The version, the phone and the settings, above the log in an export or a bug report. */
 private suspend fun logHeader(): String =
     buildString {
-        appendLine("Limusic ${VersionManager.getVersionName()} · ${deviceSummary()}")
+        appendLine("xrnzic ${VersionManager.getVersionName()} · ${deviceSummary()}")
         settingsSummary()?.let { appendLine("Settings: $it") }
         appendLine()
     }
@@ -336,7 +336,7 @@ internal suspend fun exportLog(chooserTitle: String): Boolean {
     return shareImage(bytes, fileName, chooserTitle, mimeType = "text/plain")
 }
 
-private const val NEW_ISSUE = "https://github.com/SimoHypers/limusic-android/issues/new"
+private const val NEW_ISSUE = "https://github.com/Xernnn/xrnzic-android/issues/new"
 
 /**
  * GitHub's bug form (`.github/ISSUE_TEMPLATE/bug_report.yml`) with the version and the phone filled

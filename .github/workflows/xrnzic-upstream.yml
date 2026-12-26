@@ -1,0 +1,28 @@
+name: New Limusic release
+
+# Looks once a day for a Limusic release that is not in xrnzic yet and opens an issue about it, saying
+# whether it merges cleanly. It changes no code: scripts/xrnzic/upstream.sh does the merge.
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: ci
+          GIT_AUTHOR_EMAIL: ci@localhost
+          GIT_COMMITTER_NAME: ci
+          GIT_COMMITTER_EMAIL: ci@localhost
+        run: ./scripts/xrnzic/upstream.sh --notice

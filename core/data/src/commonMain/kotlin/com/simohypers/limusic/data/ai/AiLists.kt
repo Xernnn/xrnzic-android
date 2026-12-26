@@ -132,6 +132,6 @@ class AiLists(
         /** Both lists grow by tens of entries a day; twice a day is fresh enough, and a 304 costs nothing. */
         private const val EVERY_S = 12 * 3600L
         private const val HOUR_MS = 3_600_000L
-        private const val USER_AGENT = "Limusic Android (https://github.com/SimoHypers/limusic)"
+        private const val USER_AGENT = "Limusic Android (xrnzic fork; https://github.com/Xernnn/xrnzic-android)"
     }
 }

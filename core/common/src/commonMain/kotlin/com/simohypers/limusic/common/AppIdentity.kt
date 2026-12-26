@@ -11,5 +11,5 @@ data class AppIdentity(
     val lyricsServer: String = "",
 ) {
     val userAgent: String
-        get() = "Limusic/$versionName ($applicationId; $platform)"
+        get() = "xrnzic/$versionName ($applicationId; $platform)"
 }

@@ -36,7 +36,7 @@ import org.koin.mp.KoinPlatform.getKoin
 import kotlin.time.Duration.Companion.hours
 
 private const val TAG = "Updater"
-private const val GITHUB = "https://api.github.com/repos/SimoHypers/limusic-android"
+private const val GITHUB = "https://api.github.com/repos/Xernnn/xrnzic-android"
 
 /** A release newer than this build, with the APK picked for this phone. */
 data class AvailableUpdate(
@@ -134,7 +134,7 @@ object Updater {
         return releases
             .filter { !it.draft }
             .mapNotNull { release ->
-                val version = release.tag.removePrefix("v").takeIf(::isVersion) ?: return@mapNotNull null
+                val version = release.tag.removePrefix("xrnzic-v").takeIf(::isVersion) ?: return@mapNotNull null
                 val apk =
                     release.assets.firstOrNull { it.name.endsWith("-$abi.apk") }
                         ?: release.assets.firstOrNull { it.name.endsWith("-universal.apk") }
@@ -177,7 +177,7 @@ object Updater {
         val beta = isBeta()
         return releases
             .filter { !it.draft && (beta || !it.prerelease) }
-            .map { ReleaseNote(it.tag.removePrefix("v"), it.publishedAt?.substringBefore('T').orEmpty(), it.body.orEmpty()) }
+            .map { ReleaseNote(it.tag.removePrefix("xrnzic-v"), it.publishedAt?.substringBefore('T').orEmpty(), it.body.orEmpty()) }
     }
 
     /** After the channel changes: drop what the old one offered and ask the new one. */

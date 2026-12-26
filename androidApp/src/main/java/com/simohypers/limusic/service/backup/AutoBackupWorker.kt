@@ -159,7 +159,7 @@ class AutoBackupWorker(
             put(MediaStore.Downloads.DISPLAY_NAME, fileName)
             put(MediaStore.Downloads.MIME_TYPE, "application/zip")
             if (isQ) {
-                put(MediaStore.Downloads.RELATIVE_PATH, "Download/Limusic")
+                put(MediaStore.Downloads.RELATIVE_PATH, "Download/xrnzic")
                 put(MediaStore.Downloads.IS_PENDING, 1)
             }
         }
@@ -204,7 +204,7 @@ class AutoBackupWorker(
             }
 
             val selectionArgs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                arrayOf("Download/Limusic/", "limusic_backup_%.zip")
+                arrayOf("Download/xrnzic/", "limusic_backup_%.zip")
             } else {
                 arrayOf("limusic_backup_%.zip")
             }

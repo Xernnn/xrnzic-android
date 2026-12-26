@@ -1,0 +1,52 @@
+name: xrnzic
+
+# xrnzic's Android build: the only workflow of this repo that runs (Limusic's own are switched off in
+# the repo's settings, not deleted, so that merges never conflict on them). The APKs are unsigned:
+# scripts/xrnzic/release.mjs signs them with the key on the owner's computer, which never comes here.
+on:
+  push:
+    branches: [xrnzic]
+  pull_request:
+    branches: [xrnzic]
+  workflow_dispatch:
+
+concurrency:
+  group: xrnzic-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GRADLE: ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC -Dfile.encoding=UTF-8" -Pkotlin.daemon.jvmargs=-Xmx4g
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: eval "$GRADLE --continue :composeApp:testAndroidHostTest :common:testAndroidHostTest :lyricsService:testAndroid"
+
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: eval "$GRADLE :androidApp:assembleRelease"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xrnzic-apk
+          path: androidApp/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -13,6 +13,14 @@ val limusicSigning: Properties? =
         ?.takeIf { it.exists() }
         ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
+// xrnzic's releases are signed with the key beside the main checkout. Elsewhere (a worktree, CI) there
+// is none, and Limusic's own way above applies.
+val xrnSigning: Properties? =
+    rootProject.file("../xrn-signing.properties").takeIf { it.isFile }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
+
+val xrnzicVersion: String =
+    Properties().apply { rootProject.file("xrnzic.properties").inputStream().use { load(it) } }.getProperty("version")
+
 // version-name in libs.versions.toml is the only version. The code follows from it, so an RC always
 // ranks below its release and Android never sees a downgrade: 1.2.3 -> 1020399, 1.2.3-rc.4 -> 1020304.
 // Ceiling: minor and patch below 100, rc below 99.
@@ -37,12 +45,10 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.limusic.android"
+        applicationId = "com.xern.xrnzic"
         minSdk = 26
         targetSdk = 36
-        versionName =
-            libs.versions.version.name
-                .get()
+        versionName = xrnzicVersion
         versionCode = versionCodeOf(versionName!!)
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled = true
@@ -61,6 +67,14 @@ android {
     }
 
     signingConfigs {
+        xrnSigning?.let { props ->
+            create("xrnzic") {
+                storeFile = rootProject.file("..").resolve(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
         limusicSigning?.let { props ->
             create("limusic") {
                 storeFile = file(props.getProperty("storeFile"))
@@ -79,7 +93,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("limusic")
+            signingConfig = signingConfigs.findByName("xrnzic") ?: signingConfigs.findByName("limusic")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -97,8 +111,8 @@ android {
         }
         debug {
             isMinifyEnabled = false
-            // The id stays com.limusic.android in every build type: it is the installed app.
-            signingConfig = signingConfigs.findByName("limusic") ?: signingConfigs.getByName("debug")
+            // The id stays com.xern.xrnzic in every build type: it is the installed app.
+            signingConfig = signingConfigs.findByName("xrnzic") ?: signingConfigs.findByName("limusic") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

@@ -14,6 +14,24 @@ plugins {
     alias(libs.plugins.build.config)
 }
 
+// Limusic's resources with this app's name in the text, made at build time so that its strings files
+// stay as Limusic writes them and never conflict in a merge. Its own lyrics service and its Discord
+// app, whose name and badge Discord shows, keep their name.
+val brandedResources =
+    tasks.register<Sync>("brandedResources") {
+        from("src/commonMain/composeResources")
+        into(layout.buildDirectory.dir("brandedResources"))
+        filteringCharset = "UTF-8"
+        filesMatching("**/strings.xml") {
+            filter { line ->
+                val theirs =
+                    "Limusic Lyrics" in line || "name=\"lyrics_" in line ||
+                        ("name=\"discord_" in line && "name=\"discord_button_app\"" !in line)
+                if (theirs) line else line.replace("Limusic", "xrnzic")
+            }
+        }
+    }
+
 // composeApp uses the `android.kotlin.multiplatform.library` plugin, so with the
 // default `generateResClass = auto` Compose skips generating the `Res` class
 // (it treats a KMP *library* module as not owning the public resource class).
@@ -22,6 +40,7 @@ compose.resources {
     generateResClass = always
     // Fixed so the generated Res package does not follow rootProject.name.
     packageOfResClass = "limusic.composeapp.generated.resources"
+    customDirectory(sourceSetName = "commonMain", directoryProvider = brandedResources.map { layout.projectDirectory.dir(it.destinationDir.path) })
 }
 
 kotlin {
@@ -156,8 +175,7 @@ buildkonfig {
     exposeObjectWithName = "BuildKonfig"
     defaultConfigs {
         val versionName =
-            libs.versions.version.name
-                .get()
+            Properties().apply { rootProject.file("xrnzic.properties").inputStream().use { load(it) } }.getProperty("version")
         buildConfigField(STRING, "versionName", versionName)
         // No crash reporting in this app; kept so configCrashlytics keeps its signature.
         buildConfigField(STRING, "sentryDsn", "")

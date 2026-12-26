@@ -1,0 +1,47 @@
+<img src="../docs/xrnzic/icon.svg" width="96" alt="">
+
+# xrnzic for Android
+
+A YouTube Music player: [Limusic for Android](https://github.com/SimoHypers/limusic-android) with
+changes of its own, following Limusic's releases. The Linux app is
+[xrnzic](https://github.com/Xernnn/xrnzic). Limusic's own README is [here](../README.md).
+
+## Updates
+
+There are two kinds, and they don't get in each other's way.
+
+**The app updates itself** from this repo's releases, and only from here. xrnzic has a version number
+of its own (`xrnzic.properties`), apart from Limusic's.
+
+**Limusic's new releases** are looked for once a day; an issue appears here when there is one, saying
+whether it merges cleanly. Then:
+
+```sh
+scripts/xrnzic/upstream.sh          # merges it on its own branch and opens a pull request
+# merge the pull request once its checks pass
+node scripts/xrnzic/release.mjs     # signs the build GitHub made and publishes it
+```
+
+`scripts/xrnzic/upstream.sh --check` only says what is new. For a change of your own: raise the
+version, push to `xrnzic`, and run `release.mjs` once the build passes.
+
+## Changing it
+
+Limusic's files are changed as little as possible, so that its releases keep merging. Put new things
+in files of their own and call them from Limusic's with a line or two. What xrnzic changes today:
+
+- `xrnzic.properties`: the version.
+- `androidApp/build.gradle.kts`: the app id `com.xern.xrnzic` and the signing key.
+- `composeApp/build.gradle.kts`: Limusic's text gets the new name while building, so its translations
+  are untouched.
+- One-line changes where Limusic names itself or its repo (`Updater.kt`, `AppLogFiles.kt` and a few
+  more), and the icons.
+- `scripts/xrnzic/`, `docs/xrnzic/` and the two `xrnzic` workflows.
+
+Limusic's own workflows are still in `.github/workflows`, switched off in the repo's settings.
+
+## Credit
+
+Made by [SimoHypers](https://github.com/SimoHypers) and Limusic's contributors: the app, its design,
+its lyrics service. If you like it, support them there. Report xrnzic's problems here, not there.
+Licensed under the [GPL-3.0](../LICENSE), as Limusic is. Not affiliated with YouTube or Google.

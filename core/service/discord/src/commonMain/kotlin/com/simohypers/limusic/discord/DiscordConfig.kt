@@ -73,7 +73,7 @@ data class DiscordTrack(
 const val DISCORD_CONFIG_KEY = "discord_rpc_config"
 
 const val APP_NAME = "Limusic"
-const val APP_URL = "https://github.com/SimoHypers/Limusic"
+const val APP_URL = "https://github.com/Xernnn/xrnzic"
 
 /** The badge Discord draws over the artwork's corner. Served from the desktop repo, like desktop. */
 const val BADGE_URL = "https://raw.githubusercontent.com/SimoHypers/limusic/master/src-tauri/icons/128x128.png"
@@ -119,7 +119,7 @@ fun DiscordTrack.button(kind: String): Pair<String, String>? {
             "listen" -> "Listen on YouTube Music" to link("title")
             "album" -> "View album" to link("album")
             "artist" -> "View artist" to link("artist")
-            "app" -> "Get Limusic" to APP_URL
+            "app" -> "Get xrnzic" to APP_URL
             else -> return null
         }
     return url?.takeIf { it.length <= MAX_BUTTON_URL }?.let { label to it }
