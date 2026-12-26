@@ -58,3 +58,49 @@ Hiding only takes something out of sight: nothing is deleted, unsaved or changed
 - **Hidden playlists**, a row in Settings that lists the ones hidden one by one, each with Show.
 
 All start off. Hidden playlists still count as taste unless they are taken out there.
+
+
+
+## Between linked devices
+
+Rides Limusic's device link (Settings, Devices) beside its history and searches, and under the same
+switch: only between two devices that both said yes to "Share history and searches". An action of its
+own, `sync_xrnzic`, which a plain Limusic ignores. Sent after the hello, and again 2 seconds after a
+change. Unknown fields are ignored; a missing one means "nothing to say", never "empty".
+
+    { "v": 1,
+      "taste":  { "at_ms": 0, "ids": ["PL…", "LM"] },
+      "hiding": { "at_ms": 0, "automatic": false, "liked": false,
+                  "playlists": [ { "id": "PL…", "title": "…" } ] },
+      "skips":  { "<videoId>": 2 },
+      "mixes":  { "made_ms": 0, "day": "2026-01-31", "account": "<hash>",
+                  "lists": [ { "discover": true, "title": "…", "songs": [ <song as in sync_plays> ] } ] } }
+
+- `taste`, `hiding`: the newest `at_ms` wins whole. Ids are bare, without `VL`. Playlists that live on
+  one device only are never sent; the receiver keeps its own beside what arrives.
+- The switch for the list of playlists stays with its device: it means different things on each.
+- `skips`: the larger count per song.
+- `mixes`: the newest `made_ms` wins, so both show the same mixes that day. Taken only when `account`
+  (first 16 hex digits of SHA-256 of the signed-in channel id; empty signed out) is the same on both.
+  Refresh on either redraws both. A device that receives today's mixes does not make its own.
+- A message over 200 kB is sent without `mixes`. What arrives is checked like any outside input:
+  lists and texts are capped, ids must look like YouTube's.
+
+The details, which `sync-sample.json` holds both apps to (`mine` and a case's `message` must give
+`after` at `now_ms`; a case's own `account` stands for this device's, `null` for unknown):
+
+- The action carries `"kind": "sync_xrnzic"` beside `v`, like the other sync actions.
+- The channel id is the first `browseId` starting with `UC` in the header of YouTube Music's
+  `account/account_menu` answer, or else anywhere in that answer. Signed in with the id unknown is not
+  signed out: such a device neither sends nor takes mixes.
+- A field missing inside a part keeps what is here (`hiding` without `playlists`). A part without its
+  time, `taste` without `ids` and `mixes` without `lists` or `account` say nothing. The same time
+  changes nothing.
+- A time more than a day ahead of the clock is refused, so one wrong clock cannot win for good. A
+  change made here is stamped with the clock, or 1 ms after the last stamp when that is later.
+- A choice made before stamps were kept counts as `at_ms` 1, one never made as 0.
+- After the hello everything goes out. After a change, `mixes` is left out for a device known to have
+  the same `made_ms`.
+
+**Saving a mix**: signed in, "Save as playlist" makes a private playlist in the account, so it is on
+every device; signed out, one on this device. **Pasting a link** still makes one on this device.

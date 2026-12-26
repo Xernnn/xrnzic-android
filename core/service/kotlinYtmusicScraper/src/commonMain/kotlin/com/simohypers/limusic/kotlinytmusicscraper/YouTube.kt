@@ -25,6 +25,7 @@ import com.simohypers.limusic.kotlinytmusicscraper.models.MusicTwoRowItemRendere
 import com.simohypers.limusic.kotlinytmusicscraper.models.PlaylistItem
 import com.simohypers.limusic.kotlinytmusicscraper.models.Run
 import com.simohypers.limusic.kotlinytmusicscraper.models.savedToLibrary
+import com.simohypers.limusic.kotlinytmusicscraper.parser.accountChannelId
 import com.simohypers.limusic.kotlinytmusicscraper.parser.LibraryPage
 import com.simohypers.limusic.kotlinytmusicscraper.parser.HistoryShelf
 import com.simohypers.limusic.kotlinytmusicscraper.parser.parseHistory
@@ -2050,6 +2051,12 @@ class YouTube {
                 .openPopupAction.popup.multiPageMenuRenderer.header
                 ?.activeAccountHeaderRenderer
                 ?.toAccountInfo()
+        }
+
+    /** The signed-in account's channel, or null when YouTube does not say (xrnzic). */
+    suspend fun channelId(): Result<String?> =
+        runCatching {
+            ytMusic.normalJson.parseToJsonElement(ytMusic.accountMenu(null, WEB_REMIX).bodyAsText()).accountChannelId()
         }
 
     suspend fun getAccountListWithPageId(customCookie: String): Result<List<AccountInfo>> =

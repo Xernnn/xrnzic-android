@@ -1,6 +1,8 @@
 package com.simohypers.limusic.data.listentogether
 
 import com.simohypers.limusic.data.db.datasource.LocalDataSource
+import com.simohypers.limusic.data.foryou.SYNC_XRNZIC
+import com.simohypers.limusic.data.foryou.XrnzicSync
 import com.simohypers.limusic.domain.data.entities.SearchHistory
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.listentogether.DeviceLinkSession
@@ -51,6 +53,7 @@ internal class LinkSync(
     private val dataStore: DataStoreManager,
     private val local: LocalDataSource,
     private val scope: CoroutineScope,
+    private val xrnzic: XrnzicSync,
 ) {
     @Serializable
     private data class Peer(
@@ -101,6 +104,7 @@ internal class LinkSync(
     private var appliedTheme: String? = null
 
     fun start() {
+        scope.launch { xrnzic.changes.collect { forEachSharing({ it.history }) { sendXrnzic(it, all = false) } } }
         scope.launch {
             session.events.collect { e ->
                 when (e) {
@@ -201,12 +205,21 @@ internal class LinkSync(
                 if (sharing && h.history) sendPlays(from, a.long("plays_since"))
                 if (sharing && h.searches) sendSearches(from)
                 if (h.theme) sendTheme(from)
+                if (sharing && h.history) sendXrnzic(from, all = true)
             }
             "sync_pull" -> if (sharing && heard.value[from]?.history == true) sendPlays(from, a.long("plays_since"))
             "sync_plays" -> if (sharing) receivePlays(from, a)
             "sync_searches" -> if (sharing) receiveSearches(a)
             "sync_theme" -> if (matchNow()) receiveTheme(a)
+            SYNC_XRNZIC -> if (sharing && heard.value[from]?.history == true) xrnzic.receive(from, a)
         }
+    }
+
+    private suspend fun sendXrnzic(
+        to: String,
+        all: Boolean,
+    ) {
+        xrnzic.message(to, all)?.let { session.sync(to, it) }
     }
 
     // ---- Plays ----

@@ -131,6 +131,11 @@ internal class LocalDataSource(
         limit: Int,
     ) = databaseDao.getOwnListensSince(since, limit)
 
+    suspend fun getAllListensSince(
+        since: Long,
+        limit: Int,
+    ) = databaseDao.getAllListensSince(since, limit)
+
     fun ownListenCount() = databaseDao.ownListenCount()
 
     fun listenTimes() = databaseDao.listenTimes()

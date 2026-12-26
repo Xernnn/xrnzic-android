@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.simohypers.limusic.common.Config
 import com.simohypers.limusic.domain.foryou.ForYouRepository
 import com.simohypers.limusic.domain.foryou.Mix
+import com.simohypers.limusic.domain.foryou.SavedPlaylist
 import com.simohypers.limusic.domain.foryou.TasteList
 import com.simohypers.limusic.domain.foryou.setTastePick
 import com.simohypers.limusic.domain.foryou.tastePicks
@@ -20,6 +21,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import limusic.composeapp.generated.resources.Res
+import limusic.composeapp.generated.resources.youtube_write_failed
+import org.jetbrains.compose.resources.getString
 
 class ForYouViewModel(
     private val forYou: ForYouRepository,
@@ -70,10 +74,19 @@ class ForYouViewModel(
     fun keep(
         mix: Mix,
         title: String,
-        onKept: (Long) -> Unit,
+        onKept: (SavedPlaylist) -> Unit,
     ) {
-        viewModelScope.launch { forYou.keepAsPlaylist(title, mix.songs)?.let(onKept) }
+        if (keeping) return
+        keeping = true
+        viewModelScope.launch {
+            val saved = forYou.savePlaylist(title, mix.songs)
+            keeping = false
+            if (saved == null) makeToast(getString(Res.string.youtube_write_failed)) else onKept(saved)
+        }
     }
+
+    /** A second tap while the account answers would make a second playlist. */
+    private var keeping = false
 
     fun copyPlaylist(
         id: String,

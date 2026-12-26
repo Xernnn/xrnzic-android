@@ -1178,6 +1178,17 @@ interface DatabaseDao {
         limit: Int,
     ): List<ListenRow>
 
+    /** Plays from [since] on, linked devices' too, newest first (xrnzic's For you). */
+    @Query(
+        "SELECT l.videoId, l.playedAt, l.secs, s.title, s.artistName, s.artistId, s.albumName, s.albumId, " +
+            "s.durationSeconds, s.thumbnails, s.videoType FROM listens l LEFT JOIN song s ON s.videoId = l.videoId " +
+            "WHERE l.playedAt >= :since ORDER BY l.playedAt DESC LIMIT :limit",
+    )
+    suspend fun getAllListensSince(
+        since: Long,
+        limit: Int,
+    ): List<ListenRow>
+
     @Query("SELECT COUNT(*) FROM listens WHERE origin = ''")
     fun ownListenCount(): Flow<Int>
 
