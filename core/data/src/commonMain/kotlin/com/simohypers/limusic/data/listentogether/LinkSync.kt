@@ -104,6 +104,7 @@ internal class LinkSync(
     private var appliedTheme: String? = null
 
     fun start() {
+        scope.launch { runCatching { local.repairLengthsSavedAsAlbums() } }
         scope.launch { xrnzic.changes.collect { forEachSharing({ it.history }) { sendXrnzic(it, all = false) } } }
         scope.launch {
             session.events.collect { e ->

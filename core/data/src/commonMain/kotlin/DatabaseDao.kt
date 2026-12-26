@@ -367,6 +367,16 @@ interface DatabaseDao {
         artistId: List<String>?,
     )
 
+    /** xrnzic: rows saved with their length ("3:45") as the album's name get it back as the length. */
+    @Query(
+        "UPDATE song SET durationSeconds = CASE WHEN durationSeconds = 0 AND length(albumName) < 6 THEN " +
+            "CAST(substr(albumName, 1, instr(albumName, ':') - 1) AS INTEGER) * 60 + CAST(substr(albumName, -2) AS INTEGER) " +
+            "ELSE durationSeconds END, albumName = NULL, albumId = NULL " +
+            "WHERE (albumId IS NULL OR albumId = '') AND (albumName GLOB '[0-9]:[0-5][0-9]' " +
+            "OR albumName GLOB '[0-9][0-9]:[0-5][0-9]' OR albumName GLOB '[0-9]:[0-5][0-9]:[0-5][0-9]')",
+    )
+    suspend fun repairLengthsSavedAsAlbums(): Int
+
     @Query("UPDATE song SET canvasUrl = :canvasUrl WHERE videoId = :videoId")
     suspend fun updateCanvasUrl(
         videoId: String,
@@ -424,7 +434,8 @@ interface DatabaseDao {
         downloadedAt: LocalDateTime? = if (downloadState == 3) now() else null,
     )
 
-    @Query("UPDATE song SET durationSeconds = :durationSeconds WHERE videoId = :videoId")
+    // Fills a length that is missing; a list that doesn't state one sends 0, which must not wipe it (xrnzic).
+    @Query("UPDATE song SET durationSeconds = :durationSeconds WHERE videoId = :videoId AND durationSeconds = 0")
     suspend fun updateDurationSeconds(
         durationSeconds: Int,
         videoId: String,

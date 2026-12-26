@@ -299,6 +299,8 @@ internal class LocalDataSource(
         videoId: String,
     ) = databaseDao.updateLikeStatus(likeStatus, videoId)
 
+    suspend fun repairLengthsSavedAsAlbums() = databaseDao.repairLengthsSavedAsAlbums()
+
     suspend fun updateDurationSeconds(
         durationSeconds: Int,
         videoId: String,
