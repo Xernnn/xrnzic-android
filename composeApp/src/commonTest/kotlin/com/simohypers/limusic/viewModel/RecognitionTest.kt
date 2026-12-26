@@ -13,7 +13,7 @@ class RecognitionTest {
     private val rain = Answer.Known(NamedSong("Rain", "Ann Bell"))
     private val asked = mutableListOf<Int>()
 
-    private fun sound(level: Short): Flow<ShortArray> = flow { while (true) emit(ShortArray(1_600) { level }) }
+    private fun sound(level: Short): Flow<ShortArray> = flow { repeat(150) { emit(ShortArray(1_600) { level }) } }
 
     private fun seconds() = asked.map { it / HEARD_RATE }
 

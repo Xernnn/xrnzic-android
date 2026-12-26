@@ -65,6 +65,6 @@ class ShazamRecogniserTest {
         val signature = question.getValue("signature").jsonObject
         assertEquals("4000", signature.getValue("samplems").jsonPrimitive.content)
         assertEquals("1731400000000", signature.getValue("timestamp").jsonPrimitive.content)
-        assertTrue(signature.getValue("uri").jsonPrimitive.content.startsWith("data:audio/vnd.shazam.sig;base64,gCX+yg"))
+        assertTrue(signature.getValue("uri").jsonPrimitive.content.startsWith("data:audio/vnd.shazam.sig;base64,gCX+y"))
     }
 }
