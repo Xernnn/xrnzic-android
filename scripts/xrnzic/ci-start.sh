@@ -76,8 +76,6 @@ sleep 1
 node "$here/ci-link.mjs" start > start/link-peer.txt 2>&1 &
 laptop=$!
 sleep 2
-adb shell input keyevent BACK
-sleep 2
 tap 'New playlist'
 tap 'Playlist link'
 adb shell input text "'$(cat start/link-code)@ws://10.0.2.2:8080/ws'"
@@ -92,7 +90,7 @@ adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
 sleep 3
 tap Home
 tap corner
-adb shell input swipe 500 1800 500 600
+adb shell input swipe 160 420 160 100 500
 sleep 2
 tap Devices
 adb shell input keycombination 113 50
@@ -108,6 +106,8 @@ adb shell input keyevent BACK
 sleep 2
 adb shell input keyevent BACK
 sleep 2
+adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
+sleep 3
 tap Home
 tap 'The Kettles & Ví Dụ' --look
 sleep 3
