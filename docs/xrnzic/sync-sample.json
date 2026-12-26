@@ -1,0 +1,1995 @@
+{
+  "now_ms": 1769800010000,
+  "channel": "UCmadeUpChannelForTests0",
+  "account": "a7dec8dd287b4ae4",
+  "message": {
+    "kind": "sync_xrnzic",
+    "v": 1,
+    "taste": {
+      "at_ms": 1769800000000,
+      "ids": [
+        "PLmadeUpTaste01",
+        "LM"
+      ]
+    },
+    "hiding": {
+      "at_ms": 1769800001000,
+      "automatic": true,
+      "liked": false,
+      "playlists": [
+        {
+          "id": "PLmadeUpHidden1",
+          "title": "Old & loud"
+        }
+      ]
+    },
+    "skips": {
+      "dddddddddd4": 2
+    },
+    "mixes": {
+      "made_ms": 1769800002000,
+      "day": "2026-01-31",
+      "account": "a7dec8dd287b4ae4",
+      "lists": [
+        {
+          "discover": true,
+          "title": "Discover",
+          "songs": [
+            {
+              "id": "aaaaaaaaaa1",
+              "title": "Paper Boats",
+              "artists": [
+                {
+                  "name": "The Kettles",
+                  "id": "UCmadeUpArtistKettles001"
+                }
+              ],
+              "album": {
+                "name": "Harbour",
+                "id": "MPREb_madeup01"
+              },
+              "duration_s": 213,
+              "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+              "video": false
+            },
+            {
+              "id": "bbbbbbbbbb2",
+              "title": "Đường Về",
+              "artists": [
+                {
+                  "name": "Ví Dụ"
+                }
+              ],
+              "duration_s": 187,
+              "video": true
+            }
+          ]
+        },
+        {
+          "discover": false,
+          "title": "The Kettles & Ví Dụ",
+          "songs": [
+            {
+              "id": "cccccccccc3",
+              "title": "Second Tuesday",
+              "artists": [
+                {
+                  "name": "Ann Example"
+                }
+              ],
+              "duration_s": 240,
+              "video": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mine": {
+    "taste": {
+      "at_ms": 1769800000000,
+      "ids": [
+        "PLmadeUpTaste01",
+        "LM"
+      ]
+    },
+    "hiding": {
+      "at_ms": 1769800001000,
+      "automatic": true,
+      "liked": false,
+      "playlists": [
+        {
+          "id": "PLmadeUpHidden1",
+          "title": "Old & loud"
+        }
+      ]
+    },
+    "skips": {
+      "dddddddddd4": 2
+    },
+    "mixes": {
+      "made_ms": 1769800002000,
+      "day": "2026-01-31",
+      "account": "a7dec8dd287b4ae4",
+      "lists": [
+        {
+          "discover": true,
+          "title": "Discover",
+          "songs": [
+            {
+              "id": "aaaaaaaaaa1",
+              "title": "Paper Boats",
+              "artists": [
+                {
+                  "name": "The Kettles",
+                  "id": "UCmadeUpArtistKettles001"
+                }
+              ],
+              "album": {
+                "name": "Harbour",
+                "id": "MPREb_madeup01"
+              },
+              "duration_s": 213,
+              "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+              "video": false
+            },
+            {
+              "id": "bbbbbbbbbb2",
+              "title": "Đường Về",
+              "artists": [
+                {
+                  "name": "Ví Dụ"
+                }
+              ],
+              "duration_s": 187,
+              "video": true
+            }
+          ]
+        },
+        {
+          "discover": false,
+          "title": "The Kettles & Ví Dụ",
+          "songs": [
+            {
+              "id": "cccccccccc3",
+              "title": "Second Tuesday",
+              "artists": [
+                {
+                  "name": "Ann Example"
+                }
+              ],
+              "duration_s": 240,
+              "video": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "newer parts win whole",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800005000,
+          "automatic": false,
+          "liked": true,
+          "playlists": []
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800005000,
+          "automatic": false,
+          "liked": true,
+          "playlists": []
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "older parts change nothing",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1,
+          "ids": []
+        },
+        "hiding": {
+          "at_ms": 1,
+          "automatic": false,
+          "liked": true,
+          "playlists": []
+        },
+        "mixes": {
+          "made_ms": 1,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the same time changes nothing",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nothing said changes nothing",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a missing field inside a part keeps what is here",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "hiding": {
+          "at_ms": 1769800005000,
+          "liked": true
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800005000,
+          "automatic": true,
+          "liked": true,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a part without its time or its list says nothing",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4"
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no playlist picked is an answer",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": []
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": []
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown fields are ignored",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "future": {
+          "a": 1
+        },
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ],
+          "why": "?"
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the larger skip count per song",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "skips": {
+          "dddddddddd4": 1,
+          "aaaaaaaaaa1": 3
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2,
+          "aaaaaaaaaa1": 3
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "another account's mixes are refused, the rest is taken",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "0123456789abcdef",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "signed out there, signed in here: refused",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "mixes that do not say whose are refused",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "signed in here with the channel id unknown: mixes refused, the rest is taken",
+      "account": null,
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "signed in here with the channel id unknown is not signed out",
+      "account": null,
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "signed out on both: mixes are taken",
+      "account": "",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ids that are not YouTube's are dropped",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "local:7",
+            "../x",
+            "PLmadeUpTaste02",
+            5,
+            null
+          ]
+        },
+        "skips": {
+          "LOCAL:/a.mp3": 9,
+          "aaaaaaaaaa1": -1
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "LOCAL:/a.mp3",
+                  "title": "x"
+                },
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                },
+                "junk"
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800005000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800006000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "parts of the wrong type change nothing",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": [],
+        "hiding": "x",
+        "skips": [
+          1
+        ],
+        "mixes": {
+          "made_ms": "soon",
+          "lists": {}
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a time days ahead of the clock is refused",
+      "message": {
+        "kind": "sync_xrnzic",
+        "v": 1,
+        "taste": {
+          "at_ms": 4000000000000,
+          "ids": [
+            "PLmadeUpTaste02"
+          ]
+        },
+        "hiding": {
+          "at_ms": 4000000000000,
+          "automatic": false,
+          "liked": true,
+          "playlists": []
+        },
+        "mixes": {
+          "made_ms": 4000000000000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "taste": {
+          "at_ms": 1769800000000,
+          "ids": [
+            "PLmadeUpTaste01",
+            "LM"
+          ]
+        },
+        "hiding": {
+          "at_ms": 1769800001000,
+          "automatic": true,
+          "liked": false,
+          "playlists": [
+            {
+              "id": "PLmadeUpHidden1",
+              "title": "Old & loud"
+            }
+          ]
+        },
+        "skips": {
+          "dddddddddd4": 2
+        },
+        "mixes": {
+          "made_ms": 1769800002000,
+          "day": "2026-01-31",
+          "account": "a7dec8dd287b4ae4",
+          "lists": [
+            {
+              "discover": true,
+              "title": "Discover",
+              "songs": [
+                {
+                  "id": "aaaaaaaaaa1",
+                  "title": "Paper Boats",
+                  "artists": [
+                    {
+                      "name": "The Kettles",
+                      "id": "UCmadeUpArtistKettles001"
+                    }
+                  ],
+                  "album": {
+                    "name": "Harbour",
+                    "id": "MPREb_madeup01"
+                  },
+                  "duration_s": 213,
+                  "thumbnail": "https://lh3.googleusercontent.com/made-up=w544-h544",
+                  "video": false
+                },
+                {
+                  "id": "bbbbbbbbbb2",
+                  "title": "Đường Về",
+                  "artists": [
+                    {
+                      "name": "Ví Dụ"
+                    }
+                  ],
+                  "duration_s": 187,
+                  "video": true
+                }
+              ]
+            },
+            {
+              "discover": false,
+              "title": "The Kettles & Ví Dụ",
+              "songs": [
+                {
+                  "id": "cccccccccc3",
+                  "title": "Second Tuesday",
+                  "artists": [
+                    {
+                      "name": "Ann Example"
+                    }
+                  ],
+                  "duration_s": 240,
+                  "video": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

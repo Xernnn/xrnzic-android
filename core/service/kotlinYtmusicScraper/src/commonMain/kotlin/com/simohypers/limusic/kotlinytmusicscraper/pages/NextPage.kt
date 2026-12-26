@@ -41,6 +41,8 @@ object NextPage {
                 ?.text
                 ?.runs
                 ?.firstOrNull()
+        // A row without an album column has its length there: "3:45" is no album (xrnzic).
+        val lengthRun = albumRuns?.takeIf { it.navigationEndpoint == null && it.text.contains(':') && it.text.parseTime() != null }
         val setVideoId =
             renderer.menu
                 ?.menuRenderer
@@ -74,7 +76,7 @@ object NextPage {
                     )
                 },
             album =
-                albumRuns?.let {
+                albumRuns?.takeIf { lengthRun == null }?.let {
                     Album(
                         name = it.text,
                         id = it.navigationEndpoint?.browseEndpoint?.browseId ?: "",
@@ -88,7 +90,7 @@ object NextPage {
                     ?.runs
                     ?.firstOrNull()
                     ?.text
-                    ?.parseTime(),
+                    ?.parseTime() ?: lengthRun?.text?.parseTime(),
             thumbnail = renderer.thumbnail?.musicThumbnailRenderer?.getThumbnailUrl() ?: "",
             explicit = false,
             likeStatus = renderer.menu.likeStatus(),

@@ -48,6 +48,10 @@ data class ForYou(
     /** The playlists picked as taste when it was made. */
     val taste: Set<String> = emptySet(),
     val mixes: List<Mix> = emptyList(),
+    /** When they were made, in ms, on whichever linked device made them. */
+    val madeAt: Long = 0,
+    /** Whose they are: the hash linked devices compare, empty signed out, null when it was not known. */
+    val account: String? = null,
 )
 
 private fun norm(s: String) = s.trim().lowercase()

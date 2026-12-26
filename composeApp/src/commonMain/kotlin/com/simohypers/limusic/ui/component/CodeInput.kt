@@ -59,7 +59,7 @@ fun CodeInput(
 
     BasicTextField(
         value = fieldValue,
-        onValueChange = { onInviteChange(if ('@' in it.text) it.text.trim() else codeOf(it.text, length)) },
+        onValueChange = { onInviteChange(inviteAfter(invite, it.text, length)) },
         singleLine = true,
         textStyle = LocalTextStyle.current.copy(color = Color.Transparent),
         cursorBrush = SolidColor(Color.Transparent),

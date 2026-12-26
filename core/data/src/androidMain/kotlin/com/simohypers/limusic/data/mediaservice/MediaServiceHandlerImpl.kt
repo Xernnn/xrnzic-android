@@ -770,6 +770,11 @@ internal class MediaServiceHandlerImpl(
                                 wall = tickIntervalMs / 1000.0,
                                 nowSecs = System.currentTimeMillis() / 1000,
                             )
+                        // The log's song row learns its length from the player when no list stated it (xrnzic).
+                        val length = (player.duration / 1000).toInt()
+                        if (secs != null && length > 0 && !_controlState.value.isCrossfading) {
+                            coroutineScope.launch { songRepository.updateDurationSeconds(length, it.videoId) }
+                        }
                         saveListen(it, secs)
                     }
                     sinceLastPositionSaveMs += tickIntervalMs

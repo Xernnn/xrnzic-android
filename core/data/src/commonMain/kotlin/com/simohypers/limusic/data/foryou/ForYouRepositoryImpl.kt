@@ -4,13 +4,9 @@ import com.simohypers.limusic.data.db.datasource.LocalDataSource
 import com.simohypers.limusic.data.io.fileDir
 import com.simohypers.limusic.data.io.fileSystem
 import com.simohypers.limusic.data.mapping.toListTrack
-import com.simohypers.limusic.domain.data.entities.ListenRow
 import com.simohypers.limusic.domain.data.entities.LocalPlaylistEntity
 import com.simohypers.limusic.domain.data.model.browse.album.Track
 import com.simohypers.limusic.domain.data.model.browse.playlist.PlaylistBrowse
-import com.simohypers.limusic.domain.data.model.searchResult.songs.Album
-import com.simohypers.limusic.domain.data.model.searchResult.songs.Artist
-import com.simohypers.limusic.domain.data.model.searchResult.songs.Thumbnail
 import com.simohypers.limusic.domain.extension.now
 import com.simohypers.limusic.domain.foryou.ForYou
 import com.simohypers.limusic.domain.foryou.ForYouRepository
@@ -18,6 +14,7 @@ import com.simohypers.limusic.domain.foryou.Hiding
 import com.simohypers.limusic.domain.foryou.LIKED_MUSIC
 import com.simohypers.limusic.domain.foryou.Mix
 import com.simohypers.limusic.domain.foryou.Radio
+import com.simohypers.limusic.domain.foryou.SavedPlaylist
 import com.simohypers.limusic.domain.foryou.TasteList
 import com.simohypers.limusic.domain.foryou.countsAsPlayed
 import com.simohypers.limusic.domain.foryou.drawSeeds
@@ -80,19 +77,20 @@ internal class ForYouRepositoryImpl(
     private val playlists: PlaylistRepository,
     private val localPlaylists: LocalPlaylistRepository,
     private val songs: SongRepository,
+    private val account: AccountMark,
 ) : ForYouRepository {
     private val dir = "${fileDir()}/for-you".toPath()
     private val radios = dir / "radios"
-    private val made = dir / "mixes.json"
+    private val file = dir / "mixes.json"
     private val json = Json { ignoreUnknownKeys = true }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
-    private var kept: ForYou? = null
 
     /** Seconds since 1970 when YouTube last refused: opening Home again doesn't ask before an hour is over. */
     private var refusedAt = 0L
 
     override val mixes = MutableStateFlow<List<Mix>>(emptyList())
+    override val made = MutableStateFlow<ForYou?>(null)
     override val making = MutableStateFlow(false)
     override val hiding = store.hiding().stateIn(scope, SharingStarted.Eagerly, Hiding())
 
@@ -101,10 +99,28 @@ internal class ForYouRepositoryImpl(
     }
 
     private fun load(): ForYou? =
-        kept ?: read<ForYou>(made)?.also {
-            kept = it
+        made.value ?: read<ForYou>(file)?.also {
+            made.value = it
             mixes.value = it.mixes
         }
+
+    private fun keep(new: ForYou) {
+        write(file, new)
+        made.value = new
+        mixes.value = new.mixes
+    }
+
+    override suspend fun receive(theirs: ForYou) =
+        withContext(Dispatchers.IO) {
+            lock.withLock {
+                if (theirs.madeAt <= (load()?.madeAt ?: 0)) return@withLock
+                // Under this phone's own picks: the day's mixes are there, and it makes none itself.
+                keep(theirs.copy(taste = learntFrom()))
+                Logger.i(TAG, "${theirs.mixes.size} mixes from a linked device")
+            }
+        }
+
+    private suspend fun learntFrom(): Set<String> = store.tastePicks().first() + listOfNotNull("account".takeIf { signedIn() })
 
     override fun update() = make(redraw = false)
 
@@ -114,7 +130,7 @@ internal class ForYouRepositoryImpl(
         scope.launch {
             lock.withLock {
                 val day = now().date.toEpochDays().toLong()
-                val from = store.tastePicks().first() + listOfNotNull("account".takeIf { signedIn() })
+                val from = learntFrom()
                 val last = load()
                 if (!redraw) {
                     if (last != null && last.day == day && last.taste == from) return@withLock
@@ -151,12 +167,10 @@ internal class ForYouRepositoryImpl(
         if (seeds.isEmpty()) return
         forgetOldRadios()
         // Nothing came (offline, refused): what was there stays, and Home tries again later.
-        val made = mixes(ask(seeds), taste, recent, blocks, skipped).ifEmpty { return }
-        val new = ForYou(day, draw, from, made)
-        kept = new
-        write(this.made, new)
-        mixes.value = made
-        Logger.i(TAG, "${made.size} mixes made")
+        val new = mixes(ask(seeds), taste, recent, blocks, skipped).ifEmpty { return }
+        val at = maxOf(Clock.System.now().toEpochMilliseconds(), (made.value?.madeAt ?: 0) + 1)
+        keep(ForYou(day, draw, from, new, at, account.now()))
+        Logger.i(TAG, "${new.size} mixes made")
     }
 
     private suspend fun signedIn() = store.loggedIn.first() == DataStoreManager.TRUE
@@ -197,30 +211,10 @@ internal class ForYouRepositoryImpl(
 
     private suspend fun recent(): List<Track> =
         local
-            .getOwnListensSince(seconds() - RECENT_S, MOST_LISTENS)
+            .getAllListensSince(seconds() - RECENT_S, MOST_LISTENS)
             .filter { countsAsPlayed(it.secs, it.durationSeconds) && it.videoType?.contains("PODCAST") != true }
             .distinctBy { it.videoId }
             .mapNotNull { it.toTrack() }
-
-    private fun ListenRow.toTrack(): Track? {
-        val name = title ?: return null
-        return Track(
-            album = albumId?.let { id -> albumName?.let { Album(id, it) } },
-            artists = artistName?.mapIndexed { i, artist -> Artist(artistId?.getOrNull(i), artist) },
-            duration = null,
-            durationSeconds = durationSeconds,
-            isAvailable = true,
-            isExplicit = false,
-            likeStatus = null,
-            thumbnails = thumbnails?.let { listOf(Thumbnail(544, it, 544)) },
-            title = name,
-            videoId = videoId,
-            videoType = videoType,
-            category = null,
-            feedbackTokens = null,
-            resultType = null,
-        )
-    }
 
     // What goes with it
 
@@ -257,7 +251,24 @@ internal class ForYouRepositoryImpl(
 
     // Playlists on this phone
 
-    override suspend fun keepAsPlaylist(
+    override suspend fun savePlaylist(
+        title: String,
+        songs: List<Track>,
+    ): SavedPlaylist? =
+        withContext(Dispatchers.IO) {
+            if (signedIn()) {
+                // Private: createPlaylist asks for that unless told otherwise.
+                youTube
+                    .createPlaylist(title, songs.map { it.videoId }.distinct())
+                    .onFailure { Logger.w(TAG, "playlist not made: ${it.message}") }
+                    .getOrNull()
+                    ?.let { SavedPlaylist.InAccount(it.playlistId) }
+            } else {
+                keepAsPlaylist(title, songs, null)?.let { SavedPlaylist.OnPhone(it) }
+            }
+        }
+
+    private suspend fun keepAsPlaylist(
         title: String,
         songs: List<Track>,
         cover: String?,

@@ -81,6 +81,7 @@ val listenTogetherModule =
                 dataStore = get(),
                 local = get(),
                 scope = get<CoroutineScope>(named(Config.SERVICE_SCOPE)),
+                xrnzic = get(),
             ).also { it.start() }
         }
         single<DeviceLinkRepository> {

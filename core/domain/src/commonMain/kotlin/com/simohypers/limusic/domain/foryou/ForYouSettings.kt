@@ -2,20 +2,25 @@ package com.simohypers.limusic.domain.foryou
 
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 // Kept as DataStore strings beside Limusic's own settings, one JSON value each.
 
 private const val TASTE_KEY = "xrnzic_taste"
+private const val TASTE_AT_KEY = "xrnzic_taste_at"
 private const val SKIPS_KEY = "xrnzic_skips"
 private const val HIDING_KEY = "xrnzic_hiding"
+private const val HIDING_AT_KEY = "xrnzic_hiding_at"
 private const val SKIP_SECONDS = 30.0
-private const val SKIPS_KEPT = 1000
+const val SKIPS_KEPT = 1000
 
 private val json = Json { ignoreUnknownKeys = true }
 private val writing = Mutex()
@@ -31,10 +36,7 @@ fun DataStoreManager.tastePicks(): Flow<Set<String>> = getString(TASTE_KEY).map 
 suspend fun DataStoreManager.setTastePick(
     id: String,
     on: Boolean,
-) = writing.withLock {
-    val now = tastePicks().first()
-    putString(TASTE_KEY, json.encodeToString(if (on) now + id else now - id))
-}
+) = editShared { it.copy(taste = if (on) it.taste + id else it.taste - id).stampedAfter(it, nowMs()) }
 
 /** [heard] seconds of a song, and then another one was put on. */
 suspend fun DataStoreManager.noteSkip(
@@ -99,5 +101,64 @@ fun isAutomaticPlaylist(id: String): Boolean = playlistKey(id).let { it.startsWi
 
 fun DataStoreManager.hiding(): Flow<Hiding> = getString(HIDING_KEY).map { read(it, Hiding()) }
 
-suspend fun DataStoreManager.editHiding(change: (Hiding) -> Hiding) =
-    writing.withLock { putString(HIDING_KEY, json.encodeToString(change(hiding().first()))) }
+suspend fun DataStoreManager.editHiding(change: (Hiding) -> Hiding) = editShared { it.copy(hiding = change(it.hiding)).stampedAfter(it, nowMs()) }
+
+/** What linked devices share of the settings here; the times are the last change's, in ms. */
+data class SharedSettings(
+    val tasteAt: Long = 0,
+    val taste: Set<String> = emptySet(),
+    val hidingAt: Long = 0,
+    val hiding: Hiding = Hiding(),
+    val skips: Map<String, Int> = emptyMap(),
+) {
+    /**
+     * This after a change made here, from [before]. Only what other devices are told counts: a
+     * playlist of this phone alone must not make its older choices beat a newer one made elsewhere.
+     */
+    fun stampedAfter(
+        before: SharedSettings,
+        now: Long,
+    ): SharedSettings =
+        copy(
+            tasteAt = if (sharedTaste() == before.sharedTaste()) tasteAt else maxOf(now, before.tasteAt + 1),
+            hidingAt = if (sharedHiding() == before.sharedHiding()) hidingAt else maxOf(now, before.hidingAt + 1),
+        )
+
+    fun sharedTaste(): Set<String> = taste.filterTo(LinkedHashSet(), ::isYouTubeId)
+
+    fun sharedHiding(): Hiding = hiding.copy(lists = false, playlists = hiding.playlists.filter { isYouTubeId(it.id) })
+}
+
+private val YOUTUBE_ID = Regex("[A-Za-z0-9_-]{2,100}")
+
+/** Not `local:` or `app:`, which mean something on this phone only. */
+fun isYouTubeId(id: String): Boolean = YOUTUBE_ID.matches(id)
+
+fun DataStoreManager.sharedSettings(): Flow<SharedSettings> =
+    combine(getString(TASTE_KEY), getString(TASTE_AT_KEY), getString(HIDING_KEY), getString(HIDING_AT_KEY), getString(SKIPS_KEY)) { taste, tasteAt, hiding, hidingAt, skips ->
+        val picks = read(taste, emptySet<String>())
+        val hidden = read(hiding, Hiding())
+        SharedSettings(
+            // Chosen before times were kept: that still beats never chosen.
+            tasteAt = tasteAt?.toLongOrNull() ?: if (picks.isEmpty()) 0 else 1,
+            taste = picks,
+            hidingAt = hidingAt?.toLongOrNull() ?: if (hidden == Hiding()) 0 else 1,
+            hiding = hidden,
+            skips = read(skips, emptyMap()),
+        )
+    }
+
+/** Changes them in one go, writing only what differs. */
+suspend fun DataStoreManager.editShared(change: (SharedSettings) -> SharedSettings) =
+    writing.withLock {
+        val before = sharedSettings().first()
+        val after = change(before)
+        if (after.taste != before.taste) putString(TASTE_KEY, json.encodeToString(after.taste))
+        if (after.tasteAt != before.tasteAt) putString(TASTE_AT_KEY, after.tasteAt.toString())
+        if (after.hiding != before.hiding) putString(HIDING_KEY, json.encodeToString(after.hiding))
+        if (after.hidingAt != before.hidingAt) putString(HIDING_AT_KEY, after.hidingAt.toString())
+        if (after.skips != before.skips) putString(SKIPS_KEY, json.encodeToString(after.skips))
+    }
+
+@OptIn(ExperimentalTime::class)
+private fun nowMs() = Clock.System.now().toEpochMilliseconds()

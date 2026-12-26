@@ -22,13 +22,28 @@ interface ForYouRepository {
     /** What can be picked as taste: the account's playlists and the ones on this phone. */
     suspend fun library(): List<TasteList>
 
-    /** Keeps [songs] as a playlist on this phone; its id, or null when that failed. */
-    suspend fun keepAsPlaylist(
+    /** Saves [songs] as a private playlist of the account, or on this phone when signed out; null when that failed. */
+    suspend fun savePlaylist(
         title: String,
         songs: List<Track>,
-        cover: String? = null,
-    ): Long?
+    ): SavedPlaylist?
 
     /** Copies YouTube's playlist [id] to one on this phone, which counts as taste from then on. */
     suspend fun copyPlaylist(id: String): Long?
+
+    /** The mixes with where they come from, for linked devices. */
+    val made: StateFlow<ForYou?>
+
+    /** Mixes a linked device made: kept, and shown at once, when they are newer than the ones here. */
+    suspend fun receive(theirs: ForYou)
+}
+
+sealed interface SavedPlaylist {
+    data class InAccount(
+        val id: String,
+    ) : SavedPlaylist
+
+    data class OnPhone(
+        val id: Long,
+    ) : SavedPlaylist
 }

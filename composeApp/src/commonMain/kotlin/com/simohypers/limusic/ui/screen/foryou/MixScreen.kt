@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.simohypers.limusic.domain.data.model.browse.album.Track
+import com.simohypers.limusic.domain.foryou.SavedPlaylist
+import com.simohypers.limusic.domain.foryou.playlistKey
 import com.simohypers.limusic.domain.utils.toSongEntity
 import com.simohypers.limusic.ui.component.CollectionHero
 import com.simohypers.limusic.ui.component.CollectionTitle
@@ -37,6 +39,7 @@ import com.simohypers.limusic.ui.component.pillSurface
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.PlaylistAdd
 import com.simohypers.limusic.ui.navigation.destination.list.LocalPlaylistDestination
+import com.simohypers.limusic.ui.navigation.destination.list.PlaylistDestination
 import com.simohypers.limusic.ui.theme.rounded
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.ForYouViewModel
@@ -84,7 +87,17 @@ fun MixScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(
-                            onClick = { viewModel.keep(mix, title) { navController.navigate(LocalPlaylistDestination(it)) } },
+                            onClick = {
+                                viewModel.keep(mix, title) { saved ->
+                                    when (saved) {
+                                        is SavedPlaylist.OnPhone -> navController.navigate(LocalPlaylistDestination(saved.id))
+                                        is SavedPlaylist.InAccount -> {
+                                            sharedViewModel.playlistCreatedOnYouTube(title, saved.id)
+                                            navController.navigate(PlaylistDestination("VL" + playlistKey(saved.id), isYourYouTubePlaylist = true))
+                                        }
+                                    }
+                                }
+                            },
                             modifier = Modifier.size(40.dp),
                         ) {
                             Icon(LimusicIcons.PlaylistAdd, stringResource(Res.string.keep_playlist), tint = MaterialTheme.colorScheme.onSurface)

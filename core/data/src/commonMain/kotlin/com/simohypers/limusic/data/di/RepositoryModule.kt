@@ -1,6 +1,8 @@
 package com.simohypers.limusic.data.di
 
+import com.simohypers.limusic.data.foryou.AccountMark
 import com.simohypers.limusic.data.foryou.ForYouRepositoryImpl
+import com.simohypers.limusic.data.foryou.XrnzicSync
 import com.simohypers.limusic.data.spotify.SpotifyImport
 import com.simohypers.limusic.domain.foryou.ForYouRepository
 import com.simohypers.limusic.common.AppIdentity
@@ -87,7 +89,9 @@ val repositoryModule =
 
         single { SpotifyImport(get(), get(), get()) }
 
-        single<ForYouRepository>(createdAtStart = true) { ForYouRepositoryImpl(get(), get(), get(), get(), get(), get()) }
+        single<ForYouRepository>(createdAtStart = true) { ForYouRepositoryImpl(get(), get(), get(), get(), get(), get(), get()) }
+        single { AccountMark(get(), get(), get()) }
+        single { XrnzicSync(get(), get(), get()) }
 
         single<ImportRepository>(createdAtStart = true) {
             ImportRepositoryImpl(get())

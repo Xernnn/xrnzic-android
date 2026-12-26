@@ -78,3 +78,54 @@ jobs:
           name: xrnzic-start
           path: start/
           retention-days: 14
+
+  # The app and a stand-in for the laptop share what the contract says (docs/xrnzic/for-you.md).
+  links:
+    needs: apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      # The sync server is laptop xrnzic's.
+      - uses: actions/checkout@v4
+        with:
+          repository: Xernnn/xrnzic
+          path: laptop
+      - run: cargo build --locked -p sync-server && mv target/debug/limusic-sync ..
+        working-directory: laptop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: xrnzic-apk
+      - name: Let the emulator use the processor's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      # Twice at most: the emulator itself sometimes dies while it draws a page.
+      - id: first
+        continue-on-error: true
+        timeout-minutes: 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: ./scripts/xrnzic/ci-link.sh
+      - if: steps.first.outcome != 'success'
+        timeout-minutes: 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: ./scripts/xrnzic/ci-link.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xrnzic-link
+          path: link/
+          retention-days: 14
