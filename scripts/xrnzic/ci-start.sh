@@ -88,10 +88,12 @@ adb shell input keyevent BACK
 sleep 2
 adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
 sleep 3
+# Smaller, so that Devices is on the screen: a swipe there takes the whole emulator down.
+adb shell wm density 100
+sleep 3
 tap Home
 tap corner
-adb shell input swipe 160 420 160 100 500
-sleep 2
+shot link-settings
 tap Devices
 adb shell input keycombination 113 50
 sleep 2
