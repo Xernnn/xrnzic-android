@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Taps what the emulator's screen shows by its text or description, waiting up to half a minute for
-it. "corner" taps the button nearest the top right. Exits with 1 when it never appears."""
+it. "corner" taps the button nearest the top right, --below the first button under the text. Exits with 1 when it never appears."""
 import re, subprocess, sys, time
 import xml.etree.ElementTree as ET
 
@@ -29,6 +29,9 @@ while time.time() < end:
         hits = sorted((n for n in found if n[0].get("clickable") == "true" and n[2] < 300), key=lambda n: -n[1])
     else:
         hits = [n for n in found if want in (n[0].get("text"), n[0].get("content-desc"))]
+    if hits and "--below" in sys.argv:
+        top = hits[0][2]
+        hits = sorted((n for n in found if n[0].get("clickable") == "true" and n[2] > top), key=lambda n: (n[2], n[1]))
     if hits:
         if not look:
             adb("shell", "input", "tap", str(hits[0][1]), str(hits[0][2]))

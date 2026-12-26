@@ -81,7 +81,10 @@ tap 'Playlist link'
 adb shell input text "'$(cat start/link-code)@ws://10.0.2.2:8080/ws'"
 sleep 1
 adb shell input keycombination 113 29
+shot link-written
 adb shell input keycombination 113 52
+sleep 1
+shot link-cut
 adb shell input keyevent BACK
 sleep 1
 adb shell input keyevent BACK
@@ -95,6 +98,7 @@ tap Home
 tap corner
 shot link-settings
 tap Devices
+tap 'Type the code it shows' --below
 adb shell input keycombination 113 50
 sleep 2
 shot link-code
