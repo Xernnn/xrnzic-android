@@ -141,6 +141,7 @@ import com.simohypers.limusic.ui.navigation.destination.list.AlbumDestination
 import com.simohypers.limusic.ui.navigation.destination.list.ArtistDestination
 import com.simohypers.limusic.ui.navigation.destination.list.PlaylistDestination
 import com.simohypers.limusic.ui.navigation.destination.search.SearchDestination
+import com.simohypers.limusic.ui.screen.recognising.RecogniseButton
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.SearchScreenUIState
 import com.simohypers.limusic.viewModel.SearchType
@@ -800,6 +801,8 @@ fun SearchScreen(
                                     contentDescription = "Clear search",
                                 )
                             }
+                        } else {
+                            RecogniseButton(navController)
                         }
                     },
                 )

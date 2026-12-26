@@ -1,0 +1,336 @@
+{
+ "video": "9bZkp7q19f0",
+ "prefix": "2691",
+ "cases": [
+  {
+   "name": "nothing marked",
+   "length": 200,
+   "answer": [],
+   "parts": []
+  },
+  {
+   "name": "a start and an end",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      0,
+      4.013
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      180,
+      200
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": [
+    [
+     0,
+     4.013
+    ],
+    [
+     180,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "just after the start, just before the end",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      0.4,
+      10
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      190,
+      198.6
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": [
+    [
+     0,
+     10
+    ],
+    [
+     190,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "not quite the end",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      190,
+      198.4
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": [
+    [
+     190,
+     198.4
+    ]
+   ]
+  },
+  {
+   "name": "another cut",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      5,
+      10
+     ],
+     "videoDuration": 203
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      20,
+      30
+     ],
+     "videoDuration": 201.5
+    }
+   ],
+   "parts": [
+    [
+     20,
+     30
+    ]
+   ]
+  },
+  {
+   "name": "a length nobody noted",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      5,
+      10
+     ],
+     "videoDuration": 0
+    }
+   ],
+   "parts": [
+    [
+     5,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "the player's length unknown",
+   "length": 0,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      5,
+      10
+     ],
+     "videoDuration": 230
+    }
+   ],
+   "parts": [
+    [
+     5,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "overlapping and close ones are one",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      30,
+      40
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      5,
+      10
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "sponsor",
+     "actionType": "skip",
+     "segment": [
+      38,
+      45
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      45.9,
+      50
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      51,
+      60
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": [
+    [
+     5,
+     10
+    ],
+    [
+     30,
+     50
+    ],
+    [
+     51,
+     60
+    ]
+   ]
+  },
+  {
+   "name": "too short",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      5,
+      5.9
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      20,
+      21
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": [
+    [
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "name": "not asked for, not a skip, broken",
+   "length": 200,
+   "answer": [
+    {
+     "category": "intro",
+     "actionType": "skip",
+     "segment": [
+      5,
+      10
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "mute",
+     "segment": [
+      20,
+      30
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      40,
+      35
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      -2,
+      8
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": []
+  },
+  {
+   "name": "nearly all of it",
+   "length": 200,
+   "answer": [
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      0,
+      100
+     ],
+     "videoDuration": 200
+    },
+    {
+     "category": "music_offtopic",
+     "actionType": "skip",
+     "segment": [
+      110,
+      175
+     ],
+     "videoDuration": 200
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

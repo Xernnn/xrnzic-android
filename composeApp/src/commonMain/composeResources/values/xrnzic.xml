@@ -16,4 +16,13 @@
     <string name="hide">Hide</string>
     <string name="playlist_link">Playlist link</string>
     <string name="playlist_link_failed">Playlist not found</string>
+    <string name="skip_parts">Skip non-music parts</string>
+    <string name="skip_parts_credit" translatable="false">SponsorBlock, CC BY-NC-SA 4.0</string>
+    <string name="recognise_song">Recognise a song</string>
+    <string name="listen">Listen</string>
+    <string name="listening">Listening</string>
+    <string name="song_not_found">Song not found</string>
+    <string name="recognise_failed">Shazam can\'t be reached</string>
+    <string name="microphone_off">Microphone not allowed</string>
+    <string name="heard_songs">Recognised</string>
 </resources>

@@ -2,6 +2,7 @@ package com.simohypers.limusic.data.repository
 
 import com.simohypers.limusic.common.MERGING_DATA_TYPE
 import com.simohypers.limusic.data.db.datasource.LocalDataSource
+import com.simohypers.limusic.data.skipping.PartSkipper
 import com.simohypers.limusic.data.di.LOCAL_PLAYER_HANDLER
 import com.simohypers.limusic.data.extension.getFullDataFromDB
 import com.simohypers.limusic.data.mapping.toListTrack
@@ -102,7 +103,10 @@ internal class SongRepositoryImpl(
     override suspend fun updateDownloadStates(
         videoIds: List<String>,
         downloadState: Int,
-    ) = withContext(Dispatchers.IO) { localDataSource.updateDownloadStates(videoIds, downloadState) }
+    ) = withContext(Dispatchers.IO) {
+        localDataSource.updateDownloadStates(videoIds, downloadState)
+        if (downloadState == DownloadState.STATE_DOWNLOADED) PartSkipper.downloaded(videoIds)
+    }
 
     override suspend fun reconcileDownloads(
         active: List<String>,

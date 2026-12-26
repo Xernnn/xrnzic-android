@@ -15,3 +15,6 @@ data object HidingSettingsDestination
 
 @Serializable
 data object HiddenPlaylistsDestination
+
+@Serializable
+data object RecogniseDestination

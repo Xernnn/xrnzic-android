@@ -24,6 +24,11 @@
     <uses-permission android:name="androidx.car.app.MEDIA_TEMPLATES" />
     <!-- Scanning a Listen Together room's QR code. Asked for only when the scanner opens. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Recognising a song. Asked for on the first tap, used only while its page shows (xrnzic). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
 
     <uses-feature
         android:name="android.hardware.type.automotive"

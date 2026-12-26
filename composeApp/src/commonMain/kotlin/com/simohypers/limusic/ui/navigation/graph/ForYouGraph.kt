@@ -9,10 +9,12 @@ import com.simohypers.limusic.ui.navigation.destination.foryou.ForYouSettingsDes
 import com.simohypers.limusic.ui.navigation.destination.foryou.HiddenPlaylistsDestination
 import com.simohypers.limusic.ui.navigation.destination.foryou.HidingSettingsDestination
 import com.simohypers.limusic.ui.navigation.destination.foryou.MixDestination
+import com.simohypers.limusic.ui.navigation.destination.foryou.RecogniseDestination
 import com.simohypers.limusic.ui.screen.foryou.ForYouSettingsScreen
 import com.simohypers.limusic.ui.screen.foryou.HiddenPlaylistsScreen
 import com.simohypers.limusic.ui.screen.foryou.HidingSettingsScreen
 import com.simohypers.limusic.ui.screen.foryou.MixScreen
+import com.simohypers.limusic.ui.screen.recognising.RecogniseScreen
 
 fun NavGraphBuilder.forYouGraph(
     innerPadding: PaddingValues,
@@ -22,4 +24,5 @@ fun NavGraphBuilder.forYouGraph(
     composable<ForYouSettingsDestination> { ForYouSettingsScreen(innerPadding, navController) }
     composable<HidingSettingsDestination> { HidingSettingsScreen(innerPadding, navController) }
     composable<HiddenPlaylistsDestination> { HiddenPlaylistsScreen(innerPadding, navController) }
+    composable<RecogniseDestination> { RecogniseScreen(innerPadding, navController) }
 }
