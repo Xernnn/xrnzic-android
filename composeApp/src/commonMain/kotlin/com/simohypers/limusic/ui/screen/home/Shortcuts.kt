@@ -1,5 +1,7 @@
 package com.simohypers.limusic.ui.screen.home
 
+import com.simohypers.limusic.ui.screen.foryou.hidingId
+import com.simohypers.limusic.ui.screen.foryou.hiding
 import com.simohypers.limusic.ui.navigation.destination.list.ArtistDestination
 import com.simohypers.limusic.ui.component.ArtistMenu
 import com.simohypers.limusic.ui.theme.rounded
@@ -128,7 +130,9 @@ fun ShortcutsSection(
     viewModel: HomeViewModel,
     navController: NavController,
 ) {
-    val shortcuts by viewModel.shortcuts.collectAsStateWithLifecycle()
+    val pinned by viewModel.shortcuts.collectAsStateWithLifecycle()
+    val hiding = hiding()
+    val shortcuts = pinned.filterNot { hiding.hides(it.hidingId()) }
     val overview by viewModel.libraryOverview.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<Shortcut?>(null) }
@@ -479,6 +483,7 @@ private fun ShortcutPicker(
         library.getFavoritePodcasts()
         if (loggedIn && youTube.data.isNullOrEmpty()) library.getYouTubePlaylist()
     }
+    val hiding = hiding()
     val groups =
         listOf(
             Res.string.library to Collections.map { it.toShortcut() },
@@ -486,7 +491,7 @@ private fun ShortcutPicker(
                 (local.data.orEmpty() + saved + if (loggedIn) youTube.data.orEmpty() else emptyList()).mapNotNull { it.toShortcut() },
             Res.string.albums to albums.data.orEmpty().mapNotNull { it.toShortcut() },
             Res.string.podcasts to podcasts.data.orEmpty().mapNotNull { it.toShortcut() },
-        ).filter { it.second.isNotEmpty() }
+        ).map { (label, items) -> label to items.filterNot { hiding.hidesEverywhere(it.hidingId()) } }.filter { it.second.isNotEmpty() }
     val full = shortcuts.size >= Shortcut.MAX
 
     SettingSheet(title = stringResource(Res.string.add_shortcut), onDismiss = onDismiss) { colors ->

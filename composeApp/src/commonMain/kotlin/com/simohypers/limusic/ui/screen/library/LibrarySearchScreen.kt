@@ -1,5 +1,7 @@
 package com.simohypers.limusic.ui.screen.library
 
+import com.simohypers.limusic.ui.screen.foryou.hidingId
+import com.simohypers.limusic.ui.screen.foryou.hiding
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -184,12 +186,13 @@ fun LibrarySearchScreen(
                     .distinctBy { it.channelId() }
                     .filter { it.artistName().contains(query, ignoreCase = true) }
             }
+        val hiding = hiding()
         val foundPlaylists =
-            remember(yourLocalPlaylist, youTubePlaylist, createdPlaylists, savedPlaylists, favoritePodcasts, loggedIn, query) {
+            remember(yourLocalPlaylist, youTubePlaylist, createdPlaylists, savedPlaylists, favoritePodcasts, loggedIn, query, hiding) {
                 val all =
                     libraryPlaylists(loggedIn, yourLocalPlaylist.data.orEmpty(), youTubePlaylist.data.orEmpty(), createdPlaylists, savedPlaylists) +
                         favoritePodcasts.data.orEmpty()
-                all.distinctBy { it.playlistBrowseId() }.filter { it.playlistTitle().contains(query, ignoreCase = true) }
+                all.filterNot { hiding.hidesEverywhere(it.hidingId()) }.distinctBy { it.playlistBrowseId() }.filter { it.playlistTitle().contains(query, ignoreCase = true) }
             }
         val foundAlbums =
             remember(albums, query) {

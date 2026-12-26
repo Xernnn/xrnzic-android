@@ -1,5 +1,6 @@
 package com.simohypers.limusic
 
+import com.simohypers.limusic.ui.screen.foryou.hiding
 import com.simohypers.limusic.data.spotify.LinkKind
 import com.simohypers.limusic.data.spotify.SpotifyReader
 import com.simohypers.limusic.ui.navigation.destination.library.SpotifyImportDestination
@@ -118,12 +119,13 @@ fun App(
     // Mix for you comes from the signed-in YouTube account, so its tab follows the session — the
     // same condition that used to hide the chip inside Library.
     val isYouTubeLoggedIn by viewModel.getYouTubeLoggedIn().collectAsStateWithLifecycle(DataStoreManager.FALSE)
-    val showMixForYouTab = isYouTubeLoggedIn == TRUE
+    val hiding = hiding()
+    val showMixForYouTab = isYouTubeLoggedIn == TRUE && !hiding.automatic
 
     val savedTabs by viewModel.bottomBarTabs.collectAsStateWithLifecycle()
     val activeBottomTabs =
-        remember(savedTabs, showMixForYouTab) {
-            BottomNavScreen.parseTabs(savedTabs).filter { it != BottomNavScreen.MixForYou || showMixForYouTab }
+        remember(savedTabs, showMixForYouTab, hiding.liked) {
+            BottomNavScreen.parseTabs(savedTabs).filter { (it != BottomNavScreen.MixForYou || showMixForYouTab) && (it != BottomNavScreen.LikedSongs || !hiding.liked) }
         }
 
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
