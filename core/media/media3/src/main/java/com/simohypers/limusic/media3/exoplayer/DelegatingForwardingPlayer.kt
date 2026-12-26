@@ -83,6 +83,9 @@ internal class DelegatingForwardingPlayer(
         fun pause()
 
         fun setPlayWhenReady(playWhenReady: Boolean)
+
+        /** A controller's stop. True when it was dealt with and must not reach the delegate. */
+        fun stop(): Boolean = false
     }
 
     /**
@@ -286,6 +289,10 @@ internal class DelegatingForwardingPlayer(
             }
         }
         return super.isCommandAvailable(command)
+    }
+
+    override fun stop() {
+        if (playlistNavigationProvider?.stop() != true) super.stop()
     }
 
     override fun hasNextMediaItem(): Boolean =

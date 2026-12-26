@@ -628,6 +628,14 @@ internal class CrossfadeExoPlayerAdapter(
                 override fun setPlayWhenReady(playWhenReady: Boolean) {
                     this@CrossfadeExoPlayerAdapter.playWhenReady = playWhenReady
                 }
+
+                // A car or headset turning off sends stop. The cast player's own stop goes through.
+                override fun stop(): Boolean {
+                    if (isCastActive) return false
+                    this@CrossfadeExoPlayerAdapter.pause()
+                    coroutineScope.launch { abandonAudioFocusInternal() }
+                    return true
+                }
             }
     }
 
