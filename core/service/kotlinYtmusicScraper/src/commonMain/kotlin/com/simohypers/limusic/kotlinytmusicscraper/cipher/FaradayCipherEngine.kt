@@ -1,5 +1,6 @@
 package com.simohypers.limusic.kotlinytmusicscraper.cipher
 
+import com.simohypers.limusic.kotlinytmusicscraper.timed
 import io.ktor.client.HttpClient
 import io.ktor.client.request.header
 import io.ktor.http.HttpHeaders
@@ -221,8 +222,8 @@ class FaradayCipherEngine(
         }
 
         return try {
-            val playerCode = downloadPlayerCode(playerUrl) ?: return null
-            val created = ZemerCipherSolver.create(playerCode, config, jsThread)
+            val playerCode = timed("player script") { downloadPlayerCode(playerUrl) } ?: return null
+            val created = timed("solver") { ZemerCipherSolver.create(playerCode, config, jsThread) }
             val replaced =
                 mutex.withLock {
                     val previous = cachedSolver

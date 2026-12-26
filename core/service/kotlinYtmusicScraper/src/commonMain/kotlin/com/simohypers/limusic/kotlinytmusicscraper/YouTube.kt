@@ -1419,7 +1419,7 @@ class YouTube {
             val job =
                 playerLock.withLock {
                     playerJobs[videoId] ?: playerScope
-                        .async { resolveStream(videoId, playlistId, preferredAudioLanguage, lowAudioQuality) }
+                        .async { timed("song") { resolveStream(videoId, playlistId, preferredAudioLanguage, lowAudioQuality) } }
                         .also { job ->
                             playerJobs[videoId] = job
                             job.invokeOnCompletion {
@@ -1499,7 +1499,7 @@ class YouTube {
             request: suspend () -> PlayerResponse,
         ): PlayerResponse? =
             try {
-                request().also { answered = true }
+                timed("${client.label} /player") { request() }.also { answered = true }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -1513,10 +1513,10 @@ class YouTube {
 
         // The player YouTube serves now and its signature timestamp. Null when either is missing,
         // which costs WEB_REMIX its ciphered formats and nothing else: VISIONOS needs neither.
-        val playerInfo = ytMusic.cipher.playerInfo()
+        val playerInfo = timed("player info") { ytMusic.cipher.playerInfo() }
         // Without these googlevideo refuses WEB_REMIX's streams before their end (measured
         // 2026-10-26, signed in). Null leaves WEB_REMIX to fail its probe and VISIONOS to answer.
-        val poTokens = ytMusic.webPoTokens(videoId)
+        val poTokens = timed("PoToken") { ytMusic.webPoTokens(videoId) }
         val main =
             playerOrNull(STREAM_WEB_REMIX) {
                 ytMusic
@@ -1608,7 +1608,7 @@ class YouTube {
             // ponytail: probes the best audio, not the itag the quality setting will pick. Every URL
             // of one response shares its signature, n and client, which is what a cap follows.
             val withPot = web && poTokens != null
-            when (ytMusic.servesToTheEnd(audio.url!!, audio.contentLength, client.label)) {
+            when (timed("${client.label} stream probe") { ytMusic.servesToTheEnd(audio.url!!, audio.contentLength, client.label) }) {
                 true -> {}
                 false -> {
                     Logger.w(TAG, "${client.label} stream for $videoId refused before its end (itag ${audio.itag}, PoToken $withPot)")
@@ -1697,11 +1697,13 @@ class YouTube {
         val solved =
             if (web) {
                 val info = playerInfo ?: return null
-                ytMusic.cipher.decode(
-                    info.playerId,
-                    ciphers.values.mapNotNull { it?.s },
-                    all.mapNotNull { (it.url ?: ciphers[it]?.url)?.let(::nChallengeOf) },
-                )
+                timed("deciphering") {
+                    ytMusic.cipher.decode(
+                        info.playerId,
+                        ciphers.values.mapNotNull { it?.s },
+                        all.mapNotNull { (it.url ?: ciphers[it]?.url)?.let(::nChallengeOf) },
+                    )
+                }
             } else {
                 FaradayCipherEngine.DecodeResult(emptyMap(), emptyMap())
             }
