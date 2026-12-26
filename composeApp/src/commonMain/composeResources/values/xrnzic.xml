@@ -16,4 +16,6 @@
     <string name="hide">Hide</string>
     <string name="playlist_link">Playlist link</string>
     <string name="playlist_link_failed">Playlist not found</string>
+    <string name="skip_parts">Skip non-music parts</string>
+    <string name="skip_parts_credit" translatable="false">SponsorBlock, CC BY-NC-SA 4.0</string>
 </resources>

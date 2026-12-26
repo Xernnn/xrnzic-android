@@ -1,6 +1,7 @@
 package com.simohypers.limusic.ui.screen.home
 
 import com.simohypers.limusic.ui.screen.foryou.ForYouSettingsRows
+import com.simohypers.limusic.ui.screen.foryou.SkipPartsRow
 import limusic.composeapp.generated.resources.remove
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -1188,6 +1189,7 @@ fun SettingScreen(
                                     subtitle = stringResource(Res.string.skip_no_music_part),
                                     switch = (skipSilent to { viewModel.setSkipSilent(it) }),
                                 )
+                                SkipPartsRow()
                                 SettingItem(
                                     title = stringResource(Res.string.pause_at_zero_volume),
                                     subtitle = stringResource(Res.string.pause_at_zero_volume_hint),

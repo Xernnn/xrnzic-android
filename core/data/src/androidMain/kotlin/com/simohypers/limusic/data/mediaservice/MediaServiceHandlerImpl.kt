@@ -21,6 +21,7 @@ import com.simohypers.limusic.common.AppVisible
 import com.simohypers.limusic.common.LOCAL_PLAYLIST_ID
 import com.simohypers.limusic.common.MERGING_DATA_TYPE
 import com.simohypers.limusic.data.lastfm.LastfmScrobbler
+import com.simohypers.limusic.data.skipping.PartSkipper
 import com.simohypers.limusic.domain.data.entities.NewFormatEntity
 import com.simohypers.limusic.domain.data.entities.SongEntity
 import com.simohypers.limusic.domain.data.model.browse.album.Track
@@ -169,6 +170,7 @@ internal class MediaServiceHandlerImpl(
      * and all three actuals for one dependency.
      */
     private val lastfmScrobbler = LastfmScrobbler(dataStoreManager)
+    private val parts: PartSkipper by getKoin().inject()
     override var onUpdateNotification: (List<GenericCommandButton>) -> Unit = {}
     override var showToast: (ToastType) -> Unit = {}
     override var pushPlayerError: (PlayerError) -> Unit = {}
@@ -644,7 +646,7 @@ internal class MediaServiceHandlerImpl(
      */
     private fun newPlay(videoId: String) {
         listen?.let { saveListen(it, it.flush()) }
-        listen?.let { l -> l.skippedAfter?.let { coroutineScope.launch { dataStoreManager.noteSkip(l.videoId, it) } } }
+        listen?.let { l -> l.skippedAfter?.takeUnless { parts.ended(l) }?.let { coroutineScope.launch { dataStoreManager.noteSkip(l.videoId, it) } } }
         listen = Listen(videoId)
         val now = SystemClock.elapsedRealtime()
         sendWatchTime(watch?.close(now))
@@ -777,6 +779,7 @@ internal class MediaServiceHandlerImpl(
                         }
                         saveListen(it, secs)
                     }
+                    parts.tick(listen, player, tickIntervalMs, _controlState.value.isCrossfading)
                     sinceLastPositionSaveMs += tickIntervalMs
                     if (sinceLastPositionSaveMs >= positionPersistIntervalMs) {
                         sinceLastPositionSaveMs = 0
