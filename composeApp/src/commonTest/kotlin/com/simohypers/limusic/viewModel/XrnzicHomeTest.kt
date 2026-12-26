@@ -26,8 +26,8 @@ class XrnzicHomeTest {
     @Test
     fun anUntouchedHomeHidesChartsAndShowsTheListenersOwn() {
         val home = homeLayoutOf(null)
-        listOf("title:Top songs Atlantis", "trending", "new_releases", "community", "featured_playlists", "music_videos").forEach { assertTrue(home.hides(it), it) }
-        listOf(FOR_YOU_SECTION, SHORTCUTS_SECTION, "listen_again", "forgotten", "quick_picks").forEach { assertFalse(home.hides(it), it) }
+        listOf("title:Top songs Atlantis", "quick_picks", "trending", "new_releases", "community", "featured_playlists", "music_videos").forEach { assertTrue(home.hides(it), it) }
+        listOf(FOR_YOU_SECTION, SHORTCUTS_SECTION, "listen_again", "forgotten").forEach { assertFalse(home.hides(it), it) }
     }
 
     @Test

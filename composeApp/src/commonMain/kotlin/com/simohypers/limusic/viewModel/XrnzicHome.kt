@@ -12,7 +12,7 @@ const val UNKNOWN_SECTIONS = "@unknown"
 
 /** Home until the listener arranges it: what comes from their own music, not from the charts. */
 val XRNZIC_HOME =
-    HomeLayout(hidden = setOf(UNKNOWN_SECTIONS, "community", "trending", "featured_playlists", "new_releases", "music_videos"))
+    HomeLayout(hidden = setOf(UNKNOWN_SECTIONS, "quick_picks", "community", "trending", "featured_playlists", "new_releases", "music_videos"))
 
 /** The stored arrangement as it is, or ours when there is none. */
 fun homeLayoutOf(raw: String?): HomeLayout = if (raw == null) XRNZIC_HOME else HomeLayout.parse(raw)
