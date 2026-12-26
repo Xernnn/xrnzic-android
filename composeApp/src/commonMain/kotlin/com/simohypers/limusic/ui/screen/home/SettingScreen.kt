@@ -1,5 +1,6 @@
 package com.simohypers.limusic.ui.screen.home
 
+import com.simohypers.limusic.ui.screen.foryou.ForYouSettingsRows
 import limusic.composeapp.generated.resources.remove
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -649,6 +650,7 @@ fun SettingScreen(
                             )
                         }
                         SettingGroup(title = null) {
+                            ForYouSettingsRows(navController)
                             SettingsSection.entries.forEach { page ->
                                 SettingItem(
                                     title = stringResource(page.title),

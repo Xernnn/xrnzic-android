@@ -18,6 +18,10 @@ class Listen(
 
     private var heard = 0.0
     private var saved = 0.0
+
+    /** Seconds heard of a song that did not count as a play. */
+    val skippedAfter: Double? get() = heard.takeIf { playedAt == null }
+
     private var last: Double? = null
 
     /**

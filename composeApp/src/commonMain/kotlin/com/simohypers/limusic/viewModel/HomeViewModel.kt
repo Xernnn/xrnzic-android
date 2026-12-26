@@ -102,8 +102,8 @@ class HomeViewModel(
     val homeLayout: StateFlow<HomeLayout> =
         dataStoreManager
             .getString(HOME_LAYOUT_KEY)
-            .map(HomeLayout::parse)
-            .stateIn(viewModelScope, SharingStarted.Eagerly, HomeLayout())
+            .map(::homeLayoutOf)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, XRNZIC_HOME)
 
     // Each edit reads, changes and writes back the whole blob. Shortcuts keep their own lock.
     private val storeLock = Mutex()
@@ -246,7 +246,7 @@ class HomeViewModel(
     fun updateHomeLayout(change: (HomeLayout) -> HomeLayout) {
         viewModelScope.launch {
             storeLock.withLock {
-                val now = HomeLayout.parse(dataStoreManager.getString(HOME_LAYOUT_KEY).first())
+                val now = homeLayoutOf(dataStoreManager.getString(HOME_LAYOUT_KEY).first())
                 dataStoreManager.putString(HOME_LAYOUT_KEY, HomeLayout.encode(change(now)))
             }
         }

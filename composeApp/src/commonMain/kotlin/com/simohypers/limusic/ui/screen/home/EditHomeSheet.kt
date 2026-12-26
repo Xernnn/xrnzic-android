@@ -1,5 +1,10 @@
 package com.simohypers.limusic.ui.screen.home
 
+import limusic.composeapp.generated.resources.for_you
+import com.simohypers.limusic.viewModel.show
+import com.simohypers.limusic.viewModel.hides
+import com.simohypers.limusic.viewModel.XRNZIC_HOME
+import com.simohypers.limusic.viewModel.FOR_YOU_SECTION
 import com.simohypers.limusic.ui.theme.rounded
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -271,14 +276,14 @@ private fun SheetBody(
             }
         }
 
-        val shown = rows.count { it !in layout.hidden }
+        val shown = rows.count { !layout.hides(it) }
         Row(Modifier.fillMaxWidth().padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { GroupLabel(stringResource(Res.string.sections), colors) }
             Text(stringResource(Res.string.sections_shown, shown, rows.size), style = typo().bodySmall, color = colors.subtitle)
             // Clear the page in one go, then switch on only the few you want.
             TextButton(onClick = {
                 val all = rows
-                onChange { if (shown == 0) it.copy(hidden = it.hidden - all.toSet()) else it.copy(hidden = it.hidden + all) }
+                onChange { it.show(all, on = shown == 0) }
             }) {
                 Text(stringResource(if (shown == 0) Res.string.turn_all_on else Res.string.turn_all_off))
             }
@@ -287,7 +292,7 @@ private fun SheetBody(
             rows.forEachIndexed { index, section ->
                 androidx.compose.runtime.key(section) {
                     val isDragged = dragging == section
-                    val on = section !in layout.hidden
+                    val on = !layout.hides(section)
                     var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
                     val divider = colors.disabled.copy(alpha = 0.4f)
                     val last = index == rows.lastIndex
@@ -345,7 +350,7 @@ private fun SheetBody(
                             modifier = Modifier.weight(1f),
                         )
                         Switch(checked = on, onCheckedChange = { show ->
-                            onChange { it.copy(hidden = if (show) it.hidden - section else it.hidden + section) }
+                            onChange { it.show(listOf(section), show) }
                         })
                     }
                 }
@@ -359,8 +364,8 @@ private fun SheetBody(
         )
         // Down here, away from Done: it throws the whole arrangement out.
         TextButton(
-            onClick = { onChange { HomeLayout() } },
-            enabled = layout != HomeLayout(),
+            onClick = { onChange { XRNZIC_HOME } },
+            enabled = layout != XRNZIC_HOME,
             modifier = Modifier.padding(top = 8.dp),
         ) {
             Text(stringResource(Res.string.reset))
@@ -373,6 +378,7 @@ private val SectionRowHeight = 52.dp
 
 private val SectionLabels: Map<String, StringResource> =
     mapOf(
+        FOR_YOU_SECTION to Res.string.for_you,
         SHORTCUTS_SECTION to Res.string.shortcuts,
         "quick_picks" to Res.string.home_kind_quick_picks,
         "listen_again" to Res.string.home_kind_listen_again,

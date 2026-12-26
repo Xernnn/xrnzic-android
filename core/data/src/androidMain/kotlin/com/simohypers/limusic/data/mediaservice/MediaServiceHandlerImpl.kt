@@ -38,6 +38,7 @@ import com.simohypers.limusic.domain.extension.isVideo
 import com.simohypers.limusic.domain.extension.now
 import com.simohypers.limusic.domain.extension.toGenericMediaItem
 import com.simohypers.limusic.domain.extension.toSongEntity
+import com.simohypers.limusic.domain.foryou.noteSkip
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.domain.manager.DataStoreManager.Values.FALSE
 import com.simohypers.limusic.domain.manager.DataStoreManager.Values.TRUE
@@ -643,6 +644,7 @@ internal class MediaServiceHandlerImpl(
      */
     private fun newPlay(videoId: String) {
         listen?.let { saveListen(it, it.flush()) }
+        listen?.let { l -> l.skippedAfter?.let { coroutineScope.launch { dataStoreManager.noteSkip(l.videoId, it) } } }
         listen = Listen(videoId)
         val now = SystemClock.elapsedRealtime()
         sendWatchTime(watch?.close(now))

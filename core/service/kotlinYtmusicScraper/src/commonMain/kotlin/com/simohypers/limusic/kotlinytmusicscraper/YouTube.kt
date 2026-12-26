@@ -212,6 +212,27 @@ class YouTube {
             ytMusic.authUser = value
         }
 
+    /** The songs YouTube plays after [videoId], asked signed out ([Ytmusic.songRadio]). */
+    suspend fun songRadio(videoId: String): Result<List<SongItem>> =
+        runCatching {
+            ytMusic
+                .songRadio(videoId)
+                .body<NextResponse>()
+                .contents.singleColumnMusicWatchNextResultsRenderer
+                ?.tabbedRenderer
+                ?.watchNextTabbedResultsRenderer
+                ?.tabs
+                ?.firstOrNull()
+                ?.tabRenderer
+                ?.content
+                ?.musicQueueRenderer
+                ?.content
+                ?.playlistPanelRenderer
+                ?.contents
+                .orEmpty()
+                .mapNotNull(NextPage::fromPlaylistPanelContent)
+        }
+
     /** A comments `next` request, the raw answer ([Ytmusic.commentsNext]). */
     suspend fun commentsNext(
         videoId: String?,

@@ -1,5 +1,6 @@
 package com.simohypers.limusic.di
 
+import com.simohypers.limusic.viewModel.ForYouViewModel
 import com.simohypers.limusic.viewModel.DeviceLinkViewModel
 import com.simohypers.limusic.viewModel.AlbumViewModel
 import com.simohypers.limusic.viewModel.ListenTogetherViewModel
@@ -99,6 +100,7 @@ val viewModelModule =
                 get(),
             )
         }
+        viewModel { ForYouViewModel(get(), get()) }
         viewModel {
             HomeViewModel(
                 get(),

@@ -126,6 +126,7 @@ fun AppNavigationGraph(
             innerPadding = innerPadding,
             navController = navController,
         )
+        forYouGraph(innerPadding, navController)
         // Library screen graph
         libraryScreenGraph(
             innerPadding = innerPadding,
