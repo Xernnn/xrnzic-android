@@ -76,15 +76,16 @@ tap Listen --look
 shot recognise
 adb shell input keyevent BACK
 sleep 2
+# A screen as tall as the page: scrolling this one kills the emulator, with or without the switch.
+adb shell wm size 320x1800
+sleep 5
 tap Home
 tap corner
 tap Playback
-for _ in 1 2 3 4 5 6; do
-  adb shell uiautomator dump /sdcard/ui.xml && adb exec-out cat /sdcard/ui.xml | grep -q 'Skip non-music parts' && break
-  adb shell input swipe 160 500 160 200 400
-done
-tap 'Skip non-music parts' --look
+tap 'Skip non-music parts'
 shot skipping
+adb shell wm size reset
+sleep 5
 
 # How long a song takes to load, from the app's own SongTiming lines: in an app that has been open
 # for a while, then in a new process. YouTube refuses GitHub's machines after a song or two, so the
