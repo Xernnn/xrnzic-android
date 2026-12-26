@@ -72,36 +72,29 @@ shot playlists-page
 # this needs YouTube, so it has to work). The invite names that server, so it is pasted: written into
 # a field of the app and cut from it.
 ./limusic-sync > start/sync-server.txt 2>&1 &
-sleep 1
-node "$here/ci-link.mjs" start > start/link-peer.txt 2>&1 &
-laptop=$!
-sleep 2
-tap 'New playlist'
-tap 'Playlist link'
-adb shell input text "'$(cat start/link-code)@ws://10.0.2.2:8080/ws'"
-sleep 1
-adb shell input keycombination 113 29
-shot link-written
-adb shell input keycombination 113 52
-sleep 1
-shot link-cut
-adb shell input keyevent BACK
-sleep 1
-adb shell input keyevent BACK
-sleep 2
-adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
-sleep 3
 # Smaller, so that Devices is on the screen: a swipe there takes the whole emulator down.
 adb shell wm density 100
 sleep 3
+tap 'New playlist'
+tap 'Playlist link'
+# Only now, for a code lasts two minutes.
+node "$here/ci-link.mjs" start > start/link-peer.txt 2>&1 &
+laptop=$!
+sleep 2
+adb shell input text "'$(cat start/link-code)@ws://10.0.2.2:8080/ws'"
+sleep 1
+adb shell input keycombination 113 29
+adb shell input keycombination 113 52
+adb shell input keyevent BACK
+sleep 1
+adb shell input keyevent BACK
+sleep 1
 tap Home
 tap corner
-shot link-settings
 tap Devices
 tap 'Type the code it shows' --below
 adb shell input keycombination 113 50
-sleep 2
-shot link-code
+sleep 1
 tap Link
 sleep 5
 shot link-share
