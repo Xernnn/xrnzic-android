@@ -88,13 +88,15 @@ adb shell input keycombination 113 52
 adb shell input keyevent BACK
 sleep 1
 adb shell input keyevent BACK
-sleep 1
+# Android's own card about what was copied lies over the tabs for six seconds.
+sleep 8
 tap Home
 tap corner
 tap Devices
 tap 'Type the code it shows' --below
 adb shell input keycombination 113 50
 sleep 1
+shot link-code
 tap Link
 sleep 5
 shot link-share
