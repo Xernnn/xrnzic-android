@@ -72,8 +72,8 @@ class PartSkipper(
     }
 
     /**
-     * [play] is at the player's position, [wallMs] after the last call. While tracks cross the
-     * player's length is still the one going out, so it only follows along.
+     * [play] is at the player's position, [wallMs] after the last call. While tracks cross, position
+     * and length can still be those of the one going out, so nothing jumps.
      */
     fun tick(
         play: Listen?,
@@ -97,7 +97,7 @@ class PartSkipper(
             parts = partsOf(marked.orEmpty(), length / 1000.0)
         }
         val position = player.currentPosition / 1000.0
-        val to = jumper.at(position, wallMs / 1000.0, parts, length / 1000.0, holding = !able || rooms().room.value.inRoom) ?: return
+        val to = jumper.at(position, wallMs / 1000.0, parts, length / 1000.0, holding = !able || rooms().room.value.inRoom, fadingIn = crossing) ?: return
         Logger.i("Parts", "from $position to $to")
         player.seekTo((to * 1000).toLong())
     }

@@ -32,6 +32,8 @@ In this order (`skip-sample.json` holds both apps to it):
 
 - When the position is inside a part, and it got there by playing: seek to the part's end. A part
   that runs to the end moves on as if the song had ended (repeat one starts it again).
+  In practice the seek lands 0.2 s before the end, and the player ends the song by itself.
+- A song that faded in counts as played from its start, though its first position is seconds into it.
 - Seeking into a part plays it. It counts again once the position has left it.
 - Going back to the start (below 0.5 s, by Previous, repeat or the bar) is a new play: every part counts
   again, one at the start too.

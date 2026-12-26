@@ -112,6 +112,21 @@ class PartsTest {
     }
 
     @Test
+    fun aSongThatFadedInWasHeardFromItsStart() {
+        // The first position is still the song going out.
+        assertNull(jumper.at(180.0, 0.05, parts, 0.0, fadingIn = true))
+        assertNull(jumper.at(0.9, 0.05, parts, 0.0, fadingIn = true))
+        assertNull(jumper.at(4.0, 0.05, parts, 0.0, fadingIn = true))
+        assertEquals(10.0, at(4.05))
+    }
+
+    @Test
+    fun aSeekThatCutsTheFadeShortIsStillASeek() {
+        assertNull(jumper.at(0.9, 0.05, parts, 0.0, fadingIn = true))
+        assertNull(at(6.0))
+    }
+
+    @Test
     fun heldItFollowsAlongWithoutJumping() {
         assertNull(at(0.02, holding = true))
         assertNull(at(0.07, holding = true))

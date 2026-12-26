@@ -74,7 +74,8 @@ class PartJumper {
 
     /**
      * The song is at [pos], [wall] real seconds after the last call. Returns the second to seek to.
-     * With [holding] it only follows along.
+     * With [holding] it only follows along. A song [fadingIn] is heard from its start, whatever its
+     * first positions say: one of them can still be the song going out.
      */
     fun at(
         pos: Double,
@@ -82,9 +83,14 @@ class PartJumper {
         parts: List<Part>,
         length: Double,
         holding: Boolean = false,
+        fadingIn: Boolean = false,
     ): Double? {
         val before = last
         last = pos
+        if (fadingIn) {
+            landed = null
+            return null
+        }
         // As wide as Listen's: a late tick with the screen off, or double speed, is still playing.
         val sought = before != null && (pos - before < -0.3 || pos - before > 1.0 + wall * 2.5)
         val fromStart = pos < 0.5 + wall * 2.5
