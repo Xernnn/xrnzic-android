@@ -201,7 +201,7 @@ internal class DataStoreManagerImpl(
 
     override val normalizeVolume: Flow<String> =
         settingsDataStore.data.map { preferences ->
-            preferences[NORMALIZE_VOLUME] ?: FALSE
+            preferences[NORMALIZE_VOLUME] ?: XRNZIC_NORMALIZE_VOLUME
         }
 
     override suspend fun setNormalizeVolume(normalize: Boolean) {
@@ -293,7 +293,7 @@ internal class DataStoreManagerImpl(
 
     override val saveRecentSongAndQueue: Flow<String> =
         settingsDataStore.data.map { preferences ->
-            preferences[SAVE_RECENT_SONG] ?: FALSE
+            preferences[SAVE_RECENT_SONG] ?: XRNZIC_SAVE_RECENT_SONG
         }
 
     override suspend fun setSaveRecentSongAndQueue(save: Boolean) {
