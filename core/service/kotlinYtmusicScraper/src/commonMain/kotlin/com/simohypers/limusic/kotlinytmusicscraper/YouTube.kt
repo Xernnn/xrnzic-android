@@ -1396,6 +1396,13 @@ class YouTube {
     private val playerLock = Mutex()
     private val playerJobs = mutableMapOf<String, Deferred<Triple<String?, PlayerResponse, MediaType>>>()
 
+    private val warmUp by lazy { playerScope.warmUpForSongs(ytMusic) }
+
+    /** Gets ready for the first song, once however often it is called. */
+    fun warmUp() {
+        warmUp.isActive
+    }
+
     /** Video id to when a stream of it failed in the player; see [markStreamFailed]. */
     private val webRemixFailedAt = mutableMapOf<String, TimeSource.Monotonic.ValueTimeMark>()
 
@@ -1513,10 +1520,9 @@ class YouTube {
 
         // The player YouTube serves now and its signature timestamp. Null when either is missing,
         // which costs WEB_REMIX its ciphered formats and nothing else: VISIONOS needs neither.
-        val playerInfo = timed("player info") { ytMusic.cipher.playerInfo() }
-        // Without these googlevideo refuses WEB_REMIX's streams before their end (measured
+        // Without the tokens googlevideo refuses WEB_REMIX's streams before their end (measured
         // 2026-10-26, signed in). Null leaves WEB_REMIX to fail its probe and VISIONOS to answer.
-        val poTokens = timed("PoToken") { ytMusic.webPoTokens(videoId) }
+        val (playerInfo, poTokens) = ytMusic.readyForPlayer(videoId, playerScope)
         val main =
             playerOrNull(STREAM_WEB_REMIX) {
                 ytMusic

@@ -36,6 +36,8 @@ class FaradayCipherEngine(
     /** The player id the last good `iframe_api` answer named, kept by the platform across restarts. */
     private val savedPlayerId: () -> String? = { null },
     private val savePlayerId: (String) -> Unit = {},
+    /** The player script and the tables, kept the same way; null keeps them for this process only. */
+    private val saved: SavedPlayer? = null,
 ) {
     /** What PipePipe needs before it can ask for anything to be decoded. */
     data class PlayerInfo(
@@ -49,10 +51,11 @@ class FaradayCipherEngine(
     )
 
     private val stores =
-        PLAYER_CONFIG_URLS.map { RemotePlayerConfigStore(httpClient, InMemoryPlayerConfigRepository(it), logger) }
+        PLAYER_CONFIG_URLS.map { RemotePlayerConfigStore(httpClient, saved?.table(it) ?: InMemoryPlayerConfigRepository(it), logger) }
 
     /**
-     * Serialises every public entry point.
+     * Serialises every public entry point but [playerInfo], which touches no solver and has a lock of
+     * its own: a song asks YouTube for its formats while the solver for them is still being built.
      *
      * Two tracks resolve at once (the player pre-caches the next one), and without this both would
      * miss the solver cache and each build its own QuickJS runtime — two native contexts holding a
@@ -60,6 +63,7 @@ class FaradayCipherEngine(
      * takes the same lock across the whole of its own entry point for this reason.
      */
     private val operationMutex = Mutex()
+    private val infoMutex = Mutex()
 
     private val mutex = Mutex()
     private var cachedPlayerId: String? = null
@@ -79,7 +83,12 @@ class FaradayCipherEngine(
      * Returns null when either half is unavailable — a partial answer is worse than none, because
      * a wrong timestamp yields a response whose signatures cannot be made to work at all.
      */
-    suspend fun playerInfo(): PlayerInfo? = operationMutex.withLock { playerInfoLocked() }
+    suspend fun playerInfo(): PlayerInfo? = infoMutex.withLock { playerInfoLocked() }
+
+    /** Builds the solver for [playerId] if there is none, so that [decode] finds it ready. */
+    suspend fun prepare(playerId: String) {
+        operationMutex.withLock { solverFor(playerId) }
+    }
 
     private suspend fun playerInfoLocked(): PlayerInfo? {
         val playerId = currentPlayerId() ?: return null
@@ -222,8 +231,15 @@ class FaradayCipherEngine(
         }
 
         return try {
-            val playerCode = timed("player script") { downloadPlayerCode(playerUrl) } ?: return null
-            val created = timed("solver") { ZemerCipherSolver.create(playerCode, config, jsThread) }
+            val created =
+                try {
+                    val playerCode = playerScript(playerId) ?: return null
+                    timed("solver") { ZemerCipherSolver.create(playerCode, config, jsThread) }
+                } catch (error: Exception) {
+                    // Perhaps the saved script's fault: the next song downloads it again.
+                    if (error !is CancellationException) saved?.dropScripts()
+                    throw error
+                }
             val replaced =
                 mutex.withLock {
                     val previous = cachedSolver
@@ -243,6 +259,12 @@ class FaradayCipherEngine(
             null
         }
     }
+
+    /** [playerId]'s script, from the phone when it is there. */
+    internal suspend fun playerScript(playerId: String): String? =
+        timed("saved player script") { saved?.script(playerId) }
+            ?: timed("player script download") { downloadPlayerCode(playerUrlFor(playerId)) }
+                ?.also { saved?.saveScript(playerId, it) }
 
     private suspend fun downloadPlayerCode(playerUrl: String): String? =
         try {

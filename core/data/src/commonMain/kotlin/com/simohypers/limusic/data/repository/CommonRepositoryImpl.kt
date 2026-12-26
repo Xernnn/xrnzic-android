@@ -154,6 +154,7 @@ internal class CommonRepositoryImpl(
                     dataStoreManager.visitorData.distinctUntilChanged().collectLatest { visitorData ->
                         youTube.visitorData = visitorData
                         if (visitorData.isEmpty()) youTube.visitorData()?.let { dataStoreManager.setVisitorData(it) }
+                        youTube.warmUp()
                     }
                 }
 
