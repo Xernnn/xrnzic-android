@@ -31,7 +31,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: eval "$GRADLE --continue :composeApp:testAndroidHostTest :common:testAndroidHostTest :lyricsService:testAndroid"
+      - run: eval "$GRADLE --continue :composeApp:testAndroidHostTest :common:testAndroidHostTest :domain:testAndroidHostTest :data:testAndroidHostTest :media3:testDebugUnitTest :lyricsService:testAndroid"
 
   apk:
     runs-on: ubuntu-24.04
