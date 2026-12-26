@@ -58,6 +58,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # The sync server, from laptop xrnzic, to link the emulator with a stand-in for a laptop.
+      - uses: actions/checkout@v4
+        with:
+          repository: Xernnn/xrnzic
+          path: laptop
+      - run: cargo build --locked -p sync-server && mv target/debug/limusic-sync .. && cargo clean
+        working-directory: laptop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/download-artifact@v4
         with:
           name: xrnzic-apk

@@ -68,6 +68,57 @@ shot library-hidden
 tap Playlists
 shot playlists-page
 
+# Linked with a stand-in for the laptop through Limusic's own sync server, running here (nothing of
+# this needs YouTube, so it has to work). The invite names that server, so it is pasted: written into
+# a field of the app and cut from it.
+./limusic-sync > start/sync-server.txt 2>&1 &
+sleep 1
+node "$here/ci-link.mjs" start > start/link-peer.txt 2>&1 &
+laptop=$!
+sleep 2
+adb shell input keyevent BACK
+sleep 2
+tap 'New playlist'
+tap 'Playlist link'
+adb shell input text "'$(cat start/link-code)@ws://10.0.2.2:8080/ws'"
+sleep 1
+adb shell input keycombination 113 29
+adb shell input keycombination 113 52
+adb shell input keyevent BACK
+sleep 1
+adb shell input keyevent BACK
+sleep 2
+adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
+sleep 3
+tap Home
+tap corner
+adb shell input swipe 500 1800 500 600
+sleep 2
+tap Devices
+adb shell input keycombination 113 50
+sleep 2
+shot link-code
+tap Link
+sleep 5
+shot link-share
+tap Share
+sleep 15
+shot linked
+adb shell input keyevent BACK
+sleep 2
+adb shell input keyevent BACK
+sleep 2
+tap Home
+tap 'The Kettles & Ví Dụ' --look
+sleep 3
+shot link-home
+tap corner
+tap 'Hide playlists'
+shot link-hiding
+tap 'Automatic playlists'
+linked=0
+wait $laptop || linked=1
+
 # How long a song takes to load, from the app's own SongTiming lines: in an app that has been open
 # for a while, then in a new process. YouTube refuses GitHub's machines after a song or two, so the
 # first one counts and the second shows how long getting ready took.
@@ -90,3 +141,5 @@ adb logcat -d -b crash > start/crash.txt
 adb logcat -d > start/log.txt
 adb shell pidof com.xern.xrnzic
 ! grep -q 'Process: com.xern.xrnzic' start/crash.txt
+cat start/link-peer.txt
+[ "$linked" = 0 ]
