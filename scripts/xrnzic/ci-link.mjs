@@ -40,6 +40,9 @@ socket.onmessage = ({ data }) => {
   const message = JSON.parse(data)
   if (message.type === 'pair_code') writeFileSync(`${dir}/link-code`, message.code)
   if (message.type === 'error') console.log(data)
+  // The one that was here first says hello, as laptop xrnzic does.
+  if (message.type === 'user_joined') to(message.user.user_id, hello(true))
+  if (message.type === 'user_reconnected') to(message.user_id, hello(true))
   if (message.type !== 'remote') return
   const { from, action } = message
   appendFileSync(`${dir}/link.jsonl`, JSON.stringify(action) + '\n')
