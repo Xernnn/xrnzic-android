@@ -1,5 +1,6 @@
 package com.simohypers.limusic
 
+import com.simohypers.limusic.ui.navigation.destination.foryou.RecogniseDestination
 import com.simohypers.limusic.ui.screen.foryou.hiding
 import com.simohypers.limusic.data.spotify.LinkKind
 import com.simohypers.limusic.data.spotify.SpotifyReader
@@ -254,6 +255,9 @@ fun App(
                     "search" -> {
                         navController.navigateToTab(SearchDestination)
                     }
+
+                    // limusic://recognise → the song recognition page (xrnzic's launcher shortcut)
+                    "recognise" -> navController.navigate(RecogniseDestination) { launchSingleTop = true }
 
                     // limusic://listen?room=CODE[&server=host] → a Listen Together room's QR code,
                     // read by a camera app. Fills the code in; joining waits for a tap, since any

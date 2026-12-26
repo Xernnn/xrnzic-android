@@ -3,9 +3,11 @@ package com.simohypers.limusic.data.di
 import com.simohypers.limusic.data.foryou.AccountMark
 import com.simohypers.limusic.data.foryou.ForYouRepositoryImpl
 import com.simohypers.limusic.data.foryou.XrnzicSync
+import com.simohypers.limusic.data.recognising.ShazamRecogniser
 import com.simohypers.limusic.data.skipping.PartSkipper
 import com.simohypers.limusic.data.spotify.SpotifyImport
 import com.simohypers.limusic.domain.foryou.ForYouRepository
+import com.simohypers.limusic.domain.recognising.SongRecogniser
 import com.simohypers.limusic.common.AppIdentity
 import com.simohypers.limusic.common.Config.SERVICE_SCOPE
 import com.simohypers.limusic.data.io.fileDir
@@ -94,6 +96,7 @@ val repositoryModule =
         single { AccountMark(get(), get(), get()) }
         single { XrnzicSync(get(), get(), get()) }
         single { PartSkipper(get(), get()) { get() } }
+        single<SongRecogniser> { ShazamRecogniser(get()) }
 
         single<ImportRepository>(createdAtStart = true) {
             ImportRepositoryImpl(get())

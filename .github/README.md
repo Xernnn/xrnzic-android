@@ -38,6 +38,8 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
   more), and the icons.
 - Skipping what isn't music in a video: `domain/skipping`, `data/skipping`, two lines in
   `MediaServiceHandlerImpl.kt` and a switch in Settings, Playback. Rules in `docs/xrnzic/skipping.md`.
+- Song recognition: `domain/recognising`, `data/recognising`, `RecogniseScreen.kt`, the microphone in
+  the search field and a launcher shortcut. Rules in `docs/xrnzic/recognising.md`.
 - `scripts/xrnzic/`, `docs/xrnzic/` and the two `xrnzic` workflows.
 
 Limusic's own workflows are still in `.github/workflows`, switched off in the repo's settings.
@@ -47,6 +49,7 @@ Limusic's own workflows are still in `.github/workflows`, switched off in the re
 Made by [SimoHypers](https://github.com/SimoHypers) and Limusic's contributors: the app, its design,
 its lyrics service. If you like it, support them there. Report xrnzic's problems here, not there.
 The parts to skip come from [SponsorBlock](https://sponsor.ajay.app)'s volunteers, under
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Song recognition works the way
+[SongRec](https://github.com/marin-m/SongRec) (GPL-3.0) found out.
 
 Licensed under the [GPL-3.0](../LICENSE), as Limusic is. Not affiliated with YouTube or Google.

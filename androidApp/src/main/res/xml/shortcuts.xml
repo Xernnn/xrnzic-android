@@ -32,4 +32,15 @@
             android:action="android.intent.action.VIEW"
             android:data="limusic://library" />
     </shortcut>
+    <shortcut
+        android:shortcutId="recognise"
+        android:enabled="true"
+        android:icon="@drawable/xrnzic_mic_24"
+        android:shortcutShortLabel="@string/recognise_song">
+        <intent
+            android:targetClass="com.simohypers.limusic.MainActivity"
+            android:targetPackage="com.xern.xrnzic"
+            android:action="android.intent.action.VIEW"
+            android:data="limusic://recognise" />
+    </shortcut>
 </shortcuts>
