@@ -349,7 +349,7 @@ class LyricsProviders {
         const val USER_AGENT = "Limusic Android (xrnzic fork; https://github.com/Xernnn/xrnzic-android)"
 
         // Lrc.Red's terms want the app, a link and a contact address.
-        const val LRCRED_UA = "Limusic Android (xrnzic fork; https://github.com/Xernnn/xrnzic-android)"
+        const val LRCRED_UA = "Limusic Android (xrnzic fork; https://github.com/Xernnn/xrnzic-android; lrc.slimness499@passmail.net)"
     }
 }
 
