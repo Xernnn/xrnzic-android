@@ -11,6 +11,8 @@ adb logcat -G 8M
 # Smaller, so that Settings needs no scrolling to reach Devices.
 adb shell wm density 100
 here="$(dirname "$0")"
+# An emulator that has died leaves adb waiting for good.
+adb() { timeout 150 adb "$@"; }
 tap() { python3 "$here/ci-tap.py" "$@" 2>> link/missed.txt || true; sleep 2; }
 shot() { adb exec-out screencap -p > "link/$1.png"; }
 adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
@@ -18,7 +20,7 @@ sleep 20
 
 ./limusic-sync > link/sync-server.txt 2>&1 &
 server=$!
-trap 'adb logcat -d > link/log.txt || true; kill $server || true' EXIT
+trap 'kill $server || true; adb logcat -d > link/log.txt || true' EXIT
 # The invite names this server, so it has to be pasted: written into a field of the app and cut.
 tap Library
 tap 'New playlist'
@@ -49,16 +51,17 @@ shot 2-share
 tap Share
 sleep 12
 shot 3-linked
+# Back in Settings. Home comes last: the emulator dies now and then as it draws the mixes there.
 adb shell input keyevent BACK
 sleep 1
+tap 'Hide playlists'
+shot 4-hiding
+tap 'Automatic playlists'
+wait $laptop || { cat link/peer.txt; exit 1; }
+cat link/link.txt
+adb shell input keyevent BACK
 adb shell input keyevent BACK
 sleep 1
 tap Home
 tap 'The Kettles & Ví Dụ' --look
-shot 4-home
-tap corner
-tap 'Hide playlists'
-shot 5-hiding
-tap 'Automatic playlists'
-wait $laptop || { cat link/peer.txt; exit 1; }
-cat link/link.txt
+shot 5-home || true
