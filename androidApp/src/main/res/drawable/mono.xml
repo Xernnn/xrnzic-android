@@ -6,16 +6,16 @@
     android:viewportHeight="200">
     <group android:scaleX="3.0" android:scaleY="3.0" android:translateX="-45.5" android:translateY="-45.19999999999999">
         <path
-            android:fillColor="#C000CC"
+            android:fillColor="#B700CE"
             android:pathData="M38,27 L72,20 V33 L45,38.5 V68 H38 Z" />
         <path
-            android:fillColor="#C000CC"
+            android:fillColor="#B700CE"
             android:pathData="M65,30 H72 V61 H65 Z" />
         <path
-            android:fillColor="#C000CC"
+            android:fillColor="#B700CE"
             android:pathData="M25.01,71.24 A10.5,8.5 -18 1 1 44.99,64.76 A10.5,8.5 -18 1 1 25.01,71.24 Z" />
         <path
-            android:fillColor="#C000CC"
+            android:fillColor="#B700CE"
             android:pathData="M52.01,64.24 A10.5,8.5 -18 1 1 71.99,57.76 A10.5,8.5 -18 1 1 52.01,64.24 Z" />
     </group>
 </vector>
