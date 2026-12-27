@@ -6,7 +6,21 @@ A YouTube Music player: [Limusic for Android](https://github.com/SimoHypers/limu
 changes of its own, following Limusic's releases. The Linux app is
 [xrnzic](https://github.com/Xernnn/xrnzic). Limusic's own README is [here](../README.md).
 
-## Updates
+## What it adds
+
+- **For you**, first on Home: Discover and up to six mixes a day, made on the phone from your own
+  playlists. Quick picks is off Home until Edit Home shows it.
+- **Skipping** the talk, credits and adverts in music videos.
+- **What song is that?** Named from the microphone, in the search field or from the launcher icon. Only a
+  fingerprint of the sound is sent.
+- **Hiding playlists**: the automatic ones, Liked Music, single ones, or the whole list.
+- Linked devices share what For you learned, the day's mixes and what is hidden, with the Linux app too.
+- Shuffle mixes the whole playlist, and Stop on headphones only pauses.
+
+## Install
+
+Take the APK from the [latest release](https://github.com/Xernnn/xrnzic-android/releases/latest):
+`arm64-v8a` for nearly every phone, `universal` for the others.
 
 There are two kinds, and they don't get in each other's way.
 
@@ -36,6 +50,11 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
   are untouched.
 - One-line changes where Limusic names itself or its repo (`Updater.kt`, `AppLogFiles.kt` and a few
   more), and the icons.
+- For you: `domain/foryou`, `data/foryou`, `ui/screen/foryou`, `XrnzicHome.kt`. `XrnzicSync.kt` and
+  `XrnzicWire.kt` share it between linked devices. Rules in `docs/xrnzic/for-you.md`.
+- Hiding playlists: `Hiding.kt`, beside For you's screens.
+- Starting a song: `SavedPlayer.kt` keeps YouTube's player script, so the first song doesn't wait for
+  it; `SongWarmUp.kt` and `SongTiming.kt` prepare it and log each step's time.
 - Skipping what isn't music in a video: `domain/skipping`, `data/skipping`, two lines in
   `MediaServiceHandlerImpl.kt` and a switch in Settings, Playback. Rules in `docs/xrnzic/skipping.md`.
 - Song recognition: `domain/recognising`, `data/recognising`, `RecogniseScreen.kt`, the microphone in
