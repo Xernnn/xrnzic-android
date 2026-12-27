@@ -13,6 +13,8 @@ changes of its own, following Limusic's releases. The Linux app is
 - **Skipping** the talk, credits and adverts in music videos.
 - **What song is that?** Named from the microphone, in the search field or from the launcher icon. Only a
   fingerprint of the sound is sent.
+- **The xrn apps' type**: words in MiSans, numbers handwritten. Limusic's fonts are still in Settings,
+  Appearance, and the other themes keep their own.
 - **Hiding playlists**: the automatic ones, Liked Music, single ones, or the whole list.
 - Linked devices share what For you learned, the day's mixes and what is hidden, with the Linux app too.
 - Shuffle mixes the whole playlist, and Stop on headphones only pauses.
@@ -57,6 +59,8 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
   it; `SongWarmUp.kt` and `SongTiming.kt` prepare it and log each step's time.
 - Skipping what isn't music in a video: `domain/skipping`, `data/skipping`, two lines in
   `MediaServiceHandlerImpl.kt` and a switch in Settings, Playback. Rules in `docs/xrnzic/skipping.md`.
+- The type: `XrnzicFont.kt` and the two files in `composeApp/src/androidMain/res/font`, with a line or two
+  in `Typo.kt`, `Appearance.kt` and `SyncWire.kt`. MiSans may not be changed: never subset or merge it.
 - Song recognition: `domain/recognising`, `data/recognising`, `RecogniseScreen.kt`, the microphone in
   the search field and a launcher shortcut. Rules in `docs/xrnzic/recognising.md`.
 - `scripts/xrnzic/`, `docs/xrnzic/` and the two `xrnzic` workflows.
@@ -70,5 +74,9 @@ its lyrics service. If you like it, support them there. Report xrnzic's problems
 The parts to skip come from [SponsorBlock](https://sponsor.ajay.app)'s volunteers, under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Song recognition works the way
 [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0) found out.
+
+The typeface is [MiSans](https://hyperos.mi.com/font/en/) by Xiaomi, used under the MiSans font licence (free
+for commercial use when the software notes that it uses MiSans). Its file, `misans_vf.ttf`, is not covered
+by this repository's licence. The numbers are a font of their own, `xrn_hand.ttf`, drawn for the xrn apps.
 
 Licensed under the [GPL-3.0](../LICENSE), as Limusic is. Not affiliated with YouTube or Google.

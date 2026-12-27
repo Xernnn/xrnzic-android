@@ -18,8 +18,8 @@ enum class ThemePreset(
     // pointless.
     val alwaysDark: Boolean = false,
     // Each preset brings its own type, as on desktop.
-    val body: AppFont = AppFont.OXANIUM,
-    val heading: AppFont = AppFont.IBM_PLEX_SANS,
+    val body: AppFont = AppFont.MISANS,
+    val heading: AppFont = AppFont.MISANS,
     // And its own corner radius, desktop's --radius in dp (1rem = 16).
     val radius: Float = DEFAULT_RADIUS,
 ) {
