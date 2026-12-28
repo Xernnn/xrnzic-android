@@ -44,6 +44,10 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - run: eval "$GRADLE :androidApp:assembleRelease"
+      - name: No permission it hasn't asked for before
+        run: |
+          node --test scripts/xrnzic/*.test.mjs
+          node scripts/xrnzic/permissions.mjs androidApp/build/outputs/apk/release/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: xrnzic-apk

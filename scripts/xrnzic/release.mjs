@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { check, tool } from './permissions.mjs';
 
 const REPO = 'Xernnn/xrnzic-android';
 const ID = 'com.xern.xrnzic';
@@ -18,9 +19,6 @@ const props = (text) => Object.fromEntries(text.split('\n').filter((l) => /^\w+=
 const keys = path.join(root, '../xrn-signing.properties');
 if (!fs.existsSync(keys)) die('Run this from the main checkout: the signing key is beside it.');
 const key = props(fs.readFileSync(keys, 'utf8'));
-const tools = path.join(process.env.ANDROID_HOME ?? path.join(os.homedir(), 'Android/Sdk'), 'build-tools');
-const newest = fs.readdirSync(tools).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1);
-const tool = (name) => path.join(tools, newest, name);
 
 run('git', 'fetch', '--quiet', 'origin', 'xrnzic');
 const sha = run('git', 'rev-parse', 'origin/xrnzic');
@@ -40,13 +38,14 @@ try {
   const files = ['arm64-v8a', 'universal'].map((abi) => {
     const from = path.join(dir, `androidApp-${abi}-release-unsigned.apk`);
     const to = path.join(dir, `xrnzic-${version}-${abi}.apk`);
+    check(from);
     // The passwords go through the environment: an argument shows in the process list.
     execFileSync(tool('apksigner'), ['sign', '--ks', path.join(root, '..', key.storeFile), '--ks-key-alias', key.keyAlias,
       '--ks-pass', 'env:XRN_STORE', '--key-pass', 'env:XRN_KEY', '--out', to, from],
     { stdio: 'inherit', env: { ...process.env, XRN_STORE: key.storePassword, XRN_KEY: key.keyPassword } });
     run(tool('zipalign'), '-c', '-P', '16', '4', to);
     const about = run(tool('aapt2'), 'dump', 'badging', to).split('\n')[0];
-    if (!about.includes(`name='${ID}'`) || !about.includes(`versionName='${version}'`)) die(`Wrong app in ${to}: ${about}`);
+    if (!about.includes(`name='${ID}'`) || !about.includes(`versionName='${version}'`)) throw new Error(`Wrong app in ${to}: ${about}`);
     return to;
   });
   const cert = run(tool('apksigner'), 'verify', '--print-certs', files[0]).match(/SHA-256 digest: (\w+)/)[1];
@@ -54,6 +53,9 @@ try {
   if (dry) console.log('Dry run: signed, nothing published.');
   else console.log(run('gh', 'release', 'create', tag, ...files, '--repo', REPO, '--target', sha, '--latest',
     '--title', `xrnzic ${version}`, '--notes', `Built on Limusic ${limusic}.`));
+} catch (e) {
+  console.error(e.message);
+  process.exitCode = 1;
 } finally {
   fs.rmSync(dir, { recursive: true });
 }
