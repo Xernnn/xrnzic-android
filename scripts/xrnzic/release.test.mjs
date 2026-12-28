@@ -70,3 +70,17 @@ test('one that asks for a new permission is never signed, and leaves nothing beh
   assert.deepEqual(r.published, []);
   assert.deepEqual(r.left, []);
 });
+
+test('one signed with another key is not published', () => {
+  const r = release({ signer: 'f'.repeat(64) });
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.published, []);
+  assert.deepEqual(r.left, []);
+});
+
+test("a pull request's build of the same commit is not what is released", () => {
+  const r = release({ event: 'pull_request' });
+  assert.equal(r.status, 1);
+  assert.match(r.said, /no finished, passing build/);
+  assert.deepEqual(r.published, []);
+});
