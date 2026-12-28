@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.unit.sp
+import com.simohypers.limusic.expect.ui.XrnzicFont
 import com.simohypers.limusic.expect.ui.fileFontFamily
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.FontResource
@@ -41,6 +42,7 @@ enum class AppFont(
     DM_SANS("DM Sans", Res.font.dm_sans),
     GOOGLE_SANS("Google Sans", Res.font.google_sans),
     SYSTEM("System", null),
+    MISANS("MiSans", null),
 }
 
 private val FontWeights = listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold)
@@ -54,6 +56,7 @@ private val FontWeights = listOf(FontWeight.Normal, FontWeight.Medium, FontWeigh
 @Composable
 fun rememberFontFamily(id: String): FontFamily {
     val bundled = AppFont.entries.firstOrNull { it.name == id } ?: return remember(id) { fileFontFamily(id) ?: FontFamily.Default }
+    if (bundled == AppFont.MISANS) return XrnzicFont
     val res = bundled.res ?: return FontFamily.Default
     return FontFamily(
         FontWeights.map { weight ->

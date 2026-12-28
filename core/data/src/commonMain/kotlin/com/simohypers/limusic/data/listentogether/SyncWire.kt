@@ -178,6 +178,7 @@ private val FONTS =
         "DM_SANS" to "DM Sans",
         "GOOGLE_SANS" to "Google Sans",
         "SYSTEM" to "System",
+        "MISANS" to "MiSans Latin",
     )
 
 private val HEX = Regex("[0-9A-Fa-f]{6}")

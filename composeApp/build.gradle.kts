@@ -55,7 +55,8 @@ kotlin {
         compileSdk = 37
         minSdk = 26
         withJava()
-        withHostTest {}
+        // The fonts are looked at with Android's own text code (XrnzicFontTest).
+        withHostTest { isIncludeAndroidResources = true }
         androidResources {
             enable = true
         }
@@ -166,6 +167,10 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation("org.robolectric:robolectric:4.18.1")
+            implementation("junit:junit:4.13.2")
         }
     }
 }
