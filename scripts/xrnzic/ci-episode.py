@@ -30,18 +30,20 @@ def nodes():
         yield node.get("text") or node.get("content-desc") or "", (left + right) // 2, (top + bottom) // 2
 
 
-def find(want, below=0):
-    end = time.time() + 30
+def find(want, below=0, above=1600, meanwhile=lambda: None):
+    end = time.time() + 40
     while time.time() < end:
         for text, x, y in nodes():
-            if re.search(want, text) and y > below:
+            if re.search(want, text) and below < y < above:
                 return x, y
+        meanwhile()
         time.sleep(1)
+    shot("missed")
     sys.exit(f"not on the screen: {want}")
 
 
-def tap(want, wait=4, below=0):
-    shell("input", "tap", *map(str, find(want, below)), wait=wait)
+def tap(want, wait=4, **where):
+    shell("input", "tap", *map(str, find(want, **where)), wait=wait)
 
 
 def shot(name):
@@ -56,11 +58,10 @@ tap("^Search$")
 tap("^Search for")
 shell("input", "text", "lex%sfridman%spodcast", wait=2)
 shell("input", "keyevent", "ENTER", wait=10)
-# Podcasts is the last of the chips.
-row = str(find("^Albums$")[1])
-for _ in range(2):
-    shell("input", "swipe", "620", row, "80", row, "400", wait=2)
-tap("^Podcasts$", wait=8)
+# Podcasts is the last of the chips. The headings further down have the same names.
+row = str(find("^Albums$", above=380)[1])
+find("^Podcasts$", above=380, meanwhile=lambda: shell("input", "swipe", "620", row, "80", row, "400", wait=1))
+tap("^Podcasts$", wait=8, above=380)
 tap("^Lex Fridman Podcast$", wait=15, below=380)
 shot("podcast")
 # The first episode's own line: its day, length and views, each once.
