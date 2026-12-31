@@ -17,7 +17,8 @@ Never one request for each: YouTube refuses the watch page's own counter after a
 |---|---|---|
 | Videos, and anything that came without its album or podcast | a queue of all of them (`music/get_queue`) | 1 KB each |
 | Songs | their album's page | 8 KB an album |
-| Episodes | their podcast's feed, with its fifteen newest | 12 KB a podcast |
+| Episodes on their podcast's page and on Home | the row itself: "1.6M views • Dec 20" | nothing |
+| Episodes elsewhere | their podcast's feed, with its fifteen newest | 12 KB a podcast |
 | Older ones | the podcast's list on YouTube, a hundred at a time, five hundred at most | 50 KB a hundred |
 
 The queue has a video's views, and names the album or the podcast of anything else. One video that is gone

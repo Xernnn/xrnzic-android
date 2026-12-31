@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.simohypers.limusic.domain.data.entities.SongEntity
 import com.simohypers.limusic.domain.data.model.browse.album.Track
 import com.simohypers.limusic.domain.data.model.home.Content
+import com.simohypers.limusic.domain.data.model.podcast.PodcastBrowse
 import com.simohypers.limusic.domain.utils.MusicVideoType
 import com.simohypers.limusic.domain.views.Counted
 import com.simohypers.limusic.domain.views.Views
@@ -36,6 +37,13 @@ fun withViews(
         else -> line
     }
 
+/** The same for an episode, which its podcast's page has with its views. */
+@Composable
+fun withViews(
+    line: String,
+    episode: PodcastBrowse.EpisodeItem,
+): String = episode.views?.let { "$line • $it" } ?: withViews(line, episode.videoId, episode.title, null, null)
+
 /** The same on a card, unless YouTube sent it with a figure. */
 @Composable
 fun withViews(
@@ -43,10 +51,12 @@ fun withViews(
     card: Content,
 ): String {
     val id = card.videoId
-    return if (id.isNullOrBlank() || card.isLive || !card.views.isNullOrBlank()) {
-        line
-    } else {
-        withViews(line, id, card.title, card.album?.id, card.videoType)
+    val own = card.views.orEmpty()
+    return when {
+        id.isNullOrBlank() || card.isLive -> line
+        own.isBlank() -> withViews(line, id, card.title, card.album?.id, card.videoType)
+        own in line -> line
+        else -> listOf(line, own).filter { it.isNotBlank() }.joinToString(" • ")
     }
 }
 

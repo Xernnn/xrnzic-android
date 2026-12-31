@@ -66,7 +66,7 @@ fun PodcastEpisodeFullWidthItem(
                 val meta = listOfNotNull(episode.createdDay, episode.durationString).filter { it.isNotBlank() }
                 if (meta.isNotEmpty()) {
                     Text(
-                        text = withViews(meta.joinToString(" • "), episode.videoId, episode.title, null, null),
+                        text = withViews(meta.joinToString(" • "), episode),
                         style = typo().bodySmall,
                         maxLines = 1,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

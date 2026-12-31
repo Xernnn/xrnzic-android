@@ -19,5 +19,6 @@ data class PodcastBrowse(
         val createdDay: String?,
         val durationString: String?,
         val videoId: String,
+        val views: String? = null,
     )
 }

@@ -2,6 +2,7 @@ package com.simohypers.limusic.data.views
 
 import com.simohypers.limusic.domain.views.Count
 import com.simohypers.limusic.domain.views.Counted
+import com.simohypers.limusic.kotlinytmusicscraper.models.MusicShelfRenderer.Content.MusicMultiRowListItemRenderer
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -20,6 +21,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -135,6 +137,16 @@ class ViewCountsTest {
         }
         sample.getValue("found").jsonArray.map { it.jsonObject }.forEach {
             assertEquals(it.getValue("count").jsonPrimitive.contentOrNull, plays.of(it.getValue("id").jsonPrimitive.content, it.getValue("title").jsonPrimitive.content), "$it")
+        }
+    }
+
+    @Test
+    fun `the row of an episode has its views and its day`() {
+        val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+        sample.getValue("rows").jsonArray.map { it.jsonObject }.forEach {
+            val row = json.decodeFromJsonElement<MusicMultiRowListItemRenderer>(it.getValue("row"))
+            assertEquals(it.getValue("said").jsonPrimitive.contentOrNull, row.views, "$it")
+            assertEquals(it.getValue("day").jsonPrimitive.contentOrNull, row.day, "$it")
         }
     }
 
