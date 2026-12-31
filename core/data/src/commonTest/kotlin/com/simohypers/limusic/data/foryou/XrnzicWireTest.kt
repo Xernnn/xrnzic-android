@@ -58,7 +58,7 @@ class XrnzicWireTest {
     @Test
     fun everySampleCaseEndsAsWritten() {
         val cases = sample.getValue("cases").jsonArray.map { it.jsonObject }
-        assertTrue(cases.size >= 18)
+        assertTrue(cases.size >= 20)
         cases.forEach { case ->
             val own = case["account"].let { if (it == null) account else it.jsonPrimitive.contentOrNull }
             val after = JsonObject(mine.after(case.getValue("message").jsonObject, own).wire() - "kind" - "v")
@@ -168,7 +168,7 @@ class XrnzicWireTest {
     fun junkInEveryPlaceChangesNothing() {
         val junk = listOf(JsonNull, JsonPrimitive(-1), JsonPrimitive(1e99), JsonPrimitive("x"), JsonArray(listOf(JsonNull)), JsonObject(mapOf("a" to JsonNull)))
         val message = sample.getValue("message").jsonObject
-        for (part in listOf("taste", "hiding", "skips", "mixes")) {
+        for (part in listOf("taste", "hiding", "skips", "places", "mixes")) {
             for (thing in junk) {
                 assertEquals(mine, mine.after(JsonObject(mapOf(part to thing)), account), "$part $thing")
                 for (field in message.getValue(part).jsonObject.keys) {

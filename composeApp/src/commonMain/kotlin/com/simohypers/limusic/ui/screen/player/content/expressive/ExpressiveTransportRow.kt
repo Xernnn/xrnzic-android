@@ -37,8 +37,8 @@ import com.simohypers.limusic.ui.icon.Repeat
 import com.simohypers.limusic.ui.icon.RepeatOne
 import com.simohypers.limusic.ui.icon.shuffleIcon
 import com.simohypers.limusic.ui.icon.LimusicIcons
-import com.simohypers.limusic.ui.icon.SkipNext
-import com.simohypers.limusic.ui.icon.SkipPrevious
+import com.simohypers.limusic.ui.screen.player.listening.besidePlay
+import com.simohypers.limusic.ui.screen.player.listening.step
 import com.simohypers.limusic.viewModel.UIEvent
 
 // Base weights: prev 0.55 | play 1.2 | next 0.55. A pressed button grows ×1.15; because Row
@@ -121,7 +121,11 @@ fun ExpressiveTransportRow(
                 .fillMaxWidth()
                 .height(68.dp),
     ) {
-        if (showShuffleAndRepeat) {
+        if (controllerState.isEpisode) {
+            val step = controllerState.step(back = true)
+            ExpressiveToggleButton(step.icon, active = false, onClick = { if (step.enabled) onUIEvent(step.event) })
+            Spacer(modifier = Modifier.width(TOGGLE_SEPARATION))
+        } else if (showShuffleAndRepeat) {
             ExpressiveToggleButton(
                 icon = controllerState.shuffleIcon,
                 active = controllerState.isShuffle,
@@ -130,10 +134,11 @@ fun ExpressiveTransportRow(
             Spacer(modifier = Modifier.width(TOGGLE_SEPARATION))
         }
         // Previous — full pill on secondaryContainer.
+        val left = controllerState.besidePlay(back = true)
         Surface(
             onClick = {
-                if (controllerState.isPreviousAvailable) {
-                    onUIEvent(UIEvent.Previous)
+                if (left.enabled) {
+                    onUIEvent(left.event)
                 }
             },
             shape = rounded(34.dp),
@@ -146,11 +151,11 @@ fun ExpressiveTransportRow(
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                 Icon(
-                    imageVector = LimusicIcons.SkipPrevious,
+                    imageVector = left.icon,
                     contentDescription = "",
                     tint =
                         colorScheme.onSecondaryContainer.copy(
-                            alpha = if (controllerState.isPreviousAvailable) 1f else 0.4f,
+                            alpha = if (left.enabled) 1f else 0.4f,
                         ),
                     modifier = Modifier.size(32.dp),
                 )
@@ -206,10 +211,11 @@ fun ExpressiveTransportRow(
             }
         }
         // Next — mirror of Previous.
+        val right = controllerState.besidePlay(back = false)
         Surface(
             onClick = {
-                if (controllerState.isNextAvailable) {
-                    onUIEvent(UIEvent.Next)
+                if (right.enabled) {
+                    onUIEvent(right.event)
                 }
             },
             shape = rounded(34.dp),
@@ -222,17 +228,21 @@ fun ExpressiveTransportRow(
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                 Icon(
-                    imageVector = LimusicIcons.SkipNext,
+                    imageVector = right.icon,
                     contentDescription = "",
                     tint =
                         colorScheme.onSecondaryContainer.copy(
-                            alpha = if (controllerState.isNextAvailable) 1f else 0.4f,
+                            alpha = if (right.enabled) 1f else 0.4f,
                         ),
                     modifier = Modifier.size(32.dp),
                 )
             }
         }
-        if (showShuffleAndRepeat) {
+        if (controllerState.isEpisode) {
+            val step = controllerState.step(back = false)
+            Spacer(modifier = Modifier.width(TOGGLE_SEPARATION))
+            ExpressiveToggleButton(step.icon, active = false, onClick = { if (step.enabled) onUIEvent(step.event) })
+        } else if (showShuffleAndRepeat) {
             Spacer(modifier = Modifier.width(TOGGLE_SEPARATION))
             val repeatState = controllerState.repeatState
             ExpressiveToggleButton(

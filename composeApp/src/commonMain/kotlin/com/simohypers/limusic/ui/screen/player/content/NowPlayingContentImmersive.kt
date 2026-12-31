@@ -102,9 +102,7 @@ import com.simohypers.limusic.ui.component.PillIconButton
 import com.simohypers.limusic.ui.component.doubleTapToLike
 import com.simohypers.limusic.ui.component.rememberHolderPainter
 import com.simohypers.limusic.ui.component.TitleWithSuggestedMark
-import com.simohypers.limusic.ui.icon.Forward5
 import com.simohypers.limusic.ui.icon.Fullscreen
-import com.simohypers.limusic.ui.icon.Replay5
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.Subtitles
 import com.simohypers.limusic.ui.icon.SubtitlesOff
@@ -127,6 +125,8 @@ import com.simohypers.limusic.ui.screen.player.content.immersive.immersiveVertic
 import com.simohypers.limusic.ui.screen.player.content.immersive.displayName
 import com.simohypers.limusic.ui.screen.player.content.immersive.rememberImmersiveMesh
 import com.simohypers.limusic.ui.screen.player.content.immersive.rememberImmersiveTypography
+import com.simohypers.limusic.ui.screen.player.listening.rememberCoverSkips
+import com.simohypers.limusic.ui.screen.player.listening.skipIcon
 import com.simohypers.limusic.ui.theme.seed
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.NowPlayingScreenData
@@ -1119,6 +1119,7 @@ private fun ImmersiveArtworkPage(
                                     onLike = { actions.onUIEvent(UIEvent.ToggleLike) },
                                     onTap = onToggleVideoOverlay,
                                     onLongPress = actions.onShowMoreSheet,
+                                    skips = rememberCoverSkips(state, actions),
                                 ),
                     ) {
                         val ratio = state.videoAspectRatio
@@ -1186,7 +1187,7 @@ private fun ImmersiveArtworkPage(
                                                 modifier = Modifier.size(48.dp).clip(CircleShape),
                                             ) {
                                                 Icon(
-                                                    imageVector = LimusicIcons.Replay5,
+                                                    imageVector = skipIcon(back = true),
                                                     contentDescription = "",
                                                     tint = Color.White,
                                                     modifier = Modifier.size(36.dp).alpha(0.8f),
@@ -1197,7 +1198,7 @@ private fun ImmersiveArtworkPage(
                                                 modifier = Modifier.size(48.dp).clip(CircleShape),
                                             ) {
                                                 Icon(
-                                                    imageVector = LimusicIcons.Forward5,
+                                                    imageVector = skipIcon(back = false),
                                                     contentDescription = "",
                                                     tint = Color.White,
                                                     modifier = Modifier.size(36.dp).alpha(0.8f),
@@ -1290,6 +1291,7 @@ private fun ImmersiveArtworkPage(
                             onLike = { actions.onUIEvent(UIEvent.ToggleLike) },
                             onTap = if (fullscreenCanvas) actions.onToggleControls else null,
                             onLongPress = actions.onShowMoreSheet,
+                            skips = rememberCoverSkips(state, actions),
                         ),
                 )
             }

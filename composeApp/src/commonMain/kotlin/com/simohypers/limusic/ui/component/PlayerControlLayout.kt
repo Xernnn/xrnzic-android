@@ -31,8 +31,8 @@ import com.simohypers.limusic.ui.icon.RepeatOne
 import com.simohypers.limusic.ui.icon.Shuffle
 import com.simohypers.limusic.ui.icon.shuffleIcon
 import com.simohypers.limusic.ui.icon.LimusicIcons
-import com.simohypers.limusic.ui.icon.SkipNext
-import com.simohypers.limusic.ui.icon.SkipPrevious
+import com.simohypers.limusic.ui.screen.player.listening.EpisodeStep
+import com.simohypers.limusic.ui.screen.player.listening.besidePlay
 import com.simohypers.limusic.ui.theme.seed
 import com.simohypers.limusic.viewModel.UIEvent
 
@@ -66,7 +66,13 @@ fun PlayerControlLayout(
                 .height(height)
                 .padding(horizontal = horizontalPadding),
     ) {
+        val left = controllerState.besidePlay(back = true)
+        val right = controllerState.besidePlay(back = false)
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (controllerState.isEpisode) {
+                EpisodeStep(controllerState, back = true, smallIcon.second, smallIcon.first, contentColor, onUIEvent)
+                return@Box
+            }
             Box(
                 modifier =
                     Modifier
@@ -111,15 +117,15 @@ fun PlayerControlLayout(
                             CircleShape,
                         )
                         .clickable {
-                            if (controllerState.isPreviousAvailable) {
-                                onUIEvent(UIEvent.Previous)
+                            if (left.enabled) {
+                                onUIEvent(left.event)
                             }
                         },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = LimusicIcons.SkipPrevious,
-                    tint = if (controllerState.isPreviousAvailable) contentColor else contentColor.copy(alpha = 0.4f),
+                    imageVector = left.icon,
+                    tint = if (left.enabled) contentColor else contentColor.copy(alpha = 0.4f),
                     contentDescription = "",
                     modifier = Modifier.size(mediumIcon.first),
                 )
@@ -170,21 +176,25 @@ fun PlayerControlLayout(
                             CircleShape,
                         )
                         .clickable {
-                            if (controllerState.isNextAvailable) {
-                                onUIEvent(UIEvent.Next)
+                            if (right.enabled) {
+                                onUIEvent(right.event)
                             }
                         },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = LimusicIcons.SkipNext,
-                    tint = if (controllerState.isNextAvailable) contentColor else contentColor.copy(alpha = 0.4f),
+                    imageVector = right.icon,
+                    tint = if (right.enabled) contentColor else contentColor.copy(alpha = 0.4f),
                     contentDescription = "",
                     modifier = Modifier.size(mediumIcon.first),
                 )
             }
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (controllerState.isEpisode) {
+                EpisodeStep(controllerState, back = false, smallIcon.second, smallIcon.first, contentColor, onUIEvent)
+                return@Box
+            }
             Box(
                 modifier =
                     Modifier

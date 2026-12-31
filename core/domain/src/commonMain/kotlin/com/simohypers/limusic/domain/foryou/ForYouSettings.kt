@@ -1,5 +1,7 @@
 package com.simohypers.limusic.domain.foryou
 
+import com.simohypers.limusic.domain.listening.Place
+import com.simohypers.limusic.domain.listening.newest
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -19,6 +21,7 @@ private const val TASTE_AT_KEY = "xrnzic_taste_at"
 private const val SKIPS_KEY = "xrnzic_skips"
 private const val HIDING_KEY = "xrnzic_hiding"
 private const val HIDING_AT_KEY = "xrnzic_hiding_at"
+private const val PLACES_KEY = "xrnzic_places"
 private const val SKIP_SECONDS = 30.0
 const val SKIPS_KEPT = 1000
 
@@ -110,6 +113,8 @@ data class SharedSettings(
     val hidingAt: Long = 0,
     val hiding: Hiding = Hiding(),
     val skips: Map<String, Int> = emptyMap(),
+    /** Where long things stopped. */
+    val places: Map<String, Place> = emptyMap(),
 ) {
     /**
      * This after a change made here, from [before]. Only what other devices are told counts: a
@@ -146,7 +151,12 @@ fun DataStoreManager.sharedSettings(): Flow<SharedSettings> =
             hiding = hidden,
             skips = read(skips, emptyMap()),
         )
-    }
+    }.combine(places()) { settings, places -> settings.copy(places = places) }
+
+fun DataStoreManager.places(): Flow<Map<String, Place>> = getString(PLACES_KEY).map { read(it, emptyMap()) }
+
+/** Something long stopped at [new]. */
+suspend fun DataStoreManager.notePlaces(new: Map<String, Place>) = editShared { it.copy(places = it.places.newest(new)) }
 
 /** Changes them in one go, writing only what differs. */
 suspend fun DataStoreManager.editShared(change: (SharedSettings) -> SharedSettings) =
@@ -158,6 +168,7 @@ suspend fun DataStoreManager.editShared(change: (SharedSettings) -> SharedSettin
         if (after.hiding != before.hiding) putString(HIDING_KEY, json.encodeToString(after.hiding))
         if (after.hidingAt != before.hidingAt) putString(HIDING_AT_KEY, after.hidingAt.toString())
         if (after.skips != before.skips) putString(SKIPS_KEY, json.encodeToString(after.skips))
+        if (after.places != before.places) putString(PLACES_KEY, json.encodeToString(after.places))
     }
 
 @OptIn(ExperimentalTime::class)

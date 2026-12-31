@@ -16,6 +16,9 @@ import com.simohypers.limusic.domain.foryou.SKIPS_KEPT
 import com.simohypers.limusic.domain.foryou.SharedSettings
 import com.simohypers.limusic.domain.foryou.isYouTubeId
 import com.simohypers.limusic.domain.foryou.playlistKey
+import com.simohypers.limusic.domain.listening.PLACES_KEPT
+import com.simohypers.limusic.domain.listening.Place
+import com.simohypers.limusic.domain.listening.newest
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -99,10 +102,18 @@ internal fun SharedSettings.toWire(
                 },
             )
             put("skips", JsonObject(skips.filterKeys(VIDEO_ID::matches).mapValues { JsonPrimitive(it.value) }))
+            if (places.isNotEmpty()) put("places", JsonObject(places.filterKeys(VIDEO_ID::matches).mapValues { it.value.toWire() }))
         }
     val whole = mixes?.takeIf { account != null && it.account == account }?.let { JsonObject(rest + ("mixes" to it.toWire())) }
     return listOfNotNull(whole, rest).firstOrNull { it.toString().encodeToByteArray().size <= MOST_BYTES }
 }
+
+private fun Place.toWire(): JsonObject =
+    buildJsonObject {
+        put("at_ms", atMs)
+        put("s", s)
+        put("of", of)
+    }
 
 private fun ForYou.toWire(): JsonObject =
     buildJsonObject {
@@ -183,7 +194,21 @@ internal fun SharedSettings.with(
         val all = (counts - skips.keys) + skips.mapValues { (id, n) -> maxOf(n, counts[id] ?: 0) }
         if (all != skips) new = new.copy(skips = all.entries.toList().takeLast(SKIPS_KEPT).associate { it.key to it.value })
     }
+    (message["places"] as? JsonObject)?.let { theirs ->
+        val good =
+            theirs.entries
+                .take(PLACES_KEPT)
+                .mapNotNull { (id, p) -> (p as? JsonObject)?.toPlace(now)?.takeIf { VIDEO_ID.matches(id) }?.let { id to it } }
+                .toMap()
+        new = new.copy(places = places.newest(good))
+    }
     return new
+}
+
+private fun JsonObject.toPlace(now: Long): Place? {
+    val of = this["of"].number()?.takeIf { it in 0..DAY_MS / 1000 } ?: return null
+    val s = this["s"].number()?.takeIf { it in 0..of } ?: return null
+    return Place(time("at_ms", now) ?: return null, s.toInt(), of.toInt())
 }
 
 /** The mixes in [message], or null when they are not [account]'s or not whole. */

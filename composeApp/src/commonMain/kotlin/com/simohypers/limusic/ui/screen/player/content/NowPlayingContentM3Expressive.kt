@@ -119,6 +119,10 @@ import com.simohypers.limusic.ui.screen.player.artworkPageKey
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
 import com.simohypers.limusic.ui.screen.player.content.expressive.ExpressiveTransportRow
 import com.simohypers.limusic.ui.screen.player.content.expressive.WavySeekBar
+import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
+import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
+import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
+import com.simohypers.limusic.ui.screen.player.listening.ForwardAndLength
 import com.simohypers.limusic.ui.theme.LocalArtworkColors
 import com.simohypers.limusic.ui.theme.LocalIsDarkTheme
 import com.simohypers.limusic.ui.theme.typo
@@ -801,6 +805,7 @@ internal fun ColumnScope.ExpressivePlaybackControls(
     showShuffleAndRepeat: Boolean = false,
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    ChapterLine(state, actions, state.secondaryTextColor(), Modifier.padding(horizontal = 20.dp))
     Box(
         Modifier
             .padding(
@@ -816,6 +821,7 @@ internal fun ColumnScope.ExpressivePlaybackControls(
             thumbColor = colorScheme.primary,
             onSliderChange = actions.onSliderChange,
             onSliderChangeFinished = actions.onSliderChangeFinished,
+            modifier = chapterCuts(state, thumb = 7.dp),
         )
     }
     // Time row — same math and negative guard as Classic
@@ -831,13 +837,13 @@ internal fun ColumnScope.ExpressivePlaybackControls(
             .offset(y = (-8).dp)
             .padding(horizontal = 20.dp),
     ) {
-        Text(
-            text = state.timelineState.elapsedLabel(state.sliderValue / 100f),
-            style = typo().bodyMedium,
-            color = state.secondaryTextColor(),
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Left,
-        )
+        ElapsedAndBack(state, actions, state.secondaryTextColor(), Modifier.weight(1f)) {
+            Text(
+                text = state.timelineState.elapsedLabel(state.sliderValue / 100f),
+                style = typo().bodyMedium,
+                color = state.secondaryTextColor(),
+            )
+        }
         // Sweep head for the "Crossfading" shimmer, 0..1. Runs
         // unconditionally: behind the crossfade check it would
         // restart from zero each time the label appears (same
@@ -883,13 +889,13 @@ internal fun ColumnScope.ExpressivePlaybackControls(
                 textAlign = TextAlign.Center,
             )
         }
-        Text(
-            text = state.timelineState.lengthLabel(),
-            style = typo().bodyMedium,
-            color = state.secondaryTextColor(),
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Right,
-        )
+        ForwardAndLength(state, actions, state.secondaryTextColor(), Modifier.weight(1f)) {
+            Text(
+                text = state.timelineState.lengthLabel(),
+                style = typo().bodyMedium,
+                color = state.secondaryTextColor(),
+            )
+        }
     }
     Spacer(
         modifier =

@@ -1,0 +1,286 @@
+{
+ "asked": [
+  {
+   "video": false,
+   "episode": false,
+   "length": 3600,
+   "ask": true
+  },
+  {
+   "video": false,
+   "episode": false,
+   "length": 600,
+   "ask": true
+  },
+  {
+   "video": false,
+   "episode": false,
+   "length": 599,
+   "ask": false
+  },
+  {
+   "video": true,
+   "episode": false,
+   "length": 240,
+   "ask": true
+  },
+  {
+   "video": false,
+   "episode": true,
+   "length": 240,
+   "ask": true
+  },
+  {
+   "video": true,
+   "episode": false,
+   "length": 59,
+   "ask": false
+  },
+  {
+   "video": true,
+   "episode": false,
+   "length": 0,
+   "ask": false
+  }
+ ],
+ "read": [
+  {
+   "length": 4000,
+   "text": "Songs:\n1. One (0:00)\n2. Two (Live) - 4:10\n3. Three - 1:02:03",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "1. One"
+    },
+    {
+     "at": 250,
+     "title": "2. Two (Live)"
+    },
+    {
+     "at": 3723,
+     "title": "3. Three"
+    }
+   ]
+  },
+  {
+   "length": 4000,
+   "text": "0:00 - 3:20 | One\n\n3:20 - 5:00 | Two\n(5:00) Three",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "One"
+    },
+    {
+     "at": 200,
+     "title": "Two"
+    },
+    {
+     "at": 300,
+     "title": "Three"
+    }
+   ]
+  },
+  {
+   "length": 4000,
+   "text": "0:00 a\n1:00 b\n2:00 c\n0:00 d\n1:00 e\n2:00 f\n3:00 g",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "a"
+    },
+    {
+     "at": 60,
+     "title": "b"
+    },
+    {
+     "at": 120,
+     "title": "c"
+    }
+   ]
+  },
+  {
+   "length": 4000,
+   "text": "Premiere at 0:00 GMT\n0:00 a\n1:00 b\n2:00 c",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "a"
+    },
+    {
+     "at": 60,
+     "title": "b"
+    },
+    {
+     "at": 120,
+     "title": "c"
+    }
+   ]
+  },
+  {
+   "length": 4000,
+   "text": "00:00 Intro ►\r\n02:30 → 冬の歌\r\n1:00:05 Goodbye, Dr. No.",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "Intro"
+    },
+    {
+     "at": 150,
+     "title": "冬の歌"
+    },
+    {
+     "at": 3605,
+     "title": "Goodbye, Dr. No."
+    }
+   ]
+  },
+  {
+   "length": 240,
+   "text": "0:00 Overture\n1:05 The storm\n2:40 Home again",
+   "chapters": [
+    {
+     "at": 0,
+     "title": "Overture"
+    },
+    {
+     "at": 65,
+     "title": "The storm"
+    },
+    {
+     "at": 160,
+     "title": "Home again"
+    }
+   ]
+  },
+  {
+   "length": 600,
+   "text": "",
+   "chapters": []
+  },
+  {
+   "length": 600,
+   "text": "0:00 a\n1:00 b",
+   "chapters": []
+  },
+  {
+   "length": 600,
+   "text": "My favourite part is 1:23\nand 2:34\nand 3:45",
+   "chapters": []
+  },
+  {
+   "length": 600,
+   "text": "0:00 a\n2:00:00 past the end\n1:00 b",
+   "chapters": []
+  },
+  {
+   "length": 600,
+   "text": "0:00 a\n1:00\n2:00 c",
+   "chapters": []
+  },
+  {
+   "length": 600,
+   "text": "12:30pm, v1:23, 1:75, 1:23.5 and 10:20:30:40\n0:00 a\n1:00 b",
+   "chapters": []
+  }
+ ],
+ "times": [
+  {
+   "text": "1:23 is the drop",
+   "length": 0,
+   "at": [
+    83
+   ]
+  },
+  {
+   "text": "at 1:02:03!",
+   "length": 0,
+   "at": [
+    3723
+   ]
+  },
+  {
+   "text": "123:45",
+   "length": 0,
+   "at": [
+    7425
+   ]
+  },
+  {
+   "text": "(0:45) and 2:10.",
+   "length": 0,
+   "at": [
+    45,
+    130
+   ]
+  },
+  {
+   "text": "12:30 lunch, 1:10 chorus",
+   "length": 180,
+   "at": [
+    70
+   ]
+  },
+  {
+   "text": "é 1:23 ü",
+   "length": 0,
+   "at": [
+    83
+   ]
+  },
+  {
+   "text": "12:30pm",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "v1:23abc",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1.5:30",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "10:20:30:40",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1:75",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1:2:03",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "a1:23",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "é1:23",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1:23秒",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1:23.5",
+   "length": 0,
+   "at": []
+  },
+  {
+   "text": "1:61:00",
+   "length": 0,
+   "at": []
+  }
+ ]
+}

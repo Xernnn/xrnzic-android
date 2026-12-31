@@ -10,6 +10,10 @@ changes of its own, following Limusic's releases. The Linux app is
 
 - **For you**, first on Home: Discover and up to six mixes a day, made on the phone from your own
   playlists. Quick picks is off Home until Edit Home shows it.
+- **Listening**: a few seconds back or forward in songs and podcasts, with two taps on the cover's side too;
+  episodes and long mixes go on where they stopped (on the computer too); episodes have a speed of their
+  own, Even voices and Shorter pauses.
+- **Chapters** on the seek bar and by name in the player, from the uploader's own list of times.
 - **Skipping** the talk, credits and adverts in music videos.
 - **What song is that?** Named from the microphone, in the search field or from the launcher icon. Only a
   fingerprint of the sound is sent.
@@ -59,6 +63,11 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
   it; `SongWarmUp.kt` and `SongTiming.kt` prepare it and log each step's time.
 - Skipping what isn't music in a video: `domain/skipping`, `data/skipping`, two lines in
   `MediaServiceHandlerImpl.kt` and a switch in Settings, Playback. Rules in `docs/xrnzic/skipping.md`.
+- Listening: `domain/listening` keeps the places and settings, `ui/screen/player/listening` has what the
+  player shows, `VoicesAudioProcessor.kt` is Even voices. The player styles call them where their transport,
+  times and cover are. Rules in `docs/xrnzic/listening.md`.
+- Chapters: `domain/listening/Chapters.kt` reads them from the description, `Chapters.kt` in
+  `ui/screen/player/listening` shows them.
 - The type: `XrnzicFont.kt` and the two files in `composeApp/src/androidMain/res/font`, with a line or two
   in `Typo.kt`, `Appearance.kt` and `SyncWire.kt`. MiSans may not be changed: never subset or merge it.
 - Song recognition: `domain/recognising`, `data/recognising`, `RecogniseScreen.kt`, the microphone in

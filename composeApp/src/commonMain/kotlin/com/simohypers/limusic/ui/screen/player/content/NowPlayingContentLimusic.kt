@@ -129,12 +129,17 @@ import com.simohypers.limusic.ui.component.doubleTapToLike
 import com.simohypers.limusic.ui.component.TitleWithSuggestedMark
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.Comment
-import com.simohypers.limusic.ui.icon.SkipNext
-import com.simohypers.limusic.ui.icon.SkipPrevious
 import com.simohypers.limusic.ui.screen.player.artworkPageKey
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
 import com.simohypers.limusic.ui.screen.player.content.immersive.PreBlurredCover
 import com.simohypers.limusic.ui.screen.player.content.expressive.WavySeekBar
+import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
+import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
+import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
+import com.simohypers.limusic.ui.screen.player.listening.EpisodeStep
+import com.simohypers.limusic.ui.screen.player.listening.ForwardAndLength
+import com.simohypers.limusic.ui.screen.player.listening.besidePlay
+import com.simohypers.limusic.ui.screen.player.listening.rememberCoverSkips
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.UIEvent
 import org.jetbrains.compose.resources.stringResource
@@ -300,6 +305,7 @@ private fun ClassicLayout(
             // On the lyrics page only the header above closes it (M3 Expressive's fullscreen lyrics).
             // Before the padding, so the side gutters hold too.
             Column(Modifier.then(if (lyricsPageClose != null) Modifier.keepDragsFromSheet() else Modifier).padding(horizontal = 24.dp)) {
+                ChapterLine(state, actions, MaterialTheme.colorScheme.onSurface)
                 WavySeekBar(
                     progressFraction = state.sliderValue / 100f,
                     isPlaying = state.controllerState.isPlaying,
@@ -308,20 +314,20 @@ private fun ClassicLayout(
                     thumbColor = MaterialTheme.colorScheme.primary,
                     onSliderChange = actions.onSliderChange,
                     onSliderChangeFinished = actions.onSliderChangeFinished,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().then(chapterCuts(state, thumb = 7.dp)),
                 )
                 val waitingForNetwork by sharedViewModel.waitingForNetwork.collectAsStateWithLifecycle()
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(state.timelineState.elapsedLabel(state.sliderValue / 100f), style = typo().bodySmall, modifier = Modifier.weight(1f))
+                    val timeColor = MaterialTheme.colorScheme.onSurface
+                    ElapsedAndBack(state, actions, timeColor, Modifier.weight(1f)) {
+                        Text(state.timelineState.elapsedLabel(state.sliderValue / 100f), style = typo().bodySmall)
+                    }
                     if (waitingForNetwork) {
                         Text(stringResource(Res.string.waiting_for_network), style = typo().bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
-                    Text(
-                        state.timelineState.lengthLabel(),
-                        style = typo().bodySmall,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.weight(1f),
-                    )
+                    ForwardAndLength(state, actions, timeColor, Modifier.weight(1f)) {
+                        Text(state.timelineState.lengthLabel(), style = typo().bodySmall)
+                    }
                 }
                 AnimatedVisibility(
                     visible = view == ClassicView.PLAYER || pillsShown,
@@ -690,6 +696,7 @@ private fun CurrentArtwork(
             state.controllerState.isLiked,
             onLike = { actions.onUIEvent(UIEvent.ToggleLike) },
             onLongPress = actions.onShowMoreSheet,
+            skips = rememberCoverSkips(state, actions),
         ),
         contentAlignment = Alignment.Center,
     ) {
@@ -866,6 +873,7 @@ internal fun CoverThumb(
                     state.controllerState.isLiked,
                     onLike = { actions.onUIEvent(UIEvent.ToggleLike) },
                     onLongPress = actions.onShowMoreSheet,
+                    skips = rememberCoverSkips(state, actions),
                 ),
     )
 }
@@ -885,18 +893,16 @@ internal fun ClassicTransportRow(
         // A short window gets lower pills, the same width.
         val side = Modifier.width(80.dp).height(if (state.isShort) 48.dp else 64.dp)
         val sideIcon = if (state.isShort) 28.dp else 32.dp
-        FilledButton(LimusicIcons.SkipPrevious, side, CircleShape, iconSize = sideIcon, enabled = control.isPreviousAvailable) {
-            actions.onUIEvent(UIEvent.Previous)
-        }
+        val left = control.besidePlay(back = true)
+        val right = control.besidePlay(back = false)
+        FilledButton(left.icon, side, CircleShape, iconSize = sideIcon, enabled = left.enabled) { actions.onUIEvent(left.event) }
         FilledButton(
             if (control.isPlaying) LimusicIcons.Pause else LimusicIcons.PlayArrow,
             Modifier.width(120.dp).height(if (state.isShort) 56.dp else 80.dp),
             CircleShape,
             iconSize = if (state.isShort) 34.dp else 42.dp,
         ) { actions.onUIEvent(UIEvent.PlayPause) }
-        FilledButton(LimusicIcons.SkipNext, side, CircleShape, iconSize = sideIcon, enabled = control.isNextAvailable) {
-            actions.onUIEvent(UIEvent.Next)
-        }
+        FilledButton(right.icon, side, CircleShape, iconSize = sideIcon, enabled = right.enabled) { actions.onUIEvent(right.event) }
     }
 }
 
@@ -915,12 +921,13 @@ private fun BottomRow(
     val control = state.controllerState
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(LimusicIcons.PlaylistAdd, onClick = actions.onShowAddToPlaylist)
-        OutlinedButton(
+        if (control.isEpisode) EpisodeStep(control, back = true, 44.dp, 22.dp, MaterialTheme.colorScheme.onSurface, actions.onUIEvent) else OutlinedButton(
             if (control.repeatState is RepeatState.One) LimusicIcons.RepeatOne else LimusicIcons.Repeat,
             active = control.repeatState !is RepeatState.None,
         ) { actions.onUIEvent(UIEvent.Repeat) }
         OutlinedButton(LimusicIcons.Lyrics, active = view == ClassicView.LYRICS, onClick = onLyrics)
-        OutlinedButton(control.shuffleIcon, active = control.isShuffle) { actions.onUIEvent(UIEvent.Shuffle) }
+        if (control.isEpisode) EpisodeStep(control, back = false, 44.dp, 22.dp, MaterialTheme.colorScheme.onSurface, actions.onUIEvent) else
+            OutlinedButton(control.shuffleIcon, active = control.isShuffle) { actions.onUIEvent(UIEvent.Shuffle) }
         OutlinedButton(LimusicIcons.QueueMusic, active = view == ClassicView.QUEUE, onClick = onQueue)
         Spacer(Modifier.weight(1f))
         FilledButton(LimusicIcons.MoreVert, Modifier.size(46.dp), CircleShape, onClick = actions.onShowMoreSheet)

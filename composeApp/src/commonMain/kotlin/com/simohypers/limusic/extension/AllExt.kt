@@ -113,6 +113,7 @@ fun formatDuration(duration: Long): String {
         TimeUnit.SECONDS.convert(duration, TimeUnit.MILLISECONDS) -
             minutes * TimeUnit.SECONDS.convert(1, TimeUnit.MINUTES)
     )
+    if (minutes >= 60) return String.format(Locale.ENGLISH, "%d:%02d:%02d", minutes / 60, minutes % 60, seconds)
     return String.format(Locale.ENGLISH, "%02d:%02d", minutes, seconds)
 }
 

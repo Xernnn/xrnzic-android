@@ -62,11 +62,11 @@ import com.simohypers.limusic.ui.icon.FavoriteBorder
 import com.simohypers.limusic.ui.icon.Pause
 import com.simohypers.limusic.ui.icon.PlayArrow
 import com.simohypers.limusic.ui.icon.LimusicIcons
-import com.simohypers.limusic.ui.icon.SkipNext
 import com.simohypers.limusic.ui.screen.player.ArtworkSeekAction
 import com.simohypers.limusic.ui.screen.player.artworkPageKey
 import com.simohypers.limusic.ui.screen.player.computeSeekAction
 import com.simohypers.limusic.ui.screen.player.deriveOrderIndex
+import com.simohypers.limusic.ui.screen.player.listening.besidePlay
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.SharedViewModel
 import com.simohypers.limusic.viewModel.UIEvent
@@ -345,11 +345,12 @@ fun LimusicMiniPlayer(
                     modifier = Modifier.size(22.dp),
                 )
             }
-            IconButton(onClick = { sharedViewModel.onUIEvent(UIEvent.Next) }, enabled = control.isNextAvailable) {
+            val next = control.besidePlay(back = false)
+            IconButton(onClick = { sharedViewModel.onUIEvent(next.event) }, enabled = next.enabled) {
                 Icon(
-                    LimusicIcons.SkipNext,
+                    next.icon,
                     contentDescription = null,
-                    tint = if (control.isNextAvailable) onBackground else onBackground.copy(alpha = 0.35f),
+                    tint = if (next.enabled) onBackground else onBackground.copy(alpha = 0.35f),
                 )
             }
         }

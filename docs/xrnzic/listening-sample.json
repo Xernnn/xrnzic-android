@@ -1,0 +1,27 @@
+{
+  "long": [
+    { "name": "a song", "episode": false, "length": 240, "long": false },
+    { "name": "a short episode", "episode": true, "length": 240, "long": true },
+    { "name": "an episode whose length is not known yet", "episode": true, "length": 0, "long": true },
+    { "name": "just under 20 minutes", "episode": false, "length": 1199, "long": false },
+    { "name": "20 minutes", "episode": false, "length": 1200, "long": true }
+  ],
+  "places": [
+    { "name": "just begun", "at": 29, "length": 3600, "place": null },
+    { "name": "half a minute in", "at": 30, "length": 3600, "place": 30 },
+    { "name": "in the middle", "at": 1800.6, "length": 3600, "place": 1800 },
+    { "name": "a little over 2 minutes to go", "at": 3479, "length": 3600, "place": 3479 },
+    { "name": "2 minutes to go", "at": 3480, "length": 3600, "place": 0 },
+    { "name": "5% of a short one is less", "at": 560, "length": 600, "place": 560 },
+    { "name": "5% of a short one", "at": 570, "length": 600, "place": 0 },
+    { "name": "no length yet", "at": 700, "length": 0, "place": null },
+    { "name": "past the end", "at": 3601, "length": 3600, "place": 0 }
+  ],
+  "starts": [
+    { "name": "no place", "place": 0, "age": 9000, "start": null },
+    { "name": "left a moment ago", "place": 754, "age": 59, "start": 754 },
+    { "name": "left a minute ago", "place": 754, "age": 60, "start": 749 },
+    { "name": "left last week", "place": 754, "age": 604800, "start": 749 },
+    { "name": "a clock set back", "place": 754, "age": -500, "start": 754 }
+  ]
+}

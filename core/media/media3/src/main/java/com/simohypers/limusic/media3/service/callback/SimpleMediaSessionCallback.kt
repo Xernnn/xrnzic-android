@@ -2,9 +2,12 @@ package com.simohypers.limusic.media3.service.callback
 
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.annotation.DrawableRes
+import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -62,6 +65,13 @@ import kotlinx.coroutines.launch
 
 private const val TAG = "AndroidAuto"
 
+private fun episodeSkip(keyCode: Int): PlayerEvent? =
+    when (keyCode) {
+        KeyEvent.KEYCODE_MEDIA_NEXT -> PlayerEvent.Forward
+        KeyEvent.KEYCODE_MEDIA_PREVIOUS -> PlayerEvent.Backward
+        else -> null
+    }
+
 private val HOST_ONLY_COMMANDS =
     setOf(
         Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
@@ -111,6 +121,8 @@ internal class SimpleMediaSessionCallback(
                 .add(SessionCommand(MEDIA_CUSTOM_COMMAND.REPEAT, Bundle()))
                 .add(SessionCommand(MEDIA_CUSTOM_COMMAND.RADIO, Bundle()))
                 .add(SessionCommand(MEDIA_CUSTOM_COMMAND.SHUFFLE, Bundle()))
+                .add(SessionCommand(MEDIA_CUSTOM_COMMAND.SKIP_BACK, Bundle()))
+                .add(SessionCommand(MEDIA_CUSTOM_COMMAND.SKIP_FORWARD, Bundle()))
                 .add(SessionCommand(MEDIA_CUSTOM_COMMAND.GET_PLATFORM_TOKEN, Bundle()))
                 .build()
         return MediaSession.ConnectionResult
@@ -123,6 +135,21 @@ internal class SimpleMediaSessionCallback(
                     .remove(COMMAND_GET_TIMELINE)
                     .build(),
             ).build()
+    }
+
+    /** Headphones' next and previous go back and forward within an episode (xrnzic). */
+    override fun onMediaButtonEvent(
+        session: MediaSession,
+        controllerInfo: MediaSession.ControllerInfo,
+        intent: Intent,
+    ): Boolean {
+        val key = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+        val skip = key?.keyCode?.let(::episodeSkip)
+        if (skip == null || session.player is LinkSessionPlayer || !mediaPlayerHandler.controlState.value.isEpisode) {
+            return super.onMediaButtonEvent(session, controllerInfo, intent)
+        }
+        if (key.action == KeyEvent.ACTION_DOWN && key.repeatCount == 0) scope.launch { mediaPlayerHandler.onPlayerEvent(skip) }
+        return true
     }
 
     override fun onPlayerCommandRequest(
@@ -224,6 +251,10 @@ internal class SimpleMediaSessionCallback(
                     mediaPlayerHandler.onPlayerEvent(PlayerEvent.Shuffle)
                 }
             }
+
+            MEDIA_CUSTOM_COMMAND.SKIP_BACK -> scope.launch { mediaPlayerHandler.onPlayerEvent(PlayerEvent.Backward) }
+
+            MEDIA_CUSTOM_COMMAND.SKIP_FORWARD -> scope.launch { mediaPlayerHandler.onPlayerEvent(PlayerEvent.Forward) }
 
             MEDIA_CUSTOM_COMMAND.GET_PLATFORM_TOKEN -> {
                 return Futures.immediateFuture(

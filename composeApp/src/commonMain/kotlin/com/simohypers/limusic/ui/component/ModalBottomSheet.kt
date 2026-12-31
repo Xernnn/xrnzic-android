@@ -208,6 +208,7 @@ import limusic.composeapp.generated.resources.remove_download
 import limusic.composeapp.generated.resources.tap_again_to_remove
 import androidx.compose.material3.LinearProgressIndicator
 import com.simohypers.limusic.domain.data.model.download.CollectionDownload
+import com.simohypers.limusic.domain.listening.Listening
 import limusic.composeapp.generated.resources.add_to_queue
 import limusic.composeapp.generated.resources.about
 import limusic.composeapp.generated.resources.album
@@ -277,6 +278,7 @@ import limusic.composeapp.generated.resources.your_youtube_playlists
 import limusic.composeapp.generated.resources.youtube_url
 import com.simohypers.limusic.domain.utils.withoutYouTubeTwins
 import com.simohypers.limusic.ui.icon.Cloud
+import com.simohypers.limusic.ui.screen.player.listening.ListeningSheet
 import limusic.composeapp.generated.resources.move_to_youtube_music
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -636,7 +638,10 @@ private fun NowPlayingBottomSheetContent(
         viewModel.setSongEntity(song)
     }
 
-    if (changePlaybackSpeedPitch) {
+    val inEpisode by koinInject<Listening>().episode.collectAsState()
+    if (changePlaybackSpeedPitch && inEpisode) {
+        ListeningSheet { changePlaybackSpeedPitch = false }
+    } else if (changePlaybackSpeedPitch) {
         val playbackSpeed by dataStoreManager.playbackSpeed.collectAsState(1f)
         val pitch by dataStoreManager.pitch.collectAsState(0)
         PlaybackSpeedPitchBottomSheet(
@@ -916,12 +921,14 @@ private fun NowPlayingBottomSheetContent(
                         ActionButton(
                             icon = LimusicIcons.Speed,
                             text =
-                                if (crossfadeEnabled != DataStoreManager.TRUE) {
+                                if (inEpisode) {
+                                    Res.string.playback_speed
+                                } else if (crossfadeEnabled != DataStoreManager.TRUE) {
                                     Res.string.playback_speed_pitch
                                 } else {
                                     Res.string.playback_speed_pitch_disabled
                                 },
-                            enable = crossfadeEnabled != DataStoreManager.TRUE,
+                            enable = inEpisode || crossfadeEnabled != DataStoreManager.TRUE,
                         ) {
                             changePlaybackSpeedPitch = true
                         }

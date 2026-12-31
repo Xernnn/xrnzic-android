@@ -196,6 +196,7 @@ import limusic.composeapp.generated.resources.ai_licence_aislist
 import limusic.composeapp.generated.resources.ai_licence_soundproof
 import com.simohypers.limusic.ui.component.AiLinks
 import com.simohypers.limusic.ui.component.aiFilter
+import com.simohypers.limusic.ui.screen.player.listening.SkipButtonsRows
 import java.text.NumberFormat
 import java.time.format.FormatStyle
 import limusic.composeapp.generated.resources.blocked_artists_empty
@@ -1190,6 +1191,7 @@ fun SettingScreen(
                                     switch = (skipSilent to { viewModel.setSkipSilent(it) }),
                                 )
                                 SkipPartsRow()
+                                SkipButtonsRows()
                                 SettingItem(
                                     title = stringResource(Res.string.pause_at_zero_volume),
                                     subtitle = stringResource(Res.string.pause_at_zero_volume_hint),

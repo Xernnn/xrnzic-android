@@ -84,6 +84,8 @@ tap corner
 tap Playback
 tap 'Skip non-music parts'
 shot skipping
+tap 'Skip lengths'
+shot skip-lengths
 adb shell wm size reset
 sleep 5
 
@@ -101,8 +103,27 @@ adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
 sleep 25
 play 'open for a while' dQw4w9WgXcQ
 shot song
+tap 'Rick Astley'
+shot player
 adb shell am force-stop com.xern.xrnzic
 play 'new process' kJQP7kiw5Fk
+# A podcast's episode: the seconds stand beside play, its speeds open from the time row, and after half a
+# minute it goes on from where it was, in a new process too.
+play 'an episode' L_Guz73e6fw
+tap 'Lex Fridman'
+shot episode
+# Its first chapter by name, which opens them all.
+tap Introduction
+shot chapters
+adb shell input keyevent BACK
+sleep 2
+tap 1x
+shot speeds
+sleep 15
+adb shell am force-stop com.xern.xrnzic
+play 'the episode again' L_Guz73e6fw
+tap 'Lex Fridman'
+shot goes-on
 adb logcat -d -s SongTiming YouTubeScraper FaradayJsDecoder PoToken > start/timing.txt
 
 adb logcat -d -b crash > start/crash.txt

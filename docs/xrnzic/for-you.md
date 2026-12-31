@@ -73,6 +73,7 @@ change. Unknown fields are ignored; a missing one means "nothing to say", never 
       "hiding": { "at_ms": 0, "automatic": false, "liked": false,
                   "playlists": [ { "id": "PL…", "title": "…" } ] },
       "skips":  { "<videoId>": 2 },
+      "places": { … as listening.md has them … },
       "mixes":  { "made_ms": 0, "day": "2026-01-31", "account": "<hash>",
                   "lists": [ { "discover": true, "title": "…", "songs": [ <song as in sync_plays> ] } ] } }
 
