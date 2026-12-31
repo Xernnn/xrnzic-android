@@ -181,6 +181,19 @@ class ViewCountsTest {
             assertEquals(views, counts.told("aaaaaaaaaa3"))
         }
 
+    /** They stayed on screen, and were kept for a week as the new language's. */
+    @Test
+    fun `another language asks again`() =
+        runBlocking {
+            val counts = counts()
+            counts.want(video("ccccccccccc"))
+            assertEquals(views, counts.told("ccccccccccc"))
+            language = "ja"
+            counts.want(video("ccccccccccc"))
+            withTimeout(5_000) { while (asked.size < 2) delay(10) }
+            assertEquals(views, counts.told("ccccccccccc"))
+        }
+
     @Test
     fun `an episode is looked for further down its podcast`() =
         runBlocking {
