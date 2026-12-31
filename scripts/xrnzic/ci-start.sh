@@ -89,46 +89,25 @@ shot skip-lengths
 adb shell wm size reset
 sleep 5
 
-# How long a song takes to load, from the app's own SongTiming lines, and what the player shows of an
-# episode. YouTube refuses GitHub's machines after the first one, so the two take turns: the song goes
-# first in every other run, the episode in the rest.
+# How long a song takes to load, from the app's own SongTiming lines: in an app that has been open
+# for a while, then in a new process. YouTube refuses GitHub's machines after a song or two, so the
+# first one counts and the second shows how long getting ready took.
 play() {
   adb shell log -t SongTiming "== $1"
   adb shell am start -p com.xern.xrnzic -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=$2"
   sleep 30
 }
-# In an app that has been open for a while, then in a new process, which shows how long getting ready took.
-song() {
-  play 'open for a while' dQw4w9WgXcQ
-  shot song
-  tap 'Rick Astley'
-  shot player
-  adb shell am force-stop com.xern.xrnzic
-  play 'new process' kJQP7kiw5Fk
-}
-# The seconds stand beside play, the first chapter's name opens them all, the speeds open from the time
-# row, and after half a minute it goes on from where it was, in a new process too.
-episode() {
-  play 'an episode' L_Guz73e6fw
-  tap 'Lex Fridman'
-  shot episode
-  tap Introduction
-  shot chapters
-  adb shell input keyevent BACK
-  sleep 2
-  tap 1x
-  shot speeds
-  sleep 15
-  adb shell am force-stop com.xern.xrnzic
-  play 'the episode again' L_Guz73e6fw
-  tap 'Lex Fridman'
-  shot goes-on
-}
 adb shell am force-stop com.xern.xrnzic
 adb shell pm clear com.xern.xrnzic
 adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
 sleep 25
-if (( ${GITHUB_RUN_NUMBER:-0} % 2 )); then song; episode; else episode; song; fi
+play 'open for a while' dQw4w9WgXcQ
+shot song
+tap 'Rick Astley'
+shot player
+adb shell am force-stop com.xern.xrnzic
+play 'new process' kJQP7kiw5Fk
+python3 "$here/ci-episode.py" 2>> start/missed.txt || true
 adb logcat -d -s SongTiming YouTubeScraper FaradayJsDecoder PoToken > start/timing.txt
 
 adb logcat -d -b crash > start/crash.txt

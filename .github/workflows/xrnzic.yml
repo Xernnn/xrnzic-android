@@ -75,6 +75,8 @@ jobs:
           arch: x86_64
           target: default
           disable-animations: true
+          # As below: SwiftShader dies when a page is typed in or scrolled.
+          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
           script: ./scripts/xrnzic/ci-start.sh
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
