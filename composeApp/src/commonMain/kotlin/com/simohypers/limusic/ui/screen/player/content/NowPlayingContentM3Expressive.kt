@@ -119,6 +119,7 @@ import com.simohypers.limusic.ui.screen.player.artworkPageKey
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
 import com.simohypers.limusic.ui.screen.player.content.expressive.ExpressiveTransportRow
 import com.simohypers.limusic.ui.screen.player.content.expressive.WavySeekBar
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
 import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
 import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
@@ -669,10 +670,12 @@ internal fun ExpressiveTrackInfoRow(
     val nowPlaying by koinInject<SharedViewModel>().nowPlayingState.collectAsStateWithLifecycle()
     // "Artist • Album"; a video or a track without an album shows the artist alone.
     val artistLine =
-        listOfNotNull(
-            state.screenData.artistName.takeIf { it.isNotBlank() },
-            nowPlaying?.songEntity?.albumName?.takeIf { it.isNotBlank() },
-        ).joinToString(" • ")
+        withViews(
+            listOfNotNull(
+                state.screenData.artistName.takeIf { it.isNotBlank() },
+                nowPlaying?.songEntity?.albumName?.takeIf { it.isNotBlank() },
+            ).joinToString(" • "),
+        )
     Row(
         modifier =
             Modifier

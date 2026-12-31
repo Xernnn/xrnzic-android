@@ -1,0 +1,758 @@
+{
+ "queue": {
+  "answer": {
+   "queueDatas": [
+    {
+     "content": {
+      "playlistPanelVideoRenderer": {
+       "title": {
+        "runs": [
+         {
+          "text": "Harbour (Official Video)"
+         }
+        ]
+       },
+       "longBylineText": {
+        "runs": [
+         {
+          "text": "The Sample Band",
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "UCaaaaaaaaaaaaaaaaaaaaaa"
+           }
+          }
+         },
+         {
+          "text": " • "
+         },
+         {
+          "text": "1.8B views"
+         },
+         {
+          "text": " • "
+         },
+         {
+          "text": "19M likes"
+         }
+        ]
+       },
+       "videoId": "ccccccccccc"
+      }
+     }
+    },
+    {
+     "content": {
+      "playlistPanelVideoRenderer": {
+       "title": {
+        "runs": [
+         {
+          "text": "7 views"
+         }
+        ]
+       },
+       "longBylineText": {
+        "runs": [
+         {
+          "text": "37 views",
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "UCbbbbbbbbbbbbbbbbbbbbbb"
+           }
+          }
+         },
+         {
+          "text": " • "
+         },
+         {
+          "text": "1 view"
+         }
+        ]
+       },
+       "videoId": "ccccccccc37"
+      }
+     }
+    },
+    {
+     "content": {
+      "playlistPanelVideoRenderer": {
+       "title": {
+        "runs": [
+         {
+          "text": "Out Today"
+         }
+        ]
+       },
+       "longBylineText": {
+        "runs": [
+         {
+          "text": "The Sample Band"
+         },
+         {
+          "text": " • "
+         },
+         {
+          "text": "No views"
+         }
+        ]
+       },
+       "videoId": "ccccccccc00"
+      }
+     }
+    },
+    {
+     "content": {
+      "playlistPanelVideoWrapperRenderer": {
+       "primaryRenderer": {
+        "playlistPanelVideoRenderer": {
+         "title": {
+          "runs": [
+           {
+            "text": "Harbour Lights"
+           }
+          ]
+         },
+         "longBylineText": {
+          "runs": [
+           {
+            "text": "The Sample Band",
+            "navigationEndpoint": {
+             "browseEndpoint": {
+              "browseId": "UCaaaaaaaaaaaaaaaaaaaaaa"
+             }
+            }
+           },
+           {
+            "text": " • "
+           },
+           {
+            "text": "Harbour",
+            "navigationEndpoint": {
+             "browseEndpoint": {
+              "browseId": "MPREa"
+             }
+            }
+           },
+           {
+            "text": " • "
+           },
+           {
+            "text": "1987"
+           }
+          ]
+         },
+         "videoId": "aaaaaaaaaa1"
+        }
+       },
+       "counterpart": [
+        {
+         "counterpartRenderer": {
+          "playlistPanelVideoRenderer": {
+           "title": {
+            "runs": [
+             {
+              "text": "Harbour (Official Video)"
+             }
+            ]
+           },
+           "longBylineText": {
+            "runs": [
+             {
+              "text": "The Sample Band"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "1.8B views"
+             }
+            ]
+           },
+           "videoId": "ccccccccccc"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "content": {
+      "playlistPanelVideoRenderer": {
+       "title": {
+        "runs": [
+         {
+          "text": "A long talk about gardens"
+         }
+        ]
+       },
+       "longBylineText": {
+        "runs": [
+         {
+          "text": "The Garden Podcast",
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "MPSPPLgarden"
+           }
+          }
+         }
+        ]
+       },
+       "videoId": "eeeeeeeeee1"
+      }
+     }
+    },
+    {
+     "content": {
+      "automixPreviewVideoRenderer": {}
+     }
+    }
+   ]
+  },
+  "lines": [
+   {
+    "id": "ccccccccccc",
+    "count": "1.8B",
+    "page": null
+   },
+   {
+    "id": "ccccccccc37",
+    "count": "1",
+    "page": null
+   },
+   {
+    "id": "ccccccccc00",
+    "count": null,
+    "page": null
+   },
+   {
+    "id": "aaaaaaaaaa1",
+    "count": null,
+    "page": "MPREa"
+   },
+   {
+    "id": "eeeeeeeeee1",
+    "count": null,
+    "page": "MPSPPLgarden"
+   }
+  ]
+ },
+ "feed": {
+  "answer": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\">\n <title>The Garden Podcast</title>\n <entry>\n  <id>yt:video:eeeeeeeeee9</id>\n  <yt:videoId>eeeeeeeeee9</yt:videoId>\n  <title>What the bees did next</title>\n  <media:group>\n   <media:title>What the bees did next</media:title>\n   <media:description>Written by &quot;Alex&quot;, 12 views=\"1\" on the way.</media:description>\n   <media:community>\n    <media:starRating count=\"9\" average=\"5.00\" min=\"1\" max=\"5\"/>\n    <media:statistics views=\"1666734\"/>\n   </media:community>\n  </media:group>\n </entry>\n <entry>\n  <id>yt:video:eeeeeeeeee7</id>\n  <yt:videoId>eeeeeeeeee7</yt:videoId>\n  <title>Live tonight</title>\n  <media:group>\n   <media:title>Live tonight</media:title>\n   <media:description>Written by &quot;Alex&quot;, 12 views=\"1\" on the way.</media:description>\n   <media:community>\n    <media:starRating count=\"9\" average=\"5.00\" min=\"1\" max=\"5\"/>\n   </media:community>\n  </media:group>\n </entry>\n <entry>\n  <id>yt:video:eeeeeeeeee6</id>\n  <yt:videoId>eeeeeeeeee6</yt:videoId>\n  <title>Out today</title>\n  <media:group>\n   <media:title>Out today</media:title>\n   <media:description>Written by &quot;Alex&quot;, 12 views=\"1\" on the way.</media:description>\n   <media:community>\n    <media:starRating count=\"9\" average=\"5.00\" min=\"1\" max=\"5\"/>\n    <media:statistics views=\"0\"/>\n   </media:community>\n  </media:group>\n </entry>\n</feed>\n",
+  "plays": [
+   {
+    "id": "eeeeeeeeee9",
+    "title": "",
+    "count": "1.6M"
+   }
+  ]
+ },
+ "short": [
+  {
+   "views": 1,
+   "count": "1"
+  },
+  {
+   "views": 999,
+   "count": "999"
+  },
+  {
+   "views": 1000,
+   "count": "1K"
+  },
+  {
+   "views": 1099,
+   "count": "1K"
+  },
+  {
+   "views": 9999,
+   "count": "9.9K"
+  },
+  {
+   "views": 37120,
+   "count": "37K"
+  },
+  {
+   "views": 992912,
+   "count": "992K"
+  },
+  {
+   "views": 2060155,
+   "count": "2M"
+  },
+  {
+   "views": 6802934,
+   "count": "6.8M"
+  },
+  {
+   "views": 42999999,
+   "count": "42M"
+  },
+  {
+   "views": 1851422280,
+   "count": "1.8B"
+  },
+  {
+   "views": 12000000000,
+   "count": "12B"
+  }
+ ],
+ "podcast": {
+  "first": {
+   "answer": {
+    "contents": {
+     "twoColumnBrowseResultsRenderer": {
+      "tabs": [
+       {
+        "tabRenderer": {
+         "content": {
+          "sectionListRenderer": {
+           "contents": [
+            {
+             "itemSectionRenderer": {
+              "contents": [
+               {
+                "lockupViewModel": {
+                 "contentId": "eeeeeeeeee9",
+                 "contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+                 "metadata": {
+                  "lockupMetadataViewModel": {
+                   "title": {
+                    "content": "What the bees did next"
+                   },
+                   "metadata": {
+                    "contentMetadataViewModel": {
+                     "metadataRows": [
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "The Garden Podcast"
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "1.6M views"
+                         }
+                        },
+                        {
+                         "text": {
+                          "content": "10 days ago"
+                         }
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "lockupViewModel": {
+                 "contentId": "eeeeeeeeee8",
+                 "contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+                 "metadata": {
+                  "lockupMetadataViewModel": {
+                   "title": {
+                    "content": "Soil"
+                   },
+                   "metadata": {
+                    "contentMetadataViewModel": {
+                     "metadataRows": [
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "The Garden Podcast"
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "1 view"
+                         }
+                        },
+                        {
+                         "text": {
+                          "content": "4 weeks ago"
+                         }
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "lockupViewModel": {
+                 "contentId": "eeeeeeeeee7",
+                 "contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+                 "metadata": {
+                  "lockupMetadataViewModel": {
+                   "title": {
+                    "content": "Live tonight"
+                   },
+                   "metadata": {
+                    "contentMetadataViewModel": {
+                     "metadataRows": [
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "The Garden Podcast"
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "Scheduled for 1/2/27"
+                         }
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "continuationItemViewModel": {
+                 "continuationCommand": {
+                  "innertubeCommand": {
+                   "continuationCommand": {
+                    "token": "NEXT"
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            },
+            {
+             "continuationItemViewModel": {
+              "continuationCommand": {
+               "innertubeCommand": {
+                "continuationCommand": {
+                 "token": "RELATED"
+                }
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "plays": [
+    {
+     "id": "eeeeeeeeee9",
+     "title": "What the bees did next",
+     "count": "1.6M"
+    },
+    {
+     "id": "eeeeeeeeee8",
+     "title": "Soil",
+     "count": "1"
+    }
+   ],
+   "more": "NEXT"
+  },
+  "next": {
+   "answer": {
+    "onResponseReceivedActions": [
+     {
+      "appendContinuationItemsAction": {
+       "continuationItems": [
+        {
+         "lockupViewModel": {
+          "contentId": "eeeeeeeeee1",
+          "contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+          "metadata": {
+           "lockupMetadataViewModel": {
+            "title": {
+             "content": "A long talk about gardens"
+            },
+            "metadata": {
+             "contentMetadataViewModel": {
+              "metadataRows": [
+               {
+                "metadataParts": [
+                 {
+                  "text": {
+                   "content": "The Garden Podcast"
+                  }
+                 }
+                ]
+               },
+               {
+                "metadataParts": [
+                 {
+                  "text": {
+                   "content": "6.8M views"
+                  }
+                 },
+                 {
+                  "text": {
+                   "content": "3 years ago"
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "plays": [
+    {
+     "id": "eeeeeeeeee1",
+     "title": "A long talk about gardens",
+     "count": "6.8M"
+    }
+   ],
+   "more": null
+  }
+ },
+ "album": {
+  "answer": {
+   "contents": {
+    "twoColumnBrowseResultsRenderer": {
+     "secondaryContents": {
+      "sectionListRenderer": {
+       "contents": [
+        {
+         "musicShelfRenderer": {
+          "contents": [
+           {
+            "musicResponsiveListItemRenderer": {
+             "playlistItemData": {
+              "videoId": "aaaaaaaaaa1",
+              "playlistSetVideoId": "SETaaaaaaaaaa1"
+             },
+             "flexColumns": [
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "Harbour Lights",
+                   "navigationEndpoint": {
+                    "watchEndpoint": {
+                     "videoId": "aaaaaaaaaa1"
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {}
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "42M plays"
+                  }
+                 ]
+                }
+               }
+              }
+             ],
+             "fixedColumns": [
+              {
+               "musicResponsiveListItemFixedColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "3:24"
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "musicResponsiveListItemRenderer": {
+             "playlistItemData": {
+              "videoId": "aaaaaaaaaa2",
+              "playlistSetVideoId": "SETaaaaaaaaaa2"
+             },
+             "flexColumns": [
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "Paper Boats (feat. Alex)",
+                   "navigationEndpoint": {
+                    "watchEndpoint": {
+                     "videoId": "aaaaaaaaaa2"
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {}
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "958 plays"
+                  }
+                 ]
+                }
+               }
+              }
+             ],
+             "fixedColumns": [
+              {
+               "musicResponsiveListItemFixedColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "3:24"
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "musicResponsiveListItemRenderer": {
+             "playlistItemData": {
+              "videoId": "aaaaaaaaaa3",
+              "playlistSetVideoId": "SETaaaaaaaaaa3"
+             },
+             "flexColumns": [
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "Out Today",
+                   "navigationEndpoint": {
+                    "watchEndpoint": {
+                     "videoId": "aaaaaaaaaa3"
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {}
+               }
+              },
+              {
+               "musicResponsiveListItemFlexColumnRenderer": {
+                "text": {}
+               }
+              }
+             ],
+             "fixedColumns": [
+              {
+               "musicResponsiveListItemFixedColumnRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "3:24"
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "plays": [
+   {
+    "id": "aaaaaaaaaa1",
+    "title": "Harbour Lights",
+    "count": "42M"
+   },
+   {
+    "id": "aaaaaaaaaa2",
+    "title": "Paper Boats (feat. Alex)",
+    "count": "958"
+   }
+  ]
+ },
+ "found": [
+  {
+   "id": "aaaaaaaaaa1",
+   "title": "Harbour Lights",
+   "count": "42M"
+  },
+  {
+   "id": "bbbbbbbbbb1",
+   "title": "harbour lights ",
+   "count": "42M"
+  },
+  {
+   "id": "aaaaaaaaaa3",
+   "title": "Out Today",
+   "count": null
+  },
+  {
+   "id": "bbbbbbbbbb2",
+   "title": "Paper Boats",
+   "count": null
+  }
+ ]
+}

@@ -133,6 +133,7 @@ import com.simohypers.limusic.ui.screen.player.artworkPageKey
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
 import com.simohypers.limusic.ui.screen.player.content.immersive.PreBlurredCover
 import com.simohypers.limusic.ui.screen.player.content.expressive.WavySeekBar
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
 import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
 import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
@@ -822,7 +823,7 @@ private fun TitleRow(
                 }
             }
             Text(
-                text = state.screenData.artistName,
+                text = withViews(state.screenData.artistName),
                 style = typo().bodyLarge,
                 maxLines = 1,
                 modifier =

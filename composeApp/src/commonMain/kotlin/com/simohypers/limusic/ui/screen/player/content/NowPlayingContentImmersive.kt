@@ -1,6 +1,7 @@
 package com.simohypers.limusic.ui.screen.player.content
 
 import com.simohypers.limusic.ui.component.AiBadge
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.theme.rounded
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -961,7 +962,7 @@ internal fun ImmersiveMainTitleRow(
                 }
                 if (state.isAi) AiBadge(Modifier.padding(end = 4.dp), color = typography.mainArtist.color)
                 Text(
-                    text = state.screenData.artistName,
+                    text = withViews(state.screenData.artistName),
                     style = typography.mainArtist,
                     maxLines = 1,
                     modifier =

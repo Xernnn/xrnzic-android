@@ -148,6 +148,7 @@ import com.simohypers.limusic.ui.icon.Subtitles
 import com.simohypers.limusic.ui.icon.SubtitlesOff
 import com.simohypers.limusic.ui.icon.ThumbsUpDown
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
 import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
 import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
@@ -1787,7 +1788,7 @@ internal fun NowPlayingTrackInfoRow(
                 }
                 item(state.screenData.artistName) {
                     Text(
-                        text = state.screenData.artistName,
+                        text = withViews(state.screenData.artistName),
                         style = typo().bodyMedium,
                         color = state.secondaryTextColor(),
                         maxLines = 1,

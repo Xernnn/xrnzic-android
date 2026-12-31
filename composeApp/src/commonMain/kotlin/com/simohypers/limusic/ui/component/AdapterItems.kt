@@ -112,6 +112,7 @@ import com.simohypers.limusic.ui.navigation.destination.list.ArtistDestination
 import com.simohypers.limusic.ui.navigation.destination.list.BrowseDestination
 import com.simohypers.limusic.ui.navigation.destination.list.PlaylistDestination
 import com.simohypers.limusic.ui.navigation.destination.list.PodcastDestination
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.icon.PlayArrow
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.theme.LocalForceDarkText
@@ -797,7 +798,7 @@ fun QuickPicksItem(
                     if (aiCard) item { AiBadge(Modifier.padding(end = 4.dp)) }
                     item {
                         Text(
-                            text = data.artists.toListName().connectArtists(),
+                            text = withViews(data.artists.toListName().connectArtists(), data),
                             style = typo().bodySmall,
                             minLines = 1,
                             maxLines = 1,
@@ -911,7 +912,7 @@ fun HomeItemSong(
                                 .connectArtists()
                                 .takeIf { it.isNotBlank() },
                             data.album?.name?.takeIf { it.isNotBlank() },
-                        ).joinToString(" • "),
+                        ).joinToString(" • ").let { withViews(it, data) },
                     style = typo().bodySmall,
                     minLines = 1,
                     maxLines = 1,
@@ -1012,7 +1013,7 @@ fun HomeItemVideo(
                                 .connectArtists()
                                 .takeIf { it.isNotBlank() },
                             data.views?.takeIf { it.isNotBlank() },
-                        ).joinToString(" • "),
+                        ).joinToString(" • ").let { withViews(it, data) },
                     style = typo().bodySmall,
                     minLines = 1,
                     maxLines = 1,

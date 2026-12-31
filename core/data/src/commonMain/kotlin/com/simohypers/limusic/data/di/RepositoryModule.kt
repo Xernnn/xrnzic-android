@@ -6,6 +6,7 @@ import com.simohypers.limusic.data.foryou.XrnzicSync
 import com.simohypers.limusic.data.recognising.ShazamRecogniser
 import com.simohypers.limusic.data.skipping.PartSkipper
 import com.simohypers.limusic.data.spotify.SpotifyImport
+import com.simohypers.limusic.data.views.viewCounts
 import com.simohypers.limusic.domain.foryou.ForYouRepository
 import com.simohypers.limusic.domain.listening.Listening
 import com.simohypers.limusic.domain.recognising.SongRecogniser
@@ -99,6 +100,7 @@ val repositoryModule =
         single { XrnzicSync(get(), get(), get()) }
         single { PartSkipper(get(), get()) { get() } }
         single { Listening(get(), inRoom = { get<ListenTogetherRepository>().room.value.inRoom }) }
+        single { viewCounts(get()) }
         single<SongRecogniser> { ShazamRecogniser(get()) }
 
         single<ImportRepository>(createdAtStart = true) {

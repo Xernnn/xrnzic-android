@@ -97,6 +97,7 @@ import com.simohypers.limusic.ui.icon.Add
 import com.simohypers.limusic.ui.icon.Check
 import com.simohypers.limusic.ui.icon.DownloadForOffline
 import com.simohypers.limusic.ui.icon.DragHandle
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.icon.MoreVert
 import com.simohypers.limusic.ui.icon.PlayCircle
 import com.simohypers.limusic.ui.icon.PushPin
@@ -368,12 +369,15 @@ fun SongFullWidthItems(
                             modifier = Modifier.padding(end = 4.dp).size(12.dp),
                         )
                     }
+                    val artists = (track?.artists?.toListName()?.connectArtists() ?: songEntity?.artistName?.connectArtists()) ?: ""
                     Text(
+                        // Some lists have a count of their own at the end of the row, a shared playlist its faces.
                         text =
-                            (
-                                track?.artists?.toListName()?.connectArtists()
-                                    ?: songEntity?.artistName?.connectArtists()
-                            ) ?: "",
+                            if (rightView == null || !track?.addedByAvatars.isNullOrEmpty()) {
+                                withViews(artists, track, songEntity)
+                            } else {
+                                artists
+                            },
                         style = typo().bodySmall,
                         maxLines = 1,
                         color = subtitleColor,

@@ -14,6 +14,7 @@ changes of its own, following Limusic's releases. The Linux app is
   episodes and long mixes go on where they stopped (on the computer too); episodes have a speed of their
   own, Even voices and Shorter pauses.
 - **Chapters** on the seek bar and by name in the player, from the uploader's own list of times.
+- **Counts**: how often a song, video or episode was played, in every list and in the player.
 - **Skipping** the talk, credits and adverts in music videos.
 - **What song is that?** Named from the microphone, in the search field or from the launcher icon. Only a
   fingerprint of the sound is sent.
@@ -68,6 +69,8 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
   times and cover are. Rules in `docs/xrnzic/listening.md`.
 - Chapters: `domain/listening/Chapters.kt` reads them from the description, `Chapters.kt` in
   `ui/screen/player/listening` shows them.
+- Counts: `data/views` asks and keeps, `ui/component/views` puts them behind an artist's name. Rules in
+  `docs/xrnzic/views.md`.
 - The type: `XrnzicFont.kt` and the two files in `composeApp/src/androidMain/res/font`, with a line or two
   in `Typo.kt`, `Appearance.kt` and `SyncWire.kt`. MiSans may not be changed: never subset or merge it.
 - Song recognition: `domain/recognising`, `data/recognising`, `RecogniseScreen.kt`, the microphone in
