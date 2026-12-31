@@ -4,6 +4,7 @@ import com.simohypers.limusic.domain.data.player.GenericMediaItem
 import com.simohypers.limusic.domain.data.player.GenericMediaMetadata
 import com.simohypers.limusic.domain.foryou.notePlaces
 import com.simohypers.limusic.domain.foryou.places
+import com.simohypers.limusic.domain.foryou.sharedSettings
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.domain.mediaservice.player.MediaPlayerInterface
 import kotlinx.coroutines.CoroutineScope
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -369,6 +371,20 @@ class ListeningTest {
             assertEquals(1.5f to 0, listening.tempo.first())
             assertEquals(EpisodeSound(evenVoices = true), listening.sound.first())
         }
+
+    /** Where it plays is written every few seconds, and each time the skips, the places and the rest were read again. */
+    @Test
+    fun aPositionWrittenReadsNothingElseAgain() {
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now, 600, 3600))) }
+        var told = 0
+        val following = CoroutineScope(Dispatchers.Unconfined).launch { store.sharedSettings().collect { told++ } }
+        val before = told
+        runBlocking { repeat(10) { store.putString("position", "$it") } }
+        assertEquals(before, told)
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now + 1, 700, 3600))) }
+        assertTrue(told > before)
+        following.cancel()
+    }
 
     @Test
     fun theOldestPlacesGo() {

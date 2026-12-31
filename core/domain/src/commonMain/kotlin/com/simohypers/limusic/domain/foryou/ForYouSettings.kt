@@ -5,6 +5,7 @@ import com.simohypers.limusic.domain.listening.newest
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
@@ -33,8 +34,11 @@ private inline fun <reified T> read(
     empty: T,
 ): T = raw?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() } ?: empty
 
+/** What is kept at [key], when it changes. The store tells every key again at each edit, and the position is one every five seconds. */
+private fun DataStoreManager.kept(key: String): Flow<String?> = getString(key).distinctUntilChanged()
+
 /** The playlists picked as taste; empty means all of them. */
-fun DataStoreManager.tastePicks(): Flow<Set<String>> = getString(TASTE_KEY).map { read(it, emptySet()) }
+fun DataStoreManager.tastePicks(): Flow<Set<String>> = kept(TASTE_KEY).map { read(it, emptySet()) }
 
 suspend fun DataStoreManager.setTastePick(
     id: String,
@@ -102,7 +106,7 @@ fun localPlaylistKey(id: Long): String = "local:$id"
 /** Nobody made it by hand: YouTube's mixes and what the app fills by itself. */
 fun isAutomaticPlaylist(id: String): Boolean = playlistKey(id).let { it.startsWith("RD") || it == MOST_PLAYED }
 
-fun DataStoreManager.hiding(): Flow<Hiding> = getString(HIDING_KEY).map { read(it, Hiding()) }
+fun DataStoreManager.hiding(): Flow<Hiding> = kept(HIDING_KEY).map { read(it, Hiding()) }
 
 suspend fun DataStoreManager.editHiding(change: (Hiding) -> Hiding) = editShared { it.copy(hiding = change(it.hiding)).stampedAfter(it, nowMs()) }
 
@@ -140,7 +144,7 @@ private val YOUTUBE_ID = Regex("[A-Za-z0-9_-]{2,100}")
 fun isYouTubeId(id: String): Boolean = YOUTUBE_ID.matches(id)
 
 fun DataStoreManager.sharedSettings(): Flow<SharedSettings> =
-    combine(getString(TASTE_KEY), getString(TASTE_AT_KEY), getString(HIDING_KEY), getString(HIDING_AT_KEY), getString(SKIPS_KEY)) { taste, tasteAt, hiding, hidingAt, skips ->
+    combine(kept(TASTE_KEY), kept(TASTE_AT_KEY), kept(HIDING_KEY), kept(HIDING_AT_KEY), kept(SKIPS_KEY)) { taste, tasteAt, hiding, hidingAt, skips ->
         val picks = read(taste, emptySet<String>())
         val hidden = read(hiding, Hiding())
         SharedSettings(
@@ -153,7 +157,7 @@ fun DataStoreManager.sharedSettings(): Flow<SharedSettings> =
         )
     }.combine(places()) { settings, places -> settings.copy(places = places) }
 
-fun DataStoreManager.places(): Flow<Map<String, Place>> = getString(PLACES_KEY).map { read(it, emptyMap()) }
+fun DataStoreManager.places(): Flow<Map<String, Place>> = kept(PLACES_KEY).map { read(it, emptyMap()) }
 
 /** Something long stopped at [new]. */
 suspend fun DataStoreManager.notePlaces(new: Map<String, Place>) = editShared { it.copy(places = it.places.newest(new)) }
