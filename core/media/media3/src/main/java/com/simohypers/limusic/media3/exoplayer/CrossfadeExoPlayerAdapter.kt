@@ -37,6 +37,7 @@ import com.simohypers.limusic.domain.data.player.AudioOutput
 import com.simohypers.limusic.domain.data.player.GenericCastState
 import com.simohypers.limusic.domain.data.player.GenericMediaItem
 import com.simohypers.limusic.domain.data.player.GenericPlaybackParameters
+import com.simohypers.limusic.domain.listening.EpisodeSound
 import com.simohypers.limusic.domain.data.player.HlsAudioFallbacks
 import com.simohypers.limusic.domain.data.player.LiveStreamRegistry
 import com.simohypers.limusic.domain.data.player.PlayerConstants
@@ -53,6 +54,7 @@ import com.simohypers.limusic.media3.audio.LoudnessAudioProcessor
 import com.simohypers.limusic.media3.audio.loudnessGain
 import com.simohypers.limusic.media3.audio.EqualizerCurve
 import com.simohypers.limusic.media3.audio.SleepFadeAudioProcessor
+import com.simohypers.limusic.media3.audio.VoicesAudioProcessor
 import com.simohypers.limusic.media3.service.mediasourcefactory.isLiveStreamDetected
 import com.simohypers.limusic.media3.service.mediasourcefactory.isVideoDropped
 import com.simohypers.limusic.media3.service.mediasourcefactory.isNetworkFailure
@@ -528,6 +530,17 @@ internal class CrossfadeExoPlayerAdapter(
         get() = internalCrossfadeSuppressed
         set(value) = placeAgainOnChange(::joinsNextGaplessly, { internalCrossfadeSuppressed = value }, ::placeNextAgain)
 
+    /** xrnzic: an episode has a sound of its own, and ends before what follows it begins. */
+    @Volatile
+    override var episode: EpisodeSound? = null
+        set(value) {
+            if (field == value) return
+            placeAgainOnChange(::joinsNextGaplessly, { field = value }, ::placeNextAgain)
+            currentPlayer?.skipSilenceEnabled = skipsSilence
+        }
+
+    private val skipsSilence get() = internalSkipSilence || episode?.shorterPauses == true
+
     @Volatile
     private var crossfadeDurationMs = 5000
 
@@ -746,7 +759,7 @@ internal class CrossfadeExoPlayerAdapter(
                                         // preamp that makes room for the boost belongs with it. The
                                         // sleep fade stays last, because it is the master attenuation and
                                         // has to survive everything above.
-                                        arrayOf(equalizer, loudness, sleepFade),
+                                        arrayOf(equalizer, loudness, VoicesAudioProcessor { episode?.evenVoices == true }, sleepFade),
                                         SilenceSkippingAudioProcessor(
                                             2_000_000,
                                             (20_000 / 2_000_000).toFloat(),
@@ -2002,7 +2015,7 @@ internal class CrossfadeExoPlayerAdapter(
                     // Apply settings
                     player.volume = internalVolume
                     player.playbackParameters = PlaybackParameters(internalPlaybackSpeed, internalPlaybackPitch)
-                    player.skipSilenceEnabled = internalSkipSilence
+                    player.skipSilenceEnabled = skipsSilence
 
                     // Seek if needed
                     if (startPositionMs > 0) {
@@ -2435,7 +2448,7 @@ internal class CrossfadeExoPlayerAdapter(
                 // An HLS audio fallback (#802) is never joined, nor joined onto: its own source only.
                 !HlsAudioFallbacks.isActive(current.mediaId) &&
                 playlist.getOrNull(getNextMediaItemIndex())?.mediaId?.let(HlsAudioFallbacks::isActive) != true
-        return joinsGaplessly(crossfadeEnabled, isWithinAlbum(), crossfadeSuppressed, eligible)
+        return joinsGaplessly(crossfadeEnabled, isWithinAlbum(), crossfadeSuppressed || episode != null, eligible)
     }
 
     /**
@@ -2524,7 +2537,7 @@ internal class CrossfadeExoPlayerAdapter(
         posMs: Long,
         durMs: Long,
     ) {
-        if (!crossfadeEnabled || crossfadeSuppressed || isCrossfading || isCastActive || !player.isPlaying) return
+        if (!crossfadeEnabled || crossfadeSuppressed || episode != null || isCrossfading || isCastActive || !player.isPlaying) return
         if (internalRepeatMode == PlayerConstants.REPEAT_MODE_ONE || !hasNextMediaItem()) return
         if (isCurrentTrackVideo() || isNextTrackVideo() || isCurrentTrackLive() || isNextTrackLive() || isWithinAlbum()) return
         val speed = internalPlaybackSpeed.coerceAtLeast(0.1f)

@@ -77,13 +77,15 @@ shot recognise
 adb shell input keyevent BACK
 sleep 2
 # A screen as tall as the page: scrolling this one kills the emulator, with or without the switch.
-adb shell wm size 320x1800
+adb shell wm size 320x2300
 sleep 5
 tap Home
 tap corner
 tap Playback
 tap 'Skip non-music parts'
 shot skipping
+tap 'Skip lengths'
+shot skip-lengths
 adb shell wm size reset
 sleep 5
 
@@ -101,8 +103,11 @@ adb shell monkey -p com.xern.xrnzic -c android.intent.category.LAUNCHER 1
 sleep 25
 play 'open for a while' dQw4w9WgXcQ
 shot song
+tap 'Rick Astley'
+shot player
 adb shell am force-stop com.xern.xrnzic
 play 'new process' kJQP7kiw5Fk
+python3 "$here/ci-episode.py" 2>> start/missed.txt || true
 adb logcat -d -s SongTiming YouTubeScraper FaradayJsDecoder PoToken > start/timing.txt
 
 adb logcat -d -b crash > start/crash.txt

@@ -110,6 +110,13 @@ import com.simohypers.limusic.ui.icon.VolumeDown
 import com.simohypers.limusic.ui.icon.VolumeUp
 import com.simohypers.limusic.ui.screen.player.content.NowPlayingContentActions
 import com.simohypers.limusic.ui.screen.player.content.NowPlayingContentState
+import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
+import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
+import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
+import com.simohypers.limusic.ui.screen.player.listening.EpisodeStep
+import com.simohypers.limusic.ui.screen.player.listening.ForwardAndLength
+import com.simohypers.limusic.ui.screen.player.listening.besidePlay
+import com.simohypers.limusic.ui.screen.player.listening.wayBackStands
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.UIEvent
 import org.jetbrains.compose.resources.stringResource
@@ -508,6 +515,7 @@ internal fun ImmersiveThinSlider(
 @Composable
 internal fun ImmersiveTimesRow(
     state: NowPlayingContentState,
+    actions: NowPlayingContentActions,
     typography: ImmersiveTypography,
     modifier: Modifier = Modifier,
 ) {
@@ -535,14 +543,15 @@ internal fun ImmersiveTimesRow(
     // either side cannot nudge it.
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                // Blank for a live broadcast: where it sits in the broadcast's seek window means nothing.
-                text = if (state.timelineState.isLive) "" else formatDuration(elapsedMs),
-                style = typography.times,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Left,
-            )
-            Text(
+            ElapsedAndBack(state, actions, typography.times.color, Modifier.weight(1f)) {
+                Text(
+                    // Blank for a live broadcast: where it sits in the broadcast's seek window means nothing.
+                    text = if (state.timelineState.isLive) "" else formatDuration(elapsedMs),
+                    style = typography.times,
+                )
+            }
+            ForwardAndLength(state, actions, typography.times.color, Modifier.weight(1f)) {
+              Text(
                 // No leading "-" when the length is unknown: "-NA:NA" reads as a negative amount of
                 // nothing. formatDuration's own out-of-range string is the app's established way to
                 // say "no value here".
@@ -553,9 +562,8 @@ internal fun ImmersiveTimesRow(
                         remainingMs?.let { "-" + formatDuration(it) } ?: formatDuration(-1L)
                     },
                 style = typography.times,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Right,
-            )
+              )
+            }
         }
         // ONE slot holding two alternatives — and both of them stay composed, swapping on alpha
         // rather than on presence. AnimatedVisibility removes its content from the LAYOUT, so the
@@ -578,7 +586,7 @@ internal fun ImmersiveTimesRow(
                     ),
                 label = "immersiveSweepHead",
             )
-            val quality = state.audioQualityLabel
+            val quality = state.audioQualityLabel.takeUnless { wayBackStands() }
             val crossfadeLabelAlpha by animateFloatAsState(
                 targetValue = if (state.timelineState.isCrossfading) 1f else 0f,
                 label = "immersiveCrossfadeLabelAlpha",
@@ -661,14 +669,16 @@ internal fun ImmersiveTransportRow(
         // rewind/forward glyphs to the screen edges (first device screenshots). With shuffle and
         // repeat on the two ends the five span the row instead: five buttons at a 58dp gap no longer fit beside the artwork.
         horizontalArrangement =
-            if (showShuffleAndRepeat) {
+            if (showShuffleAndRepeat || controllerState.isEpisode) {
                 Arrangement.SpaceBetween
             } else {
                 Arrangement.spacedBy(58.dp, Alignment.CenterHorizontally)
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showShuffleAndRepeat) {
+        if (controllerState.isEpisode) {
+            EpisodeStep(controllerState, back = true, 40.dp, 30.dp, Color.White, onUIEvent)
+        } else if (showShuffleAndRepeat) {
             ImmersiveGlyphButton(
                 icon = controllerState.shuffleIcon,
                 onClick = { onUIEvent(UIEvent.Shuffle) },
@@ -676,14 +686,16 @@ internal fun ImmersiveTransportRow(
                 tint = Color.White.copy(alpha = if (controllerState.isShuffle) 1f else 0.4f),
             )
         }
+        val left = controllerState.besidePlay(back = true, LimusicIcons.FastRewind)
+        val right = controllerState.besidePlay(back = false, LimusicIcons.FastForward)
         IconButton(
-            onClick = { if (controllerState.isPreviousAvailable) onUIEvent(UIEvent.Previous) },
+            onClick = { if (left.enabled) onUIEvent(left.event) },
             modifier = Modifier.immersivePressInflate().size(56.dp).clip(CircleShape),
         ) {
             Icon(
-                imageVector = LimusicIcons.FastRewind,
+                imageVector = left.icon,
                 contentDescription = "",
-                tint = Color.White.copy(alpha = if (controllerState.isPreviousAvailable) 1f else 0.4f),
+                tint = Color.White.copy(alpha = if (left.enabled) 1f else 0.4f),
                 modifier = Modifier.size(46.dp),
             )
         }
@@ -709,17 +721,19 @@ internal fun ImmersiveTransportRow(
             }
         }
         IconButton(
-            onClick = { if (controllerState.isNextAvailable) onUIEvent(UIEvent.Next) },
+            onClick = { if (right.enabled) onUIEvent(right.event) },
             modifier = Modifier.immersivePressInflate().size(56.dp).clip(CircleShape),
         ) {
             Icon(
-                imageVector = LimusicIcons.FastForward,
+                imageVector = right.icon,
                 contentDescription = "",
-                tint = Color.White.copy(alpha = if (controllerState.isNextAvailable) 1f else 0.4f),
+                tint = Color.White.copy(alpha = if (right.enabled) 1f else 0.4f),
                 modifier = Modifier.size(46.dp),
             )
         }
-        if (showShuffleAndRepeat) {
+        if (controllerState.isEpisode) {
+            EpisodeStep(controllerState, back = false, 40.dp, 30.dp, Color.White, onUIEvent)
+        } else if (showShuffleAndRepeat) {
             val repeatState = controllerState.repeatState
             ImmersiveGlyphButton(
                 icon = if (repeatState is RepeatState.One) LimusicIcons.RepeatOne else LimusicIcons.Repeat,
@@ -945,6 +959,7 @@ internal fun ColumnScope.ImmersivePlaybackControls(
     typography: ImmersiveTypography,
     showShuffleAndRepeat: Boolean = false,
 ) {
+    ChapterLine(state, actions, typography.times.color)
     // Fixed 18dp shell: the track swells on touch, but inside a CONSTANT footprint —
     // otherwise the growing slider re-measures this whole column and the artwork above
     // it visibly jumps. It also gives the bar a real 18dp touch target instead of 8.4dp.
@@ -954,10 +969,10 @@ internal fun ColumnScope.ImmersivePlaybackControls(
             activeColor = if (state.timelineState.isCrossfading) state.sliderTrackColor else ImmersiveTrackActive,
             onValueChange = { actions.onSliderChange(it * 100f) },
             onValueChangeFinished = actions.onSliderChangeFinished,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().then(chapterCuts(state)),
         )
     }
-    ImmersiveTimesRow(state = state, typography = typography, modifier = Modifier.padding(top = 8.dp))
+    ImmersiveTimesRow(state = state, actions = actions, typography = typography, modifier = Modifier.padding(top = 8.dp))
     Spacer(modifier = Modifier.height(if (state.isShort) 14.dp else 22.dp))
     ImmersiveTransportRow(
         controllerState = state.controllerState,

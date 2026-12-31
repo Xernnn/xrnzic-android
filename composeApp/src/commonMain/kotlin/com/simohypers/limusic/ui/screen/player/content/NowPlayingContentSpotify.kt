@@ -136,20 +136,24 @@ import com.simohypers.limusic.ui.component.rememberHolderPainter
 import com.simohypers.limusic.ui.icon.AddCircleOutline
 import com.simohypers.limusic.ui.icon.AvTimer
 import com.simohypers.limusic.ui.icon.CheckCircle
-import com.simohypers.limusic.ui.icon.Forward5
 import com.simohypers.limusic.ui.icon.Fullscreen
 import com.simohypers.limusic.ui.icon.Headphones
 import com.simohypers.limusic.ui.icon.Info
 import com.simohypers.limusic.ui.icon.MoreVert
 import com.simohypers.limusic.ui.icon.PlaylistAdd
 import com.simohypers.limusic.ui.icon.QueueMusic
-import com.simohypers.limusic.ui.icon.Replay5
 import com.simohypers.limusic.ui.icon.Share
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.Subtitles
 import com.simohypers.limusic.ui.icon.SubtitlesOff
 import com.simohypers.limusic.ui.icon.ThumbsUpDown
 import com.simohypers.limusic.ui.screen.player.content.immersive.AudioOutputSheetHost
+import com.simohypers.limusic.ui.component.views.withViews
+import com.simohypers.limusic.ui.screen.player.listening.ChapterLine
+import com.simohypers.limusic.ui.screen.player.listening.ElapsedAndBack
+import com.simohypers.limusic.ui.screen.player.listening.chapterCuts
+import com.simohypers.limusic.ui.screen.player.listening.ForwardAndLength
+import com.simohypers.limusic.ui.screen.player.listening.skipIcon
 import com.simohypers.limusic.ui.theme.blackMoreOverlay
 import com.simohypers.limusic.ui.theme.overlay
 import com.simohypers.limusic.ui.theme.typo
@@ -688,7 +692,7 @@ fun NowPlayingContentSpotify(
                                                                     },
                                                                 ) {
                                                                     Icon(
-                                                                        imageVector = LimusicIcons.Replay5,
+                                                                        imageVector = skipIcon(back = true),
                                                                         tint = Color.White,
                                                                         contentDescription = "",
                                                                         modifier =
@@ -712,7 +716,7 @@ fun NowPlayingContentSpotify(
                                                                     },
                                                                 ) {
                                                                     Icon(
-                                                                        imageVector = LimusicIcons.Forward5,
+                                                                        imageVector = skipIcon(back = false),
                                                                         tint = Color.White,
                                                                         contentDescription = "",
                                                                         modifier =
@@ -1784,7 +1788,7 @@ internal fun NowPlayingTrackInfoRow(
                 }
                 item(state.screenData.artistName) {
                     Text(
-                        text = state.screenData.artistName,
+                        text = withViews(state.screenData.artistName),
                         style = typo().bodyMedium,
                         color = state.secondaryTextColor(),
                         maxLines = 1,
@@ -1820,13 +1824,15 @@ internal fun ColumnScope.SpotifyPlaybackControls(
     actions: NowPlayingContentActions,
     sliderModifier: Modifier = Modifier,
 ) {
+    ChapterLine(state, actions, state.secondaryTextColor(), Modifier.padding(horizontal = 20.dp))
     // Real Slider
     Box(
         Modifier
             .padding(
                 top = 15.dp,
             ).padding(horizontal = 20.dp)
-            .then(sliderModifier),
+            .then(sliderModifier)
+            .then(chapterCuts(state, inset = 4.dp, thumb = 4.dp)),
     ) {
         Box(
             modifier =
@@ -1953,13 +1959,13 @@ internal fun ColumnScope.SpotifyPlaybackControls(
             .fillMaxWidth()
             .padding(horizontal = 20.dp),
     ) {
-        Text(
-            text = state.timelineState.elapsedLabel(state.sliderValue / 100f),
-            style = typo().bodyMedium,
-            color = state.secondaryTextColor(),
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Left,
-        )
+        ElapsedAndBack(state, actions, state.secondaryTextColor(), Modifier.weight(1f)) {
+            Text(
+                text = state.timelineState.elapsedLabel(state.sliderValue / 100f),
+                style = typo().bodyMedium,
+                color = state.secondaryTextColor(),
+            )
+        }
         // Sweep head for the "Crossfading" shimmer, 0..1. Runs
         // unconditionally: behind the crossfade check it would
         // restart from zero each time the label appears (same
@@ -2006,13 +2012,13 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                 textAlign = TextAlign.Center,
             )
         }
-        Text(
-            text = state.timelineState.lengthLabel(),
-            style = typo().bodyMedium,
-            color = state.secondaryTextColor(),
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Right,
-        )
+        ForwardAndLength(state, actions, state.secondaryTextColor(), Modifier.weight(1f)) {
+            Text(
+                text = state.timelineState.lengthLabel(),
+                style = typo().bodyMedium,
+                color = state.secondaryTextColor(),
+            )
+        }
     }
 
     Spacer(

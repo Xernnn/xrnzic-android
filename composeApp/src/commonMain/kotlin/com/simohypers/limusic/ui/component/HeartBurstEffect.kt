@@ -28,6 +28,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.simohypers.limusic.ui.icon.Favorite
 import com.simohypers.limusic.ui.icon.LimusicIcons
+import com.simohypers.limusic.ui.screen.player.listening.CoverSkips
+import com.simohypers.limusic.ui.screen.player.listening.saysSkips
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -104,7 +106,7 @@ fun Modifier.heartBurst(
  *
  * [onTap] keeps a single tap's own job where the area had one (showing the controls over a canvas
  * or a video). That tap then waits out the double-tap window before it fires. [onLongPress] is the
- * song's menu, with a buzz so the hold is felt.
+ * song's menu, with a buzz so the hold is felt. With [skips] the sides skip, and only the middle likes.
  */
 @Composable
 fun Modifier.doubleTapToLike(
@@ -112,6 +114,7 @@ fun Modifier.doubleTapToLike(
     onLike: () -> Unit,
     onTap: (() -> Unit)? = null,
     onLongPress: (() -> Unit)? = null,
+    skips: CoverSkips? = null,
 ): Modifier {
     val scope = rememberCoroutineScope()
     val heart = rememberVectorPainter(LimusicIcons.Favorite)
@@ -125,9 +128,10 @@ fun Modifier.doubleTapToLike(
     val haptics = LocalHapticFeedback.current
 
     return this
-        .pointerInput(onTap != null, onLongPress != null) {
+        .then(if (skips != null) Modifier.saysSkips(skips) else Modifier)
+        .pointerInput(onTap != null, onLongPress != null, skips) {
             detectTapGestures(
-                onTap = if (onTap != null) ({ latestOnTap?.invoke() }) else null,
+                onTap = if (onTap != null || skips != null) ({ if (skips?.oneTap(it.x, size.width) != true) latestOnTap?.invoke() }) else null,
                 onLongPress =
                     if (onLongPress != null) {
                         {
@@ -138,6 +142,7 @@ fun Modifier.doubleTapToLike(
                         null
                     },
                 onDoubleTap = {
+                    if (skips?.twoTaps(it.x, size.width) == true) return@detectTapGestures
                     if (!latestLiked) latestOnLike()
                     burst.fire()
                     // snapTo cancels a pop still running, so a quick second double tap restarts it.

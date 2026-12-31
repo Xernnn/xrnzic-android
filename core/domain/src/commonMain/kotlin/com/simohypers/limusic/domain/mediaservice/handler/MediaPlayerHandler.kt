@@ -258,6 +258,8 @@ data class ControlState(
     val volume: Float, // 0f..1f
     /** Dynamic shuffle: only ever true with [isShuffle]. */
     val isDynamicShuffle: Boolean = false,
+    /** A podcast episode plays on this phone (xrnzic). */
+    val isEpisode: Boolean = false,
 )
 
 data class NowPlayingTrackState(

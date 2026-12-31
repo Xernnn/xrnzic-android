@@ -40,6 +40,8 @@ import com.simohypers.limusic.domain.extension.now
 import com.simohypers.limusic.domain.extension.toGenericMediaItem
 import com.simohypers.limusic.domain.extension.toSongEntity
 import com.simohypers.limusic.domain.foryou.noteSkip
+import com.simohypers.limusic.domain.listening.Listening
+import com.simohypers.limusic.domain.listening.isEpisode
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.domain.manager.DataStoreManager.Values.FALSE
 import com.simohypers.limusic.domain.manager.DataStoreManager.Values.TRUE
@@ -171,6 +173,7 @@ internal class MediaServiceHandlerImpl(
      */
     private val lastfmScrobbler = LastfmScrobbler(dataStoreManager)
     private val parts: PartSkipper by getKoin().inject()
+    private val listening: Listening by getKoin().inject()
     override var onUpdateNotification: (List<GenericCommandButton>) -> Unit = {}
     override var showToast: (ToastType) -> Unit = {}
     override var pushPlayerError: (PlayerError) -> Unit = {}
@@ -450,9 +453,7 @@ internal class MediaServiceHandlerImpl(
                 }
             val playbackSpeedPitchJob =
                 launch {
-                    combine(dataStoreManager.playbackSpeed, dataStoreManager.pitch) { speed, pitch ->
-                        Pair(speed, pitch)
-                    }.collectLatest { pair ->
+                    listening.tempo.collectLatest { pair ->
                         Logger.d(TAG, "Playback speed: ${pair.first}, Pitch: ${pair.second}")
                         player.playbackParameters =
                             GenericPlaybackParameters(
@@ -463,6 +464,8 @@ internal class MediaServiceHandlerImpl(
                         discord.setSpeed(pair.first)
                     }
                 }
+            launch { listening.sound.collect { player.episode = it } }
+            launch { listening.skips.collect { updateNotification() } }
             val discordJob =
                 launch {
                     combine(
@@ -648,6 +651,10 @@ internal class MediaServiceHandlerImpl(
         listen?.let { saveListen(it, it.flush()) }
         listen?.let { l -> l.skippedAfter?.takeUnless { parts.ended(l) }?.let { coroutineScope.launch { dataStoreManager.noteSkip(l.videoId, it) } } }
         listen = Listen(videoId)
+        val track = queueData.value.data.listTracks.find { it.videoId == videoId }
+        val crossing = _controlState.value.isCrossfading
+        listening.began(videoId, track?.isEpisode == true, track?.durationSeconds?.toDouble() ?: 0.0, player, fromTop = crossing || player.currentPosition < 1_000)
+        _controlState.update { it.copy(isEpisode = listening.episode.value) }
         val now = SystemClock.elapsedRealtime()
         sendWatchTime(watch?.close(now))
         val w = WatchTime(now)
@@ -729,7 +736,7 @@ internal class MediaServiceHandlerImpl(
                 Logger.d("Check liked", liked.toString())
                 _controlState.value = _controlState.value.copy(isLiked = liked)
                 onUpdateNotification.invoke(
-                    listOf(
+                    if (_controlState.value.isEpisode) episodeButtons(liked) else listOf(
                         GenericCommandButton.Like(liked),
                         GenericCommandButton.Shuffle(isShuffled = _controlState.value.isShuffle, isDynamic = _controlState.value.isDynamicShuffle),
                         GenericCommandButton.Repeat(repeatState = _controlState.value.repeatState),
@@ -737,6 +744,15 @@ internal class MediaServiceHandlerImpl(
                     ),
                 )
             }
+    }
+
+    private fun episodeButtons(liked: Boolean): List<GenericCommandButton> {
+        val skips = listening.skips.value
+        return listOf(
+            GenericCommandButton.Skip(back = true, secs = skips.back),
+            GenericCommandButton.Skip(back = false, secs = skips.forward),
+            GenericCommandButton.Like(liked),
+        )
     }
 
     // Region: Override functions
@@ -780,6 +796,7 @@ internal class MediaServiceHandlerImpl(
                         saveListen(it, secs)
                     }
                     parts.tick(listen, player, tickIntervalMs, _controlState.value.isCrossfading)
+                    listening.tick(player, tickIntervalMs, _controlState.value.isCrossfading)
                     sinceLastPositionSaveMs += tickIntervalMs
                     if (sinceLastPositionSaveMs >= positionPersistIntervalMs) {
                         sinceLastPositionSaveMs = 0
@@ -850,11 +867,11 @@ internal class MediaServiceHandlerImpl(
             is PlayerEvent.UpdateVolume -> {}
 
             PlayerEvent.Backward -> {
-                player.seekBack()
+                listening.skip(player, backwards = true)
             }
 
             PlayerEvent.Forward -> {
-                player.seekForward()
+                listening.skip(player, backwards = false)
             }
 
             PlayerEvent.PlayPause -> {
@@ -880,7 +897,9 @@ internal class MediaServiceHandlerImpl(
             }
 
             is PlayerEvent.UpdateProgress -> {
-                player.seekTo((player.duration * playerEvent.newProgress / 100).toLong())
+                val to = (player.duration * playerEvent.newProgress / 100).toLong()
+                listening.jumping(player, to / 1000.0)
+                player.seekTo(to)
             }
 
             PlayerEvent.Shuffle -> toggleShuffle()
@@ -1886,6 +1905,7 @@ internal class MediaServiceHandlerImpl(
         discord.setPosition(player.currentPosition)
         reportDiscordPlaying()
         if (isPlaying) {
+            listening.resumed()
             startProgressUpdate()
         } else {
             stopProgressUpdate()
@@ -1895,6 +1915,7 @@ internal class MediaServiceHandlerImpl(
             // A pause or the queue's end, not a rebuffer: report what was heard.
             if (!player.playWhenReady || player.playbackState == PlayerConstants.STATE_ENDED) {
                 sendWatchTime(watch?.pause(SystemClock.elapsedRealtime()))
+                listening.paused()
             }
         }
     }
@@ -2118,6 +2139,7 @@ internal class MediaServiceHandlerImpl(
 
     override fun onCastStateChanged(castState: GenericCastState) {
         _castState.value = castState
+        listening.casting = castState.isRemote
     }
 
 }

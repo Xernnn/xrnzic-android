@@ -3,6 +3,7 @@ package com.simohypers.limusic.domain.mediaservice.player
 import com.simohypers.limusic.domain.data.player.AudioOutput
 import com.simohypers.limusic.domain.data.player.GenericMediaItem
 import com.simohypers.limusic.domain.data.player.GenericPlaybackParameters
+import com.simohypers.limusic.domain.listening.EpisodeSound
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -191,6 +192,11 @@ interface MediaPlayerInterface {
      */
     var albumTrackIds: Set<String>
     var skipSilenceEnabled: Boolean
+
+    /** A podcast episode plays, and this is its sound (xrnzic). It doesn't crossfade. Null for a song. */
+    var episode: EpisodeSound?
+        get() = null
+        set(_) {}
 
     /**
      * Apply a ten-band equalizer, in dB per band plus a preamp.

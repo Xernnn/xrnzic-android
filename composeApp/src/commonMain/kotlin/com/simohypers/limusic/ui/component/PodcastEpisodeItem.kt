@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.simohypers.limusic.domain.data.model.podcast.PodcastBrowse
 import com.simohypers.limusic.ui.icon.LimusicIcons
+import com.simohypers.limusic.ui.component.views.withViews
 import com.simohypers.limusic.ui.icon.MoreVert
 import com.simohypers.limusic.ui.theme.rounded
 import com.simohypers.limusic.ui.theme.typo
@@ -65,7 +66,7 @@ fun PodcastEpisodeFullWidthItem(
                 val meta = listOfNotNull(episode.createdDay, episode.durationString).filter { it.isNotBlank() }
                 if (meta.isNotEmpty()) {
                     Text(
-                        text = meta.joinToString(" • "),
+                        text = withViews(meta.joinToString(" • "), episode),
                         style = typo().bodySmall,
                         maxLines = 1,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

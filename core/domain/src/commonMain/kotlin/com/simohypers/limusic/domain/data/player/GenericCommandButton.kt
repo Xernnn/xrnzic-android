@@ -18,4 +18,10 @@ sealed class GenericCommandButton {
     ) : GenericCommandButton()
 
     data object Radio : GenericCommandButton()
+
+    /** Seconds back or forward in an episode (xrnzic). */
+    data class Skip(
+        val back: Boolean,
+        val secs: Int,
+    ) : GenericCommandButton()
 }

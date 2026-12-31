@@ -97,14 +97,14 @@ import com.simohypers.limusic.ui.component.lyrics.toShareLyricsLines
 import com.simohypers.limusic.ui.component.rememberHolderPainter
 import com.simohypers.limusic.ui.component.TitleWithSuggestedMark
 import com.simohypers.limusic.ui.icon.AvTimer
-import com.simohypers.limusic.ui.icon.Forward5
 import com.simohypers.limusic.ui.icon.Fullscreen
-import com.simohypers.limusic.ui.icon.Replay5
 import com.simohypers.limusic.ui.icon.Share
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.Subtitles
 import com.simohypers.limusic.ui.icon.SubtitlesOff
 import com.simohypers.limusic.ui.icon.ThumbsUpDown
+import com.simohypers.limusic.ui.screen.player.listening.rememberCoverSkips
+import com.simohypers.limusic.ui.screen.player.listening.skipIcon
 import com.simohypers.limusic.ui.theme.blackMoreOverlay
 import com.simohypers.limusic.ui.theme.overlay
 import com.simohypers.limusic.ui.theme.typo
@@ -389,7 +389,7 @@ internal fun ExpressiveArtworkCardPage(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
-                                        .doubleTapToLike(liked, like, onTap = onToggleFullscreenOverlay, onLongPress = actions.onShowMoreSheet),
+                                        .doubleTapToLike(liked, like, onTap = onToggleFullscreenOverlay, onLongPress = actions.onShowMoreSheet, skips = rememberCoverSkips(state, actions)),
                             ) {
                                 Crossfade(targetState = showHideFullscreenOverlay) {
                                     if (it) {
@@ -441,7 +441,7 @@ internal fun ExpressiveArtworkCardPage(
                                                     },
                                                 ) {
                                                     Icon(
-                                                        imageVector = LimusicIcons.Replay5,
+                                                        imageVector = skipIcon(back = true),
                                                         tint = Color.White,
                                                         contentDescription = "",
                                                         modifier =
@@ -465,7 +465,7 @@ internal fun ExpressiveArtworkCardPage(
                                                     },
                                                 ) {
                                                     Icon(
-                                                        imageVector = LimusicIcons.Forward5,
+                                                        imageVector = skipIcon(back = false),
                                                         tint = Color.White,
                                                         contentDescription = "",
                                                         modifier =
@@ -547,7 +547,7 @@ internal fun ExpressiveArtworkCardPage(
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp)
                         .aspectRatio(state.expressiveCardSlotRatio())
-                        .doubleTapToLike(liked, like, onTap = if (pageHasCanvas) toggleControls else null, onLongPress = actions.onShowMoreSheet),
+                        .doubleTapToLike(liked, like, onTap = if (pageHasCanvas) toggleControls else null, onLongPress = actions.onShowMoreSheet, skips = rememberCoverSkips(state, actions)),
                 )
             }
         }

@@ -7,6 +7,8 @@ import com.simohypers.limusic.domain.data.model.browse.playlist.PlaylistBrowse
 import com.simohypers.limusic.domain.data.model.podcast.PodcastBrowse
 import com.simohypers.limusic.domain.data.model.searchResult.playlists.PlaylistsResult
 import com.simohypers.limusic.domain.data.model.searchResult.songs.Album
+import com.simohypers.limusic.data.views.day
+import com.simohypers.limusic.data.views.views
 import com.simohypers.limusic.domain.data.model.searchResult.songs.Artist
 import com.simohypers.limusic.domain.data.model.searchResult.songs.Thumbnail
 import com.simohypers.limusic.domain.extension.now
@@ -450,13 +452,8 @@ internal fun parsePodcastData(
                             ?.thumbnails
                             ?.toListThumbnail()
                             ?: emptyList<Thumbnail>(),
-                    createdDay =
-                        content.musicMultiRowListItemRenderer
-                            ?.subtitle
-                            ?.runs
-                            ?.firstOrNull()
-                            ?.text
-                            ?: "",
+                    createdDay = content.musicMultiRowListItemRenderer?.day.orEmpty(),
+                    views = content.musicMultiRowListItemRenderer?.views,
                     durationString =
                         content.musicMultiRowListItemRenderer
                             ?.playbackProgress
@@ -510,20 +507,16 @@ internal fun parsePodcastContinueData(
                             ?.thumbnails
                             ?.toListThumbnail()
                             ?: emptyList<Thumbnail>(),
-                    createdDay =
-                        content.musicMultiRowListItemRenderer
-                            ?.subtitle
-                            ?.runs
-                            ?.firstOrNull()
-                            ?.text
-                            ?: "",
+                    createdDay = content.musicMultiRowListItemRenderer?.day.orEmpty(),
+                    views = content.musicMultiRowListItemRenderer?.views,
                     durationString =
                         content.musicMultiRowListItemRenderer
-                            ?.subtitle
+                            ?.playbackProgress
+                            ?.musicPlaybackProgressRenderer
+                            ?.durationText
                             ?.runs
                             ?.lastOrNull()
-                            ?.text
-                            ?: "",
+                            ?.text ?: "",
                     videoId =
                         content.musicMultiRowListItemRenderer
                             ?.onTap

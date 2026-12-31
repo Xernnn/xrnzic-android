@@ -29,6 +29,7 @@ val mediaHandlerModule =
                 listenTogether = get(),
                 songRepository = get(),
                 scope = get<CoroutineScope>(named(Config.SERVICE_SCOPE)),
+                listening = get(),
             )
         }
     }

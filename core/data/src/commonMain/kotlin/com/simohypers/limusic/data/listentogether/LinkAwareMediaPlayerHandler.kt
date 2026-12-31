@@ -13,6 +13,7 @@ import com.simohypers.limusic.domain.data.model.searchResult.songs.Artist
 import com.simohypers.limusic.domain.data.model.searchResult.songs.Thumbnail
 import com.simohypers.limusic.domain.data.player.GenericMediaItem
 import com.simohypers.limusic.domain.extension.toGenericMediaItem
+import com.simohypers.limusic.domain.listening.Listening
 import com.simohypers.limusic.domain.mediaservice.handler.ControlState
 import com.simohypers.limusic.domain.mediaservice.handler.MediaPlayerHandler
 import com.simohypers.limusic.domain.mediaservice.handler.NowPlayingTrackState
@@ -71,6 +72,7 @@ class LinkAwareMediaPlayerHandler(
     private val listenTogether: ListenTogetherRepository,
     private val songRepository: SongRepository,
     private val scope: CoroutineScope,
+    private val listening: Listening,
 ) : MediaPlayerHandler by local {
     /**
      * The last play/pause or seek sent, shown at once instead of after the round trip. It stands
@@ -265,8 +267,8 @@ class LinkAwareMediaPlayerHandler(
                     remoteQueue.value?.let { row(it.current - 1) }?.let { (at, id) -> LinkRemote.PlayIndex(at, id) }
                         ?: LinkRemote.Previous,
                 )
-            PlayerEvent.Backward -> seekTo(link, link.positionNow() - SKIP_MS)
-            PlayerEvent.Forward -> seekTo(link, link.positionNow() + SKIP_MS)
+            PlayerEvent.Backward -> seekTo(link, link.positionNow() - listening.skips.value.back * 1000)
+            PlayerEvent.Forward -> seekTo(link, link.positionNow() + listening.skips.value.forward * 1000)
             is PlayerEvent.UpdateProgress -> seekTo(link, (link.durationMs() * playerEvent.newProgress / 100).toLong())
             PlayerEvent.ToggleLike -> toggleLike()
             is PlayerEvent.UpdateVolume -> deviceLink.remote(LinkRemote.SetVolume(playerEvent.newVolume))
@@ -577,7 +579,6 @@ class LinkAwareMediaPlayerHandler(
 
         /** Paused, the position only moves on a seek, which arrives as a new report anyway. */
         const val PAUSED_TICK_MS = 1_000L
-        const val SKIP_MS = 10_000L
 
         /** How long a sent control is shown without the device confirming it. */
         const val SENT_TTL_MS = 3_000L

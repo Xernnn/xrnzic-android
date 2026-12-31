@@ -25,4 +25,19 @@
     <string name="recognise_failed">Shazam can\'t be reached</string>
     <string name="microphone_off">Microphone not allowed</string>
     <string name="heard_songs">Recognised</string>
+    <string name="skip_buttons_in_songs">Skip buttons in songs</string>
+    <string name="skip_lengths">Skip lengths</string>
+    <string name="skip_back">Back</string>
+    <string name="skip_forward">Forward</string>
+    <string name="skip_seconds">%1$d s</string>
+    <string name="skip_back_seconds">Back %1$d seconds</string>
+    <string name="skip_forward_seconds">Forward %1$d seconds</string>
+    <string name="start_over">Start over</string>
+    <string name="way_back">Back to %1$s</string>
+    <string name="minutes_left">%1$d min</string>
+    <string name="hours_minutes_left">%1$d h %2$d min</string>
+    <string name="even_voices">Even voices</string>
+    <string name="shorter_pauses">Shorter pauses</string>
+    <string name="chapters">Chapters</string>
+    <string name="plays">%1$s plays</string>
 </resources>

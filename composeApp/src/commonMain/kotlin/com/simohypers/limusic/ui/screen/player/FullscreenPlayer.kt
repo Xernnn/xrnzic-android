@@ -72,29 +72,26 @@ import com.simohypers.limusic.extension.smoothScrimBrush
 import com.simohypers.limusic.ui.component.NowPlayingBottomSheet
 import com.simohypers.limusic.ui.component.RippleIconButton
 import com.simohypers.limusic.ui.icon.ArrowBackIosNew
-import com.simohypers.limusic.ui.icon.Forward5
 import com.simohypers.limusic.ui.icon.FullscreenExit
 import com.simohypers.limusic.ui.icon.KeyboardDoubleArrowLeft
 import com.simohypers.limusic.ui.icon.KeyboardDoubleArrowRight
 import com.simohypers.limusic.ui.icon.MoreVert
 import com.simohypers.limusic.ui.icon.Pause
 import com.simohypers.limusic.ui.icon.PlayArrow
-import com.simohypers.limusic.ui.icon.Replay5
 import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.icon.SkipNext
 import com.simohypers.limusic.ui.icon.SkipPrevious
 import com.simohypers.limusic.ui.icon.Subtitles
 import com.simohypers.limusic.ui.icon.SubtitlesOff
+import com.simohypers.limusic.ui.screen.player.listening.skipIcon
+import com.simohypers.limusic.ui.screen.player.listening.skipText
 import com.simohypers.limusic.ui.theme.overlay
 import com.simohypers.limusic.ui.theme.typo
 import com.simohypers.limusic.viewModel.SharedViewModel
 import com.simohypers.limusic.viewModel.UIEvent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import limusic.composeapp.generated.resources.Res
-import limusic.composeapp.generated.resources.five_seconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -244,7 +241,7 @@ fun FullscreenPlayer(
                                 )
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    stringResource(Res.string.five_seconds),
+                                    skipText(back = true),
                                     color = Color.White,
                                     style = typo().bodyMedium,
                                 )
@@ -290,7 +287,7 @@ fun FullscreenPlayer(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    stringResource(Res.string.five_seconds),
+                                    skipText(back = false),
                                     color = Color.White,
                                     style = typo().bodyMedium,
                                 )
@@ -421,7 +418,7 @@ fun FullscreenPlayer(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LimusicIcons.Replay5,
+                                    imageVector = skipIcon(back = true),
                                     tint = Color.White,
                                     contentDescription = "",
                                     modifier =
@@ -484,7 +481,7 @@ fun FullscreenPlayer(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = LimusicIcons.Forward5,
+                                    imageVector = skipIcon(back = false),
                                     tint = Color.White,
                                     contentDescription = "",
                                     modifier =

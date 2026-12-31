@@ -160,6 +160,7 @@ fun GenericCommandButton.toCommandButton(context: Context): CommandButton =
                     ),
                 ).build()
         }
+        is GenericCommandButton.Skip -> skipButton(this)
         is GenericCommandButton.Repeat -> {
             val repeatMode = this.repeatState
             CommandButton
