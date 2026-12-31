@@ -62,7 +62,7 @@ class UpdateCheckWorker(
                 NotificationChannel(
                     CHANNEL_ID,
                     ComposeResUtils.getResString(StringType.UPDATE_NOTIFICATION_CHANNEL),
-                    NotificationManager.IMPORTANCE_DEFAULT,
+                    NotificationManager.IMPORTANCE_LOW,
                 )
             applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }

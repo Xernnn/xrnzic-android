@@ -108,11 +108,11 @@ object NotificationHandler {
     fun createNotificationChannel(context: Context) {
         val notificationManager: NotificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (notificationManager.getNotificationChannel(CHANNEL_ID) == null) {
+        if (notificationManager.getNotificationChannel(CHANNEL_ID)?.importance != NotificationManager.IMPORTANCE_LOW) {
             val name = "Update Followed Artists"
             val descriptionText =
                 "This channel sends notification when followed artists release new music"
-            val importance = NotificationManager.IMPORTANCE_HIGH
+            val importance = NotificationManager.IMPORTANCE_LOW
             val channel =
                 NotificationChannel(CHANNEL_ID, name, importance).apply {
                     description = descriptionText
