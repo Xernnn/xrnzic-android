@@ -4,6 +4,7 @@ import com.simohypers.limusic.domain.data.player.GenericMediaItem
 import com.simohypers.limusic.domain.data.player.GenericMediaMetadata
 import com.simohypers.limusic.domain.foryou.notePlaces
 import com.simohypers.limusic.domain.foryou.places
+import com.simohypers.limusic.domain.foryou.sharedSettings
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.domain.mediaservice.player.MediaPlayerInterface
 import kotlinx.coroutines.CoroutineScope
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -206,6 +208,91 @@ class ListeningTest {
         assertEquals(750.0, player.at)
     }
 
+    /** Another device went on with it, and what it wrote down came here. */
+    private fun elsewhere(s: Int) {
+        now += 60_000
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now, s, 3600))) }
+        now += 1_000
+    }
+
+    /** A song put on next, or a stop, wrote where it was paused here over it, for every device. */
+    @Test
+    fun whatOnlyWaitedHereLeavesAnotherDevicesPlaceAlone() {
+        listening.play("aaaaaaaaaa1")
+        listening.hear(1200.0)
+        listening.paused()
+        elsewhere(2700)
+        listening.play("bbbbbbbbbb2", episode = false, length = 240.0)
+        assertEquals(2700, places().getValue("aaaaaaaaaa1").s)
+    }
+
+    @Test
+    fun playedOnItGoesToWhereAnotherDeviceGot() {
+        listening.play("aaaaaaaaaa1")
+        listening.hear(1200.0)
+        listening.paused()
+        elsewhere(2700)
+        listening.resumed()
+        assertEquals(2700.0, player.at)
+        assertEquals(Listening.Offer("aaaaaaaaaa1", 1200.0, startOver = false), offer)
+        // Back to where it was here, if that is wanted: and there it stays.
+        listening.accept(offer!!)
+        listening.hear(1230.0)
+        assertEquals(1230.0, player.at)
+        listening.paused()
+        assertEquals(1230, places().getValue("aaaaaaaaaa1").s)
+    }
+
+    /** The app was closed in between: it stands where it was closed, not at its top. */
+    @Test
+    fun afterARestartToo() {
+        listening.play("aaaaaaaaaa1")
+        listening.hear(1200.0)
+        listening.paused()
+        elsewhere(2700)
+        val again = listening()
+        again.began("aaaaaaaaaa1", true, 3600.0, player, fromTop = false)
+        assertEquals(1200.0, player.at)
+        again.resumed()
+        assertEquals(2700.0, player.at)
+    }
+
+    /** The phone was off the net: the other device's place comes a moment after Play. */
+    @Test
+    fun aPlaceThatComesJustAfterPlayCountsToo() {
+        listening.play("aaaaaaaaaa1")
+        listening.hear(1200.0)
+        listening.paused()
+        now += 60_000
+        val there = now
+        now += 30_000
+        listening.resumed()
+        listening.hear(1204.0)
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(there, 2700, 3600))) }
+        // Ten seconds after Play, which went on 5 seconds earlier.
+        assertEquals(1204.0, player.at)
+        listening.hear(1205.0)
+        assertEquals(2700.0, player.at)
+    }
+
+    @Test
+    fun itStaysWhereTheListenerPutIt() {
+        listening.play("aaaaaaaaaa1")
+        listening.hear(1200.0)
+        listening.paused()
+        elsewhere(2700)
+        listening.jumping(player, 600.0)
+        player.at = 600.0
+        listening.resumed()
+        listening.hear(615.0)
+        assertEquals(615.0, player.at)
+        // Only a little further there: not worth a jump.
+        listening.paused()
+        elsewhere(640)
+        listening.resumed()
+        assertTrue(player.at < 616)
+    }
+
     @Test
     fun aRoomOrAnotherDeviceIsLeftAlone() {
         runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now, 600, 3600))) }
@@ -284,6 +371,20 @@ class ListeningTest {
             assertEquals(1.5f to 0, listening.tempo.first())
             assertEquals(EpisodeSound(evenVoices = true), listening.sound.first())
         }
+
+    /** Where it plays is written every few seconds, and each time the skips, the places and the rest were read again. */
+    @Test
+    fun aPositionWrittenReadsNothingElseAgain() {
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now, 600, 3600))) }
+        var told = 0
+        val following = CoroutineScope(Dispatchers.Unconfined).launch { store.sharedSettings().collect { told++ } }
+        val before = told
+        runBlocking { repeat(10) { store.putString("position", "$it") } }
+        assertEquals(before, told)
+        runBlocking { store.notePlaces(mapOf("aaaaaaaaaa1" to Place(now + 1, 700, 3600))) }
+        assertTrue(told > before)
+        following.cancel()
+    }
 
     @Test
     fun theOldestPlacesGo() {

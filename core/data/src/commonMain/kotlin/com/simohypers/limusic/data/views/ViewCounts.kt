@@ -93,6 +93,9 @@ internal class ViewCounts(
 ) : Views {
     /** Null until the file is read. */
     private val known = MutableStateFlow<Map<String, Learnt>?>(null)
+
+    /** The language [known] is in. */
+    @Volatile private var spoken = ""
     private val news = mutableMapOf<String, Learnt>()
     private val board = Board { id, count -> news[id] = Learnt(now(), count) }
     private val called = Channel<Unit>(Channel.CONFLATED)
@@ -123,9 +126,19 @@ internal class ViewCounts(
     override fun want(what: Counted) {
         if (!VIDEO_ID.matches(what.id) || now() < restUntil) return
         reading
+        if (known.value != null && language() != spoken) speak()
         if (isKnown(what.id)) return
         synchronized(board) { board.want(what) }
         called.trySend(Unit)
+    }
+
+    /** The app has another language now, which writes the counts another way: they are asked for again. */
+    private fun speak() {
+        synchronized(board) {
+            if (language() == spoken) return
+            spoken = language()
+            known.value = emptyMap()
+        }
     }
 
     private fun isKnown(id: String) = known.value?.get(id)?.isFresh(now()) == true
@@ -187,19 +200,21 @@ internal class ViewCounts(
             }
         }
 
-    private fun read(): Map<String, Learnt> =
-        runCatching { json.decodeFromString<KeptCounts>(fileSystem().read(file) { readUtf8() }) }
+    private fun read(): Map<String, Learnt> {
+        spoken = language()
+        return runCatching { json.decodeFromString<KeptCounts>(fileSystem().read(file) { readUtf8() }) }
             .getOrNull()
-            ?.takeIf { it.lang == language() }
+            ?.takeIf { it.lang == spoken }
             ?.counts
             .orEmpty()
+    }
 
     private fun save(all: Map<String, Learnt>) {
         val newest = if (all.size <= KEPT) all else all.entries.sortedByDescending { it.value.at }.take(KEPT).associate { it.toPair() }
         runCatching {
             file.parent?.let { fileSystem().createDirectories(it) }
             val next = file.parent!! / "${file.name}.tmp"
-            fileSystem().write(next) { writeUtf8(json.encodeToString(KeptCounts(language(), newest))) }
+            fileSystem().write(next) { writeUtf8(json.encodeToString(KeptCounts(spoken, newest))) }
             fileSystem().atomicMove(next, file)
         }.onFailure { Logger.w("Views", "counts not kept: ${it.message}") }
     }

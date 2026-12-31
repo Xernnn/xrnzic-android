@@ -33,6 +33,10 @@ device plays.
 - Played again from the top, it goes on from its place, and offers the start for a few seconds.
 - A place a minute old or more goes on 5 seconds earlier, to catch the thread. A pause of a minute does
   the same.
+- Paused here and gone on with on another device, it goes on from that device's place when it is played
+  again, after a restart too, and offers the way back to here. Looked for as it plays and once more ten
+  seconds later. Not when the two are less than a minute apart, nor when it was moved by hand since.
+- What only waited is not written down again when it is left: another device's newer place stands.
 - 300 are kept, the oldest go first.
 
 ## The way back
