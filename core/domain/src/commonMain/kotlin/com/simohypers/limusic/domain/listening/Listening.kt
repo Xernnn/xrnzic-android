@@ -62,6 +62,15 @@ class Listening(
         var length = 0.0
         var sinceWritten = 0L
 
+        /** Heard, or moved by hand, since it was last written. What only waited has nothing to say. */
+        var heard = false
+
+        /** When this phone was last on it: a newer place is another device's. */
+        var mine: Long? = null
+
+        /** Playing again, and nothing written since: another device's place may still come in. */
+        var back = false
+
         val long get() = !live && isLong(episode, length)
     }
 
@@ -76,6 +85,9 @@ class Listening(
     /** Null while nothing is paused, and once the pause was gone back for. */
     private var pausedAt: Long? = null
     private var pause: Job? = null
+
+    /** What [HERE_KEY] had when the app started. */
+    private var closed: Map<String, Place> = emptyMap()
 
     /** The store's, and what is on its way there. */
     private val places = MutableStateFlow<Map<String, Place>>(emptyMap())
@@ -106,7 +118,10 @@ class Listening(
     init {
         scope.launch {
             // Where the app was killed, which no pause wrote down.
-            store.getString(HERE_KEY).first()?.let { runCatching { Json.decodeFromString<Map<String, Place>>(it) }.getOrNull() }?.let { store.notePlaces(it) }
+            store.getString(HERE_KEY).first()?.let { runCatching { Json.decodeFromString<Map<String, Place>>(it) }.getOrNull() }?.let {
+                closed = it
+                store.notePlaces(it)
+            }
             store.places().collect { stored -> places.update { it.newest(stored) } }
         }
     }
@@ -127,6 +142,8 @@ class Listening(
         pausedAt = null
         this.player = player
         val new = Play(id, episode, LiveStreamRegistry.isLive(id))
+        // The first thing there is stands where the app was closed.
+        if (play == null && !fromTop) new.mine = closed[id]?.atMs
         play = new
         _offer.value = null
         _episode.value = episode && !new.live
@@ -158,21 +175,51 @@ class Listening(
             play.open = false
             if (play.long && play.at < JUST_BEGUN) goOn(play)
         }
+        play.heard = true
         play.sinceWritten += wallMs
-        if (play.sinceWritten >= WRITE_EVERY_MS) write(share = false)
+        if (play.sinceWritten < WRITE_EVERY_MS) return
+        if (!play.back || !follow(play)) write(share = false)
+        play.back = false
+    }
+
+    /** Another device went on with [play] since this phone was last on it: so does this one, from there. */
+    private fun follow(play: Play): Boolean {
+        val player = player ?: return false
+        val mine = play.mine ?: return false
+        val place = places.value[play.id]?.takeIf { it.atMs > mine } ?: return false
+        val to = startFrom(place.s, (now() - place.atMs) / 1000) ?: return false
+        val here = player.currentPosition / 1000.0
+        if (away() || !play.long || abs(to - here) < JUMP) return false
+        play.at = to.toDouble()
+        play.heard = false
+        play.mine = now()
+        play.sinceWritten = 0
+        player.seekTo(to * 1000L)
+        _offer.value = Offer(play.id, here, startOver = false)
+        return true
+    }
+
+    /** The listener put it at [to], and there it stays. */
+    private fun moved(to: Double) {
+        val play = play ?: return
+        play.at = to
+        play.heard = true
+        play.mine = now()
     }
 
     /** Writes down where it is; [share] when it stopped there, which linked devices hear of. */
     private fun write(share: Boolean) {
         val play = play ?: return
         play.sinceWritten = 0
-        if (!play.long || away()) return
+        // Not heard since: another device may have gone on with it, and its place stands.
+        if (!play.long || away() || !play.heard) return
         val s = placeAt(play.at, play.length) ?: return
-        val new = mapOf(play.id to Place(now(), s, play.length.toInt()))
-        if (!share) {
-            scope.launch { store.putString(HERE_KEY, Json.encodeToString(new)) }
-            return
-        }
+        val here = Place(now(), s, play.length.toInt())
+        val new = mapOf(play.id to here)
+        play.mine = here.atMs
+        scope.launch { store.putString(HERE_KEY, Json.encodeToString(new)) }
+        if (!share) return
+        play.heard = false
         // Nothing new: the same place, or heard whole in one go with no place to take back.
         val was = places.value[play.id]
         if (if (was == null) s == 0 else was.s == s) return
@@ -198,7 +245,8 @@ class Listening(
     /** Playing again. The wait above sleeps when the phone does, so a long pause can end first. */
     fun resumed() {
         pause?.cancel()
-        if (pausedAt?.let { now() - it >= COLD_SECS * 1000 } == true) stepBack()
+        val followed = play?.let { it.back = true; follow(it) } == true
+        if (!followed && pausedAt?.let { now() - it >= COLD_SECS * 1000 } == true) stepBack()
         pausedAt = null
     }
 
@@ -217,7 +265,9 @@ class Listening(
         val by = skips.value.of(backwards) * 1000L
         val to = if (backwards) player.currentPosition - by else player.currentPosition + by
         // Never past the end, which has no sound: what follows it comes a moment later.
-        player.seekTo(if (player.duration > 0) to.coerceIn(0, player.duration) else to.coerceAtLeast(0))
+        val inside = if (player.duration > 0) to.coerceIn(0, player.duration) else to.coerceAtLeast(0)
+        moved(inside / 1000.0)
+        player.seekTo(inside)
     }
 
     /** The seek bar is about to go [to] there. From far away in something long, that offers the way back. */
@@ -228,6 +278,7 @@ class Listening(
         val play = play ?: return
         play.length = player.duration.coerceAtLeast(0) / 1000.0
         if (!play.long || away()) return
+        moved(to)
         // Looking for something takes a few jumps: the way back is from the first.
         val from = _offer.value?.takeUnless { it.startOver }?.to ?: (player.currentPosition / 1000.0)
         _offer.value = if (abs(to - from) >= JUMP) Offer(play.id, from, startOver = false) else null
