@@ -40,4 +40,8 @@
     <string name="shorter_pauses">Shorter pauses</string>
     <string name="chapters">Chapters</string>
     <string name="plays">%1$s plays</string>
+    <string name="show_for">Show for</string>
+    <string name="hide_for">Hide for</string>
+    <string name="days">%1$d days</string>
+    <string name="until_day">until %1$s</string>
 </resources>

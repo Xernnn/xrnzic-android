@@ -54,8 +54,12 @@ both apps to how a list is read: at least three lines with a time, the first at 
   ten minutes on, and for a video or an episode from one minute: a song's own audio track is described by
   its label, which marks none.
 - The seek bar has a gap where each starts, unless they stand too close.
-- The one being played is named in the player, on the phone the one under the finger while seeking. A
-  click or a tap on it lists them all, to go to one. That counts as a jump.
+- The one being played stands under the names with its number, "3/19 Introduction". On the phone it is the one
+  under the finger while seeking; on the laptop the one under the mouse is thicker on the seek bar, with its
+  title and its time.
+- A click or a tap on that line lists them all, opened at the one being played: when each starts, its title and
+  how long it is. Those heard are dimmed, and the one being played shows how far it has come. Going to one
+  counts as a jump.
 
 ## Voices
 

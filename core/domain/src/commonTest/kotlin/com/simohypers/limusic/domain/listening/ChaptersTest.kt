@@ -40,4 +40,13 @@ class ChaptersTest {
         assertEquals(listOf(0, 0, 1, 2), listOf(0.0, 59.9, 60.0, 9999.0).map(list::at))
         assertEquals(-1, emptyList<Chapter>().at(5.0))
     }
+
+    @Test
+    fun `a chapter ends where the next begins`() {
+        val list = listOf(0, 60, 300).map { Chapter(it, "") }
+        assertEquals(listOf(60.0, 300.0, 400.0), list.indices.map { list.end(it, 400.0) })
+        assertEquals(listOf(0f, 0.25f, 1f), listOf(0.0, 120.0, 999.0).map { list.heard(1, it, 400.0) })
+        // The player says a shorter length than the chapters run.
+        assertEquals(300.0 to 0f, list.end(2, 200.0) to list.heard(2, 310.0, 200.0))
+    }
 }

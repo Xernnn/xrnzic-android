@@ -5,6 +5,8 @@ import com.simohypers.limusic.viewModel.hides
 import com.simohypers.limusic.viewModel.arrangeWithForYou
 import com.simohypers.limusic.viewModel.ForYouViewModel
 import com.simohypers.limusic.viewModel.FOR_YOU_SECTION
+import com.simohypers.limusic.viewModel.PODCASTS_SECTION
+import com.simohypers.limusic.viewModel.VIDEOS_SECTION
 import com.simohypers.limusic.ui.screen.foryou.hiding
 import com.simohypers.limusic.ui.screen.foryou.ForYouSection
 import com.simohypers.limusic.ui.theme.rounded
@@ -245,12 +247,13 @@ fun HomeScreen(
         remember(homeData) {
             homeData.map { item -> HomeBlock.Shelf(item, homeShelfKind(item.title, item.moreEndpoint?.browseId)) }
         }
+    val asked = askedFor(layout, mixes).map { (section, item) -> HomeBlock.Shelf(item, section) }
     val blocks =
-        remember(shelves, params, layout, mixes.isEmpty()) {
+        remember(shelves, asked, params, layout, mixes.isEmpty()) {
             if (params != null) {
                 shelves
             } else {
-                val ours = listOfNotNull(HomeBlock.ForYou.takeIf { mixes.isNotEmpty() }, HomeBlock.Shortcuts)
+                val ours = listOfNotNull(HomeBlock.ForYou.takeIf { mixes.isNotEmpty() }, HomeBlock.Shortcuts) + asked
                 layout.arrangeWithForYou(ours + shelves) { it.section }.filterNot { layout.hides(it.section) }
             }
         }
@@ -259,7 +262,7 @@ fun HomeScreen(
     val sections =
         remember(shelves, layout) {
             val present = shelves.map { it.section }.distinct()
-            layout.arrangeWithForYou(listOf(FOR_YOU_SECTION, SHORTCUTS_SECTION) + present + HomeKinds.filterNot { it in present }) { it }
+            layout.arrangeWithForYou(listOf(FOR_YOU_SECTION, SHORTCUTS_SECTION, PODCASTS_SECTION, VIDEOS_SECTION) + present + HomeKinds.filterNot { it in present }) { it }
         }
     var showEditHome by rememberSaveable { mutableStateOf(false) }
     if (showEditHome) {
@@ -483,7 +486,7 @@ fun HomeScreen(
                                             navController = navController,
                                             homeViewModel = viewModel,
                                         )
-                                    } else if (item.isSongCardShelf()) {
+                                    } else if (block.kind != PODCASTS_SECTION && item.isSongCardShelf()) {
                                         QuickPicks(
                                             homeItem = item,
                                             navController = navController,
@@ -676,7 +679,7 @@ private sealed interface HomeBlock {
         val item: HomeItem,
         val kind: String?,
     ) : HomeBlock {
-        override val key get() = item.hashCode().toString()
+        override val key get() = kind?.takeIf { it.startsWith("@") } ?: item.hashCode().toString()
         override val section get() = kind ?: "title:${item.title}"
     }
 }

@@ -59,6 +59,7 @@ import com.simohypers.limusic.domain.repository.LyricsCanvasRepository
 import com.simohypers.limusic.domain.repository.PlaylistRepository
 import com.simohypers.limusic.domain.repository.SongRepository
 import com.simohypers.limusic.domain.repository.StreamRepository
+import com.simohypers.limusic.domain.twins.Twins
 import com.simohypers.limusic.domain.utils.Resource
 import com.simohypers.limusic.domain.utils.toLyrics
 import com.simohypers.limusic.domain.utils.toTrack
@@ -787,11 +788,23 @@ class SharedViewModel(
         )
     }
 
+    private val twins: Twins by inject()
+
+    init {
+        // A video's lyrics are without times until the app knows when it sings them.
+        viewModelScope.launch {
+            twins.learnt.collect { video ->
+                val song = _nowPlayingState.value?.songEntity?.takeIf { it.videoId == video } ?: return@collect
+                loadLyrics(song, ((timeline.value.total + 500) / 1000).toInt())
+            }
+        }
+    }
+
     /** The song [videoId] is the music video of, when it is a queued video YouTube paired with one. */
     private fun songOfVideo(videoId: String): Track? =
         mediaPlayerHandler.queueData.value?.data?.listTracks?.firstNotNullOfOrNull { row ->
             row.takeIf { it.videoId == videoId }?.songOfVideo()
-        }
+        }?.let(twins::fill)
 
     /** The votes on the song's live Limusic lyric, or null when it has none. Throws LimusicException. */
     suspend fun limusicRating(videoId: String): LimusicRating? = lyricsCanvasRepository.limusicRating(videoId)

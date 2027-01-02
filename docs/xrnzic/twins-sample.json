@@ -1,0 +1,13 @@
+{
+  "about": "A made-up tune and what other versions of it must be found to be. A tune is plucked notes: note k starts at k * beat seconds and is 220 * 2^(p/12) Hz, p being (x >> 16) % 24 of x = (x * 1103515245 + 12345) mod 2^31 from the seed on; 1.2 s of 0.2 * e^(-3t) * (sin f + sin 2f / 2 + sin 3f / 4). Hum is 0.1 * sin at 97 Hz. 16 kHz. 'at' is milliseconds into the song and into the other version.",
+  "song": { "seed": 7, "secs": 60, "beat": 0.35 },
+  "cases": [
+    { "name": "an intro and a break", "parts": [{ "hum": 5.48 }, { "song": [0, 30] }, { "hum": 8 }, { "song": [30, 60] }],
+      "stretches": 2, "within": 20, "at": [[1000, 6480], [29000, 34480], [31000, 44480], [55000, 68480]] },
+    { "name": "a part left out", "parts": [{ "song": [10, 35] }, { "song": [45, 60] }],
+      "stretches": 2, "within": 20, "at": [[5000, 0], [12000, 2000], [34000, 24000], [40000, 25000], [50000, 30000]] },
+    { "name": "played slower", "parts": [{ "hum": 3 }, { "tune": { "seed": 7, "secs": 62.4, "beat": 0.364 } }],
+      "within": 150, "at": [[5000, 8200], [20000, 23800], [40000, 44600], [55000, 60200]] },
+    { "name": "another song", "parts": [{ "tune": { "seed": 99, "secs": 60, "beat": 0.35 } }], "at": null }
+  ]
+}

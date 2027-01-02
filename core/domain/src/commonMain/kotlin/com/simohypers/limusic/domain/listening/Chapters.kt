@@ -38,6 +38,22 @@ fun chaptersIn(
 /** The chapter [secs] is in. */
 fun List<Chapter>.at(secs: Double): Int = indexOfLast { secs >= it.at }
 
+/** Where chapter [i] ends: where the next begins, and the last with the whole. */
+fun List<Chapter>.end(
+    i: Int,
+    length: Double,
+): Double = (getOrNull(i + 1)?.at?.toDouble() ?: length).coerceAtLeast(this[i].at.toDouble())
+
+/** How much of chapter [i] is played at [secs], 0 to 1. */
+fun List<Chapter>.heard(
+    i: Int,
+    secs: Double,
+    length: Double,
+): Float {
+    val long = end(i, length) - this[i].at
+    return if (long > 0) ((secs - this[i].at) / long).coerceIn(0.0, 1.0).toFloat() else 0f
+}
+
 /** [line] without its times and what set them apart. */
 private fun titleIn(
     line: String,

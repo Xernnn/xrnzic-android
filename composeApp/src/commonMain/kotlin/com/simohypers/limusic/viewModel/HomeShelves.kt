@@ -289,6 +289,8 @@ data class HomeLayout(
     val hidden: Set<String> = emptySet(),
     /** Shown although [UNKNOWN_SECTIONS] hides the rest of its kind. */
     val shown: Set<String> = emptySet(),
+    /** Sections shown or hidden for some days, and the second they go back. */
+    val until: Map<String, Long> = emptyMap(),
     /** The mood chip row. */
     val chips: Boolean = true,
     /** The playing cover behind the greeting; off, the header keeps the accent wash. */

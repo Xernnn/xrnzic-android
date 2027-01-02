@@ -1,6 +1,10 @@
 package com.simohypers.limusic.ui.screen.home
 
 import limusic.composeapp.generated.resources.for_you
+import limusic.composeapp.generated.resources.podcasts
+import limusic.composeapp.generated.resources.videos
+import com.simohypers.limusic.viewModel.PODCASTS_SECTION
+import com.simohypers.limusic.viewModel.VIDEOS_SECTION
 import com.simohypers.limusic.viewModel.show
 import com.simohypers.limusic.viewModel.hides
 import com.simohypers.limusic.viewModel.XRNZIC_HOME
@@ -341,14 +345,17 @@ private fun SheetBody(
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(12.dp))
-                        Text(
-                            sectionLabel(section),
-                            style = typo().labelSmall,
-                            color = if (on) colors.content else colors.subtitle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                sectionLabel(section),
+                                style = typo().labelSmall,
+                                color = if (on) colors.content else colors.subtitle,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            SectionUntil(layout, section, colors)
+                        }
+                        SectionDays(layout, section, colors, onChange)
                         Switch(checked = on, onCheckedChange = { show ->
                             onChange { it.show(listOf(section), show) }
                         })
@@ -380,6 +387,8 @@ private val SectionLabels: Map<String, StringResource> =
     mapOf(
         FOR_YOU_SECTION to Res.string.for_you,
         SHORTCUTS_SECTION to Res.string.shortcuts,
+        PODCASTS_SECTION to Res.string.podcasts,
+        VIDEOS_SECTION to Res.string.videos,
         "quick_picks" to Res.string.home_kind_quick_picks,
         "listen_again" to Res.string.home_kind_listen_again,
         "mixed_for_you" to Res.string.home_kind_mixed_for_you,
