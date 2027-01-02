@@ -10,10 +10,14 @@ changes of its own, following Limusic's releases. The Linux app is
 
 - **For you**, first on Home: Discover and up to six mixes a day, made on the phone from your own
   playlists. Quick picks is off Home until Edit Home shows it.
+- **Podcasts** and **Videos** on Home when asked for, and any section shown or hidden for 3, 7 or 30 days.
+- **Lyrics on a music video** follow the video: the app listens to the song and the video once, and moves each
+  line to where the video sings it.
 - **Listening**: a few seconds back or forward in songs and podcasts, with two taps on the cover's side too;
   episodes and long mixes go on where they stopped (on the computer too); episodes have a speed of their
   own, Even voices and Shorter pauses.
-- **Chapters** on the seek bar and by name in the player, from the uploader's own list of times.
+- **Chapters** on the seek bar, and by name in the player with a list of them all, from the uploader's own
+  list of times.
 - **Counts**: how often a song, video or episode was played, in every list and in the player.
 - **Skipping** the talk, credits and adverts in music videos.
 - **What song is that?** Named from the microphone, in the search field or from the launcher icon. Only a
@@ -58,7 +62,10 @@ in files of their own and call them from Limusic's with a line or two. What xrnz
 - One-line changes where Limusic names itself or its repo (`Updater.kt`, `AppLogFiles.kt` and a few
   more), and the icons.
 - For you: `domain/foryou`, `data/foryou`, `ui/screen/foryou`, `XrnzicHome.kt`. `XrnzicSync.kt` and
-  `XrnzicWire.kt` share it between linked devices. Rules in `docs/xrnzic/for-you.md`.
+  `XrnzicWire.kt` share it between linked devices. Podcasts, Videos and the days of a section are
+  `PodcastsViewModel.kt`, `AskedFor.kt` and `SectionDays.kt`. Rules in `docs/xrnzic/for-you.md`.
+- Lyrics on a music video: `domain/twins` finds the song in the video, `data/twins` keeps what it found,
+  `media3/twins` reads the sound. Rules in `docs/xrnzic/twins.md`.
 - Hiding playlists: `Hiding.kt`, beside For you's screens.
 - Starting a song: `SavedPlayer.kt` keeps YouTube's player script, so the first song doesn't wait for
   it; `SongWarmUp.kt` and `SongTiming.kt` prepare it and log each step's time.

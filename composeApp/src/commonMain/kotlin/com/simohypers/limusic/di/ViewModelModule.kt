@@ -1,6 +1,7 @@
 package com.simohypers.limusic.di
 
 import com.simohypers.limusic.viewModel.ForYouViewModel
+import com.simohypers.limusic.viewModel.PodcastsViewModel
 import com.simohypers.limusic.viewModel.RecogniseViewModel
 import com.simohypers.limusic.viewModel.DeviceLinkViewModel
 import com.simohypers.limusic.viewModel.AlbumViewModel
@@ -102,6 +103,7 @@ val viewModelModule =
             )
         }
         viewModel { ForYouViewModel(get(), get()) }
+        viewModel { PodcastsViewModel(get(), get()) }
         viewModel { RecogniseViewModel(get(), get()) }
         viewModel {
             HomeViewModel(

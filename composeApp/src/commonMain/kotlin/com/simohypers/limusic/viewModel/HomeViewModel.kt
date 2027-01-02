@@ -43,6 +43,7 @@ import kotlinx.serialization.json.Json
 import limusic.composeapp.generated.resources.Res
 import limusic.composeapp.generated.resources.song
 import limusic.composeapp.generated.resources.view_count
+import kotlin.time.Clock
 
 @OptIn(kotlinx.coroutines.FlowPreview::class)
 class HomeViewModel(
@@ -102,7 +103,7 @@ class HomeViewModel(
     val homeLayout: StateFlow<HomeLayout> =
         dataStoreManager
             .getString(HOME_LAYOUT_KEY)
-            .map(::homeLayoutOf)
+            .homeLayouts { Clock.System.now().epochSeconds }
             .stateIn(viewModelScope, SharingStarted.Eagerly, XRNZIC_HOME)
 
     // Each edit reads, changes and writes back the whole blob. Shortcuts keep their own lock.
@@ -246,7 +247,7 @@ class HomeViewModel(
     fun updateHomeLayout(change: (HomeLayout) -> HomeLayout) {
         viewModelScope.launch {
             storeLock.withLock {
-                val now = homeLayoutOf(dataStoreManager.getString(HOME_LAYOUT_KEY).first())
+                val now = homeLayoutOf(dataStoreManager.getString(HOME_LAYOUT_KEY).first()).settled(Clock.System.now().epochSeconds)
                 dataStoreManager.putString(HOME_LAYOUT_KEY, HomeLayout.encode(change(now)))
             }
         }
