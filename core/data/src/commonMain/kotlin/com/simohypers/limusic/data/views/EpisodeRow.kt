@@ -1,5 +1,6 @@
 package com.simohypers.limusic.data.views
 
+import com.simohypers.limusic.domain.data.model.searchResult.songs.Artist
 import com.simohypers.limusic.kotlinytmusicscraper.models.MusicShelfRenderer.Content.MusicMultiRowListItemRenderer
 import com.simohypers.limusic.kotlinytmusicscraper.models.Run
 
@@ -15,3 +16,11 @@ internal val MusicMultiRowListItemRenderer.views: String?
 
 internal val MusicMultiRowListItemRenderer.day: String?
     get() = said.lastOrNull()
+
+/** The podcast it is from, which a page of one podcast leaves out. */
+internal val MusicMultiRowListItemRenderer.podcast: List<Artist>
+    get() = listOfNotNull(secondTitle?.runs.texts().firstOrNull()?.let { Artist(null, it) })
+
+/** What makes the player treat it as an episode. */
+internal val MusicMultiRowListItemRenderer.type: String?
+    get() = onTap?.watchEndpoint?.watchEndpointMusicSupportedConfigs?.watchEndpointMusicConfig?.musicVideoType

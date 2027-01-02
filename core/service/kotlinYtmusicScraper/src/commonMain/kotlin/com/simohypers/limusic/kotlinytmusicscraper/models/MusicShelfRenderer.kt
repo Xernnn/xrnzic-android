@@ -26,6 +26,7 @@ data class MusicShelfRenderer(
             val title: Title?,
             val thumbnail: Thumbnail?,
             val onTap: OnTap?,
+            val secondTitle: Title? = null,
         ) {
             @Serializable
             data class PlaybackProgress(

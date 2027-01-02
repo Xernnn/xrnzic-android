@@ -1,6 +1,8 @@
 package com.simohypers.limusic.data.parser
 
 import com.simohypers.limusic.data.mapping.toYouTubeWatchEndpoint
+import com.simohypers.limusic.data.views.podcast
+import com.simohypers.limusic.data.views.type
 import com.simohypers.limusic.data.views.views
 import com.simohypers.limusic.domain.data.model.home.Content
 import com.simohypers.limusic.domain.data.model.home.HomeItem
@@ -546,11 +548,12 @@ internal fun parseMixedContent(
                                             ?.text ?: "",
                                     videoId = multiRow.onTap?.watchEndpoint?.videoId ?: "",
                                     album = null,
-                                    artists = emptyList(),
+                                    artists = multiRow.podcast,
                                     isExplicit = false,
                                     playlistId = null,
                                     browseId = null,
                                     views = multiRow.views,
+                                    videoType = multiRow.type,
                                 )
                             listContent.add(content)
                         } else {
