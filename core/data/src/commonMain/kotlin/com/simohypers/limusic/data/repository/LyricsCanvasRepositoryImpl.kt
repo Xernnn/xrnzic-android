@@ -16,6 +16,8 @@ import com.simohypers.limusic.domain.data.model.lyrics.LyricsSource
 import com.simohypers.limusic.domain.data.model.lyrics.RECHECK_LIMUSIC_SECS
 import com.simohypers.limusic.domain.data.model.lyrics.RECHECK_OTHER_SECS
 import com.simohypers.limusic.domain.manager.DataStoreManager
+import com.simohypers.limusic.domain.twins.Twins
+import com.simohypers.limusic.domain.twins.untimed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
@@ -67,6 +69,7 @@ internal class LyricsCanvasRepositoryImpl(
     private val lyricsProviders: LyricsProviders,
     private val limusic: LimusicLyrics,
     private val dataStoreManager: DataStoreManager,
+    private val twins: Twins,
 ) : LyricsCanvasRepository {
     /** Hints go out behind the lyrics on screen; nothing waits on them. */
     private val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -267,13 +270,12 @@ internal class LyricsCanvasRepositoryImpl(
                 return it
             }
         }
-        val moved =
-            getLyrics(song.videoId, title, artist, album, song.durationSeconds ?: 0, order, null)
-                ?.ontoVideo(videoId, song.twinSegments) ?: return null
-        // Without a segment map (YouTube pairs some only on the album page) the copy keeps the
-        // song's timing. It is cached under the video so a nudge there has a row of its own.
-        if (song.twinSegments.isEmpty()) localDataSource.insertLyrics(moved)
-        return moved
+        val lyrics = getLyrics(song.videoId, title, artist, album, song.durationSeconds ?: 0, order, null) ?: return null
+        if (song.twinSegments.isNotEmpty()) return lyrics.ontoVideo(videoId, song.twinSegments)
+        // YouTube pairs most without a segment map. Until the app has worked it out nobody knows when a
+        // line is sung here, and the song's times would be wrong.
+        if (lyrics.syncType != "UNSYNCED") twins.ask(song)
+        return lyrics.untimed(videoId)
     }
 
     /**

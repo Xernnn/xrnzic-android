@@ -41,6 +41,7 @@ import com.simohypers.limusic.domain.extension.toGenericMediaItem
 import com.simohypers.limusic.domain.extension.toSongEntity
 import com.simohypers.limusic.domain.foryou.noteSkip
 import com.simohypers.limusic.domain.listening.Listening
+import com.simohypers.limusic.domain.twins.Twins
 import com.simohypers.limusic.domain.listening.isEpisode
 import com.simohypers.limusic.domain.manager.DataStoreManager
 import com.simohypers.limusic.domain.manager.DataStoreManager.Values.FALSE
@@ -174,6 +175,7 @@ internal class MediaServiceHandlerImpl(
     private val lastfmScrobbler = LastfmScrobbler(dataStoreManager)
     private val parts: PartSkipper by getKoin().inject()
     private val listening: Listening by getKoin().inject()
+    private val twins: Twins by getKoin().inject()
     override var onUpdateNotification: (List<GenericCommandButton>) -> Unit = {}
     override var showToast: (ToastType) -> Unit = {}
     override var pushPlayerError: (PlayerError) -> Unit = {}
@@ -1216,7 +1218,7 @@ internal class MediaServiceHandlerImpl(
     }
 
     override fun switchVersion() {
-        val from = q.items.getOrNull(q.current) ?: return
+        val from = twins.fill(q.items.getOrNull(q.current) ?: return).also(twins::ask)
         if (!q.switchVersion()) return
         val position = player.contentPosition
         // Only a track that has really started carries on; at its very start or end the other

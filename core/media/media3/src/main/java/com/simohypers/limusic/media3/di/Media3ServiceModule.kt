@@ -87,7 +87,9 @@ import com.simohypers.limusic.media3.service.mediasourcefactory.DroppedVideos
 import com.simohypers.limusic.media3.service.mediasourcefactory.VideoDroppedException
 import com.simohypers.limusic.media3.service.mediasourcefactory.hasAudioOf
 import com.simohypers.limusic.media3.service.mediasourcefactory.liveStreamDataSourceFactory
+import com.simohypers.limusic.media3.twins.PlayerSound
 import com.simohypers.limusic.media3.utils.CoilBitmapLoader
+import com.simohypers.limusic.domain.twins.TrackSound
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -170,6 +172,13 @@ private val mediaServiceModule =
                 lyricsCanvasRepository = get(),
                 proxy = provideProxy(get()),
             )
+        }
+
+        single<TrackSound> {
+            val (downloads, played) = get<SimpleCache>(named(DOWNLOAD_CACHE)) to get<SimpleCache>(named(PLAYER_CACHE))
+            val store = get<DataStoreManager>()
+            val source = provideCacheDataSource(downloads, played, androidContext(), provideProxy(store))
+            PlayerSound(androidContext(), provideResolvingDataSourceFactory(androidContext(), source, downloads, played, store, get(), get(named(SERVICE_SCOPE))))
         }
 
         // AudioAttributes
