@@ -1,6 +1,7 @@
 package com.simohypers.limusic.ui.screen.player.listening
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,9 +9,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,7 +23,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -28,6 +33,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -36,9 +42,13 @@ import androidx.compose.ui.unit.dp
 import com.simohypers.limusic.domain.listening.Chapter
 import com.simohypers.limusic.domain.listening.at
 import com.simohypers.limusic.domain.listening.chaptersIn
+import com.simohypers.limusic.domain.listening.end
+import com.simohypers.limusic.domain.listening.heard
 import com.simohypers.limusic.extension.formatDuration
 import com.simohypers.limusic.ui.component.SettingSheet
 import com.simohypers.limusic.ui.component.SurfaceDarkColors
+import com.simohypers.limusic.ui.icon.KeyboardArrowDown
+import com.simohypers.limusic.ui.icon.LimusicIcons
 import com.simohypers.limusic.ui.screen.player.content.NowPlayingContentActions
 import com.simohypers.limusic.ui.screen.player.content.NowPlayingContentState
 import com.simohypers.limusic.ui.theme.rounded
@@ -70,18 +80,30 @@ internal fun ChapterLine(
     // The description comes a moment after the song: the room for the line opens, not jumps.
     Box(modifier.fillMaxWidth().animateContentSize()) {
         if (chapters.isNotEmpty()) {
-            val now = chapters.at(state.timelineState.total / 1000.0 * state.sliderValue / 100).coerceAtLeast(0)
-            Text(
-                chapters[now].title,
-                style = typo().bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                color = color.orTimes(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.clip(rounded(8.dp)).clickable { choosing = true }.padding(vertical = 8.dp),
-            )
+            val length = state.timelineState.total / 1000.0
+            val place = length * state.sliderValue / 100
+            val now = chapters.at(place).coerceAtLeast(0)
+            val tint = color.orTimes()
+            val style = typo().bodySmall
+            Row(
+                Modifier.clip(rounded(8.dp)).clickable { choosing = true }.padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("${now + 1}/${chapters.size}", style = style, color = tint.copy(alpha = tint.alpha * .7f), maxLines = 1)
+                Text(
+                    chapters[now].title,
+                    style = style.copy(fontWeight = FontWeight.SemiBold),
+                    color = tint,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                Icon(LimusicIcons.KeyboardArrowDown, contentDescription = null, tint = tint.copy(alpha = tint.alpha * .7f), modifier = Modifier.size(16.dp))
+            }
             if (choosing) {
                 SettingSheet(stringResource(Res.string.chapters), { choosing = false }) { colors ->
-                    ChapterList(chapters, now, colors) {
+                    ChapterList(chapters, place, length, colors) {
                         choosing = false
                         actions.onUIEvent(UIEvent.UpdateProgress(it.at * 100_000f / state.timelineState.total))
                     }
@@ -91,38 +113,63 @@ internal fun ChapterLine(
     }
 }
 
+/** When each chapter starts, its name and how long it is: those heard dimmed, and how far the one at [place] is. */
 @Composable
 internal fun ChapterList(
     chapters: List<Chapter>,
-    now: Int,
+    place: Double,
+    length: Double,
     colors: SurfaceDarkColors,
     onPick: (Chapter) -> Unit,
 ) {
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp), rememberLazyListState((now - 2).coerceAtLeast(0))) {
+    val now = chapters.at(place).coerceAtLeast(0)
+    // As wide as any start can be: the handwritten 1 is narrow.
+    val widest = time(chapters.last().at.toDouble()).replace(Regex("\\d"), "0")
+    // One of those heard stays in sight above it.
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp), rememberLazyListState((now - 1).coerceAtLeast(0))) {
         itemsIndexed(chapters) { i, chapter ->
             val lit = i == now
+            val primary = MaterialTheme.colorScheme.primary
+            val heard = if (lit) chapters.heard(i, place, length) else 0f
             Row(
-                Modifier.fillMaxWidth().clip(rounded(10.dp)).clickable { onPick(chapter) }.heightIn(min = 48.dp).padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .clip(rounded(12.dp))
+                    .background(if (lit) colors.content.copy(alpha = .08f) else Color.Transparent)
+                    .drawBehind {
+                        if (!lit) return@drawBehind
+                        val (edge, thick) = 12.dp.toPx() to 2.dp.toPx()
+                        val (wide, y) = size.width - 2 * edge to size.height - thick / 2
+                        val (from, to) = if (layoutDirection == LayoutDirection.Rtl) size.width - edge to -1f else edge to 1f
+                        drawLine(primary.copy(alpha = .2f), Offset(from, y), Offset(from + to * wide, y), thick)
+                        drawLine(primary, Offset(from, y), Offset(from + to * wide * heard, y), thick)
+                    }.clickable { onPick(chapter) }
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .alpha(if (i < now) .5f else 1f),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Box(contentAlignment = Alignment.CenterEnd) {
+                    Text(widest, style = typo().bodySmall, maxLines = 1, modifier = Modifier.alpha(0f).clearAndSetSemantics { })
+                    Text(time(chapter.at.toDouble()), style = typo().bodySmall, color = colors.subtitle, maxLines = 1)
+                }
                 Text(
                     chapter.title,
-                    style = typo().bodyLarge,
-                    color = if (lit) MaterialTheme.colorScheme.primary else colors.content,
+                    style = typo().bodyMedium.copy(fontWeight = if (lit) FontWeight.SemiBold else FontWeight.Normal),
+                    color = colors.content,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    formatDuration(chapter.at * 1000L),
-                    style = typo().bodyMedium,
-                    color = if (lit) MaterialTheme.colorScheme.primary else colors.subtitle,
-                )
+                Text(time(chapters.end(i, length) - chapter.at), style = typo().bodySmall, color = colors.subtitle, maxLines = 1)
             }
         }
     }
 }
+
+@Composable
+private fun time(secs: Double) = formatDuration((secs * 1000).toLong())
 
 /**
  * A gap in the seek bar where each chapter starts. The bar's ends are [inset] inside its box, and
